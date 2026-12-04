@@ -3,57 +3,36 @@
 
 <head>
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width,
-initial-scale=1,
-maximum-scale=1,
-minimum-scale=1,
-user-scalable=no,
-viewport-fit=cover">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
 <title>أسواق أذون الخزانة المصرية</title>
 
 <style>
-
-:root{
-    --gold:#e8bd45;
-    --gold2:#ffd21c;
-    --white:#ffffff;
-    --navy:#020b17;
-    --navy2:#07182c;
-    --navy3:#0b2743;
-    --danger:#dc2626;
-}
-
 *{
     box-sizing:border-box;
     -webkit-tap-highlight-color:transparent;
 }
 
-html{
+html,body{
     margin:0;
     padding:0;
     width:100%;
-    overflow-x:hidden;
+    height:100%;
+    height:100dvh;
+    overflow:hidden;
+    overscroll-behavior:none;
+    background:#050505 !important;
+    background-color:#050505 !important;
 }
 
 body{
-    margin:0;
-    padding:0;
-    width:100%;
-    min-height:100vh;
-
-    background:
-        radial-gradient(
-            circle at 50% 8%,
-            #173c61 0%,
-            #0b1f38 30%,
-            #030d1c 72%,
-            #010812 100%
-        );
-
-    color:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:
+        max(12px, env(safe-area-inset-top))
+        10px
+        max(12px, env(safe-area-inset-bottom));
 
     font-family:
         "Geeza Pro",
@@ -62,366 +41,252 @@ body{
         BlinkMacSystemFont,
         sans-serif;
 
-    line-height:1.75;
-
-    overflow-x:hidden;
-    overflow-y:auto;
-
-    -webkit-text-size-adjust:100%;
+    color:#fff;
     touch-action:manipulation;
 }
 
 a{
-    color:var(--gold2);
+    color:#e7c04f;
     text-decoration:none;
 }
 
-.page{
-    width:calc(100% - 12px);
-    max-width:460px;
+.app{
+    width:100%;
+    max-width:450px;
+    height:100%;
+    max-height:780px;
+    margin:0 auto;
+    padding:14px 12px 12px;
 
-    margin:6px auto;
+    border:1px solid #c99b32;
+    border-radius:20px;
 
-    border:2px solid var(--gold);
-    border-radius:22px;
+    background:#050505;
+    box-shadow:none;
 
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            rgba(30,79,126,.48) 0%,
-            transparent 42%
-        ),
-        linear-gradient(
-            145deg,
-            #020b17 0%,
-            #07182c 25%,
-            #0b2743 48%,
-            #06182c 72%,
-            #020a15 100%
-        );
-
-    box-shadow:
-        inset 0 0 35px rgba(0,0,0,.65),
-        inset 0 1px 2px rgba(255,255,255,.12),
-        0 10px 30px rgba(0,0,0,.5);
-
-    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
 }
 
 .header{
     position:relative;
-    padding:9px 9px 8px;
-
-    border-bottom:
-        1px solid rgba(232,189,69,.45);
-}
-
-.header-title{
-    text-align:center;
-
-    color:var(--gold2);
-
-    font-size:21px;
-    font-weight:700;
-
-    line-height:1.2;
-
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-
-    padding:2px 82px 4px;
+    min-height:78px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 5px 10px;
+    border-bottom:1px solid rgba(201,155,50,.5);
 }
 
 .lang-select{
     position:absolute;
-
-    top:8px;
-    left:8px;
-
-    width:82px;
-    height:30px;
-
-    padding:0 5px;
-
-    border:1px solid var(--gold);
-    border-radius:9px;
-
-    background:#061321;
-    color:var(--white);
-
+    left:0;
+    top:0;
+    width:78px;
+    height:28px;
+    padding:0 6px;
+    border:1px solid #80621f;
+    border-radius:8px;
+    background:#090909;
+    color:#e9c55d;
     font-family:inherit;
-    font-size:11px;
-
+    font-size:10px;
     outline:none;
 }
 
-main{
-    padding:11px;
+.title-space{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:40px;
+}
+
+.header-title{
+    width:100%;
+    text-align:center;
+    color:#f5d36b;
+    font-size:18px;
+    font-weight:600;
+    line-height:1.15;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.scroll-area{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+
+    margin:8px 0;
+    padding:6px 8px;
+    border:1px solid #373737;
+    border-radius:12px;
+    background:#0b0b0b;
 }
 
 h1{
-    margin:4px 0 12px;
-
+    margin:2px 0 8px;
     text-align:center;
-
-    color:var(--gold2);
-
-    font-size:21px;
-    font-weight:700;
-
+    color:#f5d36b;
+    font-size:16px;
+    font-weight:600;
     line-height:1.3;
 }
 
 h2{
-    margin:0 0 6px;
-
-    color:var(--gold2);
-
-    font-size:17px;
-    font-weight:700;
-
-    line-height:1.4;
+    margin:4px 0 3px;
+    color:#e7c04f;
+    font-size:12.5px;
+    font-weight:600;
+    line-height:1.35;
 }
 
 p{
-    margin:5px 0;
-
-    color:var(--white);
-
-    font-size:14px;
+    margin:3px 0;
+    color:#d8d8d8;
+    font-size:11px;
+    line-height:1.55;
+    font-weight:400;
 }
 
 .card{
-    margin:9px 0;
-    padding:11px;
-
-    border:1px solid rgba(232,189,69,.7);
-    border-radius:14px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(8,24,43,.96),
-            rgba(3,12,25,.98)
-        );
-
-    box-shadow:
-        inset 0 0 15px rgba(0,0,0,.35);
+    margin:6px 0;
+    padding:8px 10px;
+    border:1px solid rgba(201,155,50,.45);
+    border-radius:11px;
+    background:#090909;
 }
 
-.primary-card{
-    border-color:var(--gold2);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(70,53,13,.45),
-            rgba(15,22,25,.95)
-        );
+.primary-card,
+.info{
+    border-color:rgba(245,211,107,.75);
+    background:#131007;
 }
 
 .secondary-card{
-    border-color:#e8bd45;
-}
-
-.info{
-    border-color:var(--gold2);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(70,53,13,.35),
-            rgba(8,20,34,.95)
-        );
+    border-color:rgba(201,155,50,.65);
+    background:#0c0c0c;
 }
 
 .warning{
-    border-color:var(--danger);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(91,20,20,.55),
-            rgba(20,8,12,.95)
-        );
+    border-color:rgba(220,38,38,.75);
+    background:#160707;
 }
 
 .badge{
     display:inline-block;
-
-    padding:4px 9px;
-
-    border-radius:9px;
-
-    background:#061321;
-
-    border:1px solid var(--gold);
-
-    color:var(--gold2);
-
-    font-size:12px;
-
-    font-weight:700;
-
-    margin-bottom:6px;
+    padding:2px 8px;
+    border-radius:7px;
+    background:#050505;
+    border:1px solid #c99b32;
+    color:#f5d36b;
+    font-size:10.5px;
+    font-weight:600;
+    margin-bottom:4px;
 }
 
 table{
     width:100%;
-
     border-collapse:collapse;
-
-    margin-top:8px;
-
-    font-size:13px;
+    margin-top:6px;
+    font-size:10.5px;
 }
 
 th,
 td{
-    border:1px solid rgba(232,189,69,.55);
-
-    padding:7px 5px;
-
+    border:1px solid rgba(201,155,50,.35);
+    padding:5px 4px;
     text-align:center;
-
-    color:var(--white);
+    color:#d8d8d8;
 }
 
 th{
-    color:var(--gold2);
-
-    background:#061321;
-
-    font-weight:700;
+    color:#f5d36b;
+    background:#050505;
+    font-weight:600;
 }
 
 td:first-child{
-    color:var(--gold2);
+    color:#e7c04f;
     font-weight:600;
 }
 
 ul{
-    margin:5px 0 0;
+    margin:4px 0 0;
+    padding-right:18px;
+}
 
-    padding-right:21px;
+html[dir="ltr"] ul{
+    padding-right:0;
+    padding-left:18px;
 }
 
 li{
     margin:2px 0;
-
-    font-size:14px;
-}
-
-.back{
-    display:block;
-
-    margin-top:12px;
-
-    padding:10px;
-
-    text-align:center;
-
-    border-radius:11px;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--gold),
-            var(--gold2)
-        );
-
-    color:#061321;
-
-    font-size:14px;
-
-    font-weight:700;
-}
-
-footer{
-    padding:10px;
-
-    text-align:center;
-
-    border-top:
-        1px solid rgba(232,189,69,.35);
-
-    color:var(--white);
-
+    color:#d8d8d8;
     font-size:11px;
+    line-height:1.5;
 }
 
-footer div + div{
-    margin-top:4px;
+.back-btn{
+    width:100%;
+    height:40px;
+    border:1px solid #d2a83e;
+    border-radius:10px;
+    background:linear-gradient(180deg,#d9b44e 0%,#b88820 50%,#8d6519 100%);
+    color:#080808;
+    font-family:inherit;
+    font-size:14px;
+    font-weight:700;
+    cursor:pointer;
 }
 
-footer a{
-    margin:0 4px;
-
-    color:var(--gold2);
+.back-btn:active{
+    transform:translateY(1px);
 }
 
-@media(max-width:420px){
-
-    .page{
-        width:calc(100% - 10px);
-
-        margin:5px auto;
-    }
-
-    .header-title{
-        font-size:19px;
-
-        padding-left:76px;
-        padding-right:8px;
-    }
-
-    .lang-select{
-        width:76px;
-        height:28px;
-
-        font-size:10px;
-
-        top:7px;
-        left:7px;
-    }
-
-    main{
-        padding:10px;
-    }
-
-    h1{
-        font-size:20px;
-    }
-
-    h2{
-        font-size:16px;
-    }
-
-    p,
-    li{
-        font-size:13.5px;
-    }
-
-    table{
-        font-size:12px;
-    }
-
-    th,
-    td{
-        padding:6px 4px;
-    }
+.footer{
+    margin-top:7px;
+    padding-top:7px;
+    border-top:1px solid rgba(255,255,255,.08);
+    text-align:center;
 }
 
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin-bottom:4px;
+}
+
+.footer a{
+    color:#bfa14d;
+    text-decoration:none;
+    font-size:10px;
+}
+
+.developer{
+    color:#777;
+    font-size:10px;
+}
+
+@media(max-height:700px){
+    .app{ padding:10px 10px 8px; }
+    .header{ min-height:66px; padding-bottom:6px; }
+    .title-space{ margin-top:34px; }
+    .back-btn{ height:36px; }
+}
 </style>
-
 </head>
-
 
 <body>
 
-<div class="page">
-
+<div class="app">
 
 <header class="header">
 
@@ -431,675 +296,375 @@ footer a{
     onchange="setLang(this.value)"
     aria-label="Language">
 
-    <option value="ar">🇪🇬 عربي</option>
-    <option value="en">🇬🇧 English</option>
-    <option value="fr">🇫🇷 Français</option>
-    <option value="it">🇮🇹 Italiano</option>
-    <option value="de">🇩🇪 Deutsch</option>
+    <option value="ar">العربية</option>
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+    <option value="it">Italiano</option>
+    <option value="de">Deutsch</option>
 
 </select>
 
-
-<div
-    class="header-title"
-    data-t="brand">
-
-    حاسبة أذون الخزانة المصرية
-
+<div class="title-space">
+<div class="header-title" data-t="brand">حاسبة أذون الخزانة المصرية</div>
 </div>
 
 </header>
 
+<div class="scroll-area">
 
-<main>
-
-
-<h1 data-t="title">
-
-🏦 أسواق أذون الخزانة المصرية
-
-</h1>
-
+<h1 data-t="title">🏦 أسواق أذون الخزانة المصرية</h1>
 
 <div class="card">
-
-<p data-t="intro">
-
-يمكن تداول أذون الخزانة من خلال السوق الأولي عند الإصدار، أو السوق الثانوي بعد الإصدار وفقًا للأنظمة والقواعد المعمول بها.
-
-</p>
-
+<p data-t="intro">يمكن تداول أذون الخزانة من خلال السوق الأولي عند الإصدار، أو السوق الثانوي بعد الإصدار وفقًا للأنظمة والقواعد المعمول بها.</p>
 </div>
-
 
 <div class="card primary-card">
-
-<span
-    class="badge"
-    data-t="primaryBadge">
-
-السوق الأولي
-
-</span>
-
-
-<h2 data-t="primaryTitle">
-
-ما هو السوق الأولي؟
-
-</h2>
-
-
-<p data-t="primaryText">
-
-هو السوق الذي يتم فيه طرح أذون الخزانة الجديدة للاكتتاب وفقًا لمواعيد وشروط الإصدار المحددة.
-
-</p>
-
-
-<h2 data-t="primaryHow">
-
-كيف يعمل؟
-
-</h2>
-
-
-<p data-t="primaryHowText">
-
-يتقدم المستثمر للاكتتاب في الإصدار من خلال القنوات والجهات المالية المتاحة، ويتم تحديد سعر أو عائد الإصدار وفقًا لآلية الطرح.
-
-</p>
-
+<span class="badge" data-t="primaryBadge">السوق الأولي</span>
+<h2 data-t="primaryTitle">ما هو السوق الأولي؟</h2>
+<p data-t="primaryText">هو السوق الذي يتم فيه طرح أذون الخزانة الجديدة للاكتتاب وفقًا لمواعيد وشروط الإصدار المحددة.</p>
+<h2 data-t="primaryHow">كيف يعمل؟</h2>
+<p data-t="primaryHowText">يتقدم المستثمر للاكتتاب في الإصدار من خلال القنوات والجهات المالية المتاحة، ويتم تحديد سعر أو عائد الإصدار وفقًا لآلية الطرح.</p>
 </div>
-
 
 <div class="card secondary-card">
-
-<span
-    class="badge"
-    data-t="secondaryBadge">
-
-السوق الثانوي
-
-</span>
-
-
-<h2 data-t="secondaryTitle">
-
-ما هو السوق الثانوي؟
-
-</h2>
-
-
-<p data-t="secondaryText">
-
-هو السوق الذي يمكن من خلاله تداول أذون الخزانة بعد إصدارها وقبل تاريخ استحقاقها، وفقًا للقواعد وآليات التداول المتاحة.
-
-</p>
-
-
-<h2 data-t="secondaryHow">
-
-لماذا يختلف السعر؟
-
-</h2>
-
-
-<p data-t="secondaryHowText">
-
-قد يختلف سعر الأذن في السوق الثانوي نتيجة تغيرات أسعار الفائدة والعرض والطلب والمدة المتبقية حتى الاستحقاق وظروف السوق.
-
-</p>
-
+<span class="badge" data-t="secondaryBadge">السوق الثانوي</span>
+<h2 data-t="secondaryTitle">ما هو السوق الثانوي؟</h2>
+<p data-t="secondaryText">هو السوق الذي يمكن من خلاله تداول أذون الخزانة بعد إصدارها وقبل تاريخ استحقاقها، وفقًا للقواعد وآليات التداول المتاحة.</p>
+<h2 data-t="secondaryHow">لماذا يختلف السعر؟</h2>
+<p data-t="secondaryHowText">قد يختلف سعر الأذن في السوق الثانوي نتيجة تغيرات أسعار الفائدة والعرض والطلب والمدة المتبقية حتى الاستحقاق وظروف السوق.</p>
 </div>
 
-
 <div class="card">
-
-<h2 data-t="compareTitle">
-
-مقارنة بين السوقين
-
-</h2>
-
-
+<h2 data-t="compareTitle">مقارنة بين السوقين</h2>
 <table>
-
 <thead>
-
 <tr>
-
-<th data-t="factor">
-العنصر
-</th>
-
-<th data-t="primary">
-السوق الأولي
-</th>
-
-<th data-t="secondary">
-السوق الثانوي
-</th>
-
+<th data-t="factor">العنصر</th>
+<th data-t="primary">السوق الأولي</th>
+<th data-t="secondary">السوق الثانوي</th>
 </tr>
-
 </thead>
-
-
 <tbody>
-
 <tr>
-
-<td data-t="timing">
-التوقيت
-</td>
-
-<td data-t="issue">
-عند الإصدار
-</td>
-
-<td data-t="afterIssue">
-بعد الإصدار
-</td>
-
+<td data-t="timing">التوقيت</td>
+<td data-t="issue">عند الإصدار</td>
+<td data-t="afterIssue">بعد الإصدار</td>
 </tr>
-
-
 <tr>
-
-<td data-t="purpose">
-الغرض
-</td>
-
-<td data-t="newBills">
-شراء إصدار جديد
-</td>
-
-<td data-t="trade">
-التداول قبل الاستحقاق
-</td>
-
+<td data-t="purpose">الغرض</td>
+<td data-t="newBills">شراء إصدار جديد</td>
+<td data-t="trade">التداول قبل الاستحقاق</td>
 </tr>
-
-
 <tr>
-
-<td data-t="price">
-السعر
-</td>
-
-<td data-t="issuePrice">
-وفق آلية الإصدار
-</td>
-
-<td data-t="marketPrice">
-يتأثر بالسوق
-</td>
-
+<td data-t="price">السعر</td>
+<td data-t="issuePrice">وفق آلية الإصدار</td>
+<td data-t="marketPrice">يتأثر بالسوق</td>
 </tr>
-
 </tbody>
-
 </table>
-
 </div>
-
 
 <div class="card">
-
-<h2 data-t="factorsTitle">
-
-عوامل تؤثر في السوق الثانوي
-
-</h2>
-
-
+<h2 data-t="factorsTitle">عوامل تؤثر في السوق الثانوي</h2>
 <ul>
-
-<li data-t="factor1">
-مستويات أسعار الفائدة.
-</li>
-
-<li data-t="factor2">
-العرض والطلب.
-</li>
-
-<li data-t="factor3">
-المدة المتبقية حتى الاستحقاق.
-</li>
-
-<li data-t="factor4">
-ظروف السوق والسيولة.
-</li>
-
-<li data-t="factor5">
-سعر أو عائد الأذون الجديدة.
-</li>
-
+<li data-t="factor1">مستويات أسعار الفائدة.</li>
+<li data-t="factor2">العرض والطلب.</li>
+<li data-t="factor3">المدة المتبقية حتى الاستحقاق.</li>
+<li data-t="factor4">ظروف السوق والسيولة.</li>
+<li data-t="factor5">سعر أو عائد الأذون الجديدة.</li>
 </ul>
-
 </div>
-
 
 <div class="card info">
-
-<h2 data-t="investorTitle">
-
-ماذا يعني ذلك للمستثمر؟
-
-</h2>
-
-
-<p data-t="investorText">
-
-في السوق الأولي يكون التركيز على شروط الإصدار الجديد، بينما في السوق الثانوي قد يكون السعر مختلفًا عن سعر الإصدار نتيجة تغير ظروف السوق.
-
-</p>
-
+<h2 data-t="investorTitle">ماذا يعني ذلك للمستثمر؟</h2>
+<p data-t="investorText">في السوق الأولي يكون التركيز على شروط الإصدار الجديد، بينما في السوق الثانوي قد يكون السعر مختلفًا عن سعر الإصدار نتيجة تغير ظروف السوق.</p>
 </div>
-
 
 <div class="card">
-
-<h2 data-t="calculatorTitle">
-
-علاقة الحاسبة بالسوق
-
-</h2>
-
-
-<p data-t="calculatorText">
-
-الحاسبة تساعد في إجراء الحسابات التقديرية بناءً على القيمة الاسمية ومعدل العائد وعدد الأيام التي يتم إدخالها. ولا تعتبر سعرًا فعليًا لأي سوق.
-
-</p>
-
+<h2 data-t="calculatorTitle">علاقة الحاسبة بالسوق</h2>
+<p data-t="calculatorText">الحاسبة تساعد في إجراء الحسابات التقديرية بناءً على القيمة الاسمية ومعدل العائد وعدد الأيام التي يتم إدخالها. ولا تعتبر سعرًا فعليًا لأي سوق.</p>
 </div>
-
 
 <div class="card warning">
-
-<h2 data-t="warningTitle">
-
-⚠️ تنبيه مهم
-
-</h2>
-
-
-<p data-t="warningText">
-
-أسعار أذون الخزانة الفعلية وعوائدها قد تختلف حسب الإصدار والسوق والوقت والجهة التي يتم التعامل من خلالها.
-
-</p>
+<h2 data-t="warningTitle">⚠️ تنبيه مهم</h2>
+<p data-t="warningText">أسعار أذون الخزانة الفعلية وعوائدها قد تختلف حسب الإصدار والسوق والوقت والجهة التي يتم التعامل من خلالها.</p>
+</div>
 
 </div>
 
+<button class="back-btn" id="backBtn" onclick="goBack()">← العودة إلى الحاسبة</button>
 
-<a
-    class="back"
-    href="index.html"
-    data-t="back">
+<footer class="footer">
 
-🧮 العودة إلى الحاسبة
-
-</a>
-
-
-</main>
-
-
-<footer>
-
-<div data-t="footer">
-
-حاسبة أذون الخزانة المصرية
-
+<div class="footer-links">
+<a href="privacy.html" data-t="privacy">سياسة الخصوصية</a>
+<a href="about.html" data-t="guide">دليل أذون الخزانة</a>
 </div>
 
-
-<div>
-
-<a
-    href="privacy.html"
-    data-t="privacy">
-
-سياسة الخصوصية
-
-</a>
-
-|
-
-<a
-    href="about.html"
-    data-t="guide">
-
-الدليل
-
-</a>
-
-</div>
+<div class="developer" data-t="developer">أ/ طارق متولي</div>
 
 </footer>
 
-
 </div>
 
-
 <script>
-
 const translations={
-
 ar:{
-brand:"حاسبة أذون الخزانة المصرية",
-title:"🏦 أسواق أذون الخزانة المصرية",
-intro:"يمكن تداول أذون الخزانة من خلال السوق الأولي عند الإصدار، أو السوق الثانوي بعد الإصدار وفقًا للأنظمة والقواعد المعمول بها.",
-
-primaryBadge:"السوق الأولي",
-primaryTitle:"ما هو السوق الأولي؟",
-primaryText:"هو السوق الذي يتم فيه طرح أذون الخزانة الجديدة للاكتتاب وفقًا لمواعيد وشروط الإصدار المحددة.",
-primaryHow:"كيف يعمل؟",
-primaryHowText:"يتقدم المستثمر للاكتتاب في الإصدار من خلال القنوات والجهات المالية المتاحة، ويتم تحديد سعر أو عائد الإصدار وفقًا لآلية الطرح.",
-
-secondaryBadge:"السوق الثانوي",
-secondaryTitle:"ما هو السوق الثانوي؟",
-secondaryText:"هو السوق الذي يمكن من خلاله تداول أذون الخزانة بعد إصدارها وقبل تاريخ استحقاقها، وفقًا للقواعد وآليات التداول المتاحة.",
-secondaryHow:"لماذا يختلف السعر؟",
-secondaryHowText:"قد يختلف سعر الأذن في السوق الثانوي نتيجة تغيرات أسعار الفائدة والعرض والطلب والمدة المتبقية حتى الاستحقاق وظروف السوق.",
-
-compareTitle:"مقارنة بين السوقين",
-factor:"العنصر",
-primary:"السوق الأولي",
-secondary:"السوق الثانوي",
-timing:"التوقيت",
-issue:"عند الإصدار",
-afterIssue:"بعد الإصدار",
-purpose:"الغرض",
-newBills:"شراء إصدار جديد",
-trade:"التداول قبل الاستحقاق",
-price:"السعر",
-issuePrice:"وفق آلية الإصدار",
-marketPrice:"يتأثر بالسوق",
-
-factorsTitle:"عوامل تؤثر في السوق الثانوي",
-factor1:"مستويات أسعار الفائدة.",
-factor2:"العرض والطلب.",
-factor3:"المدة المتبقية حتى الاستحقاق.",
-factor4:"ظروف السوق والسيولة.",
-factor5:"سعر أو عائد الأذون الجديدة.",
-
-investorTitle:"ماذا يعني ذلك للمستثمر؟",
-investorText:"في السوق الأولي يكون التركيز على شروط الإصدار الجديد، بينما في السوق الثانوي قد يكون السعر مختلفًا عن سعر الإصدار نتيجة تغير ظروف السوق.",
-
-calculatorTitle:"علاقة الحاسبة بالسوق",
-calculatorText:"الحاسبة تساعد في إجراء الحسابات التقديرية بناءً على القيمة الاسمية ومعدل العائد وعدد الأيام التي يتم إدخالها. ولا تعتبر سعرًا فعليًا لأي سوق.",
-
-warningTitle:"⚠️ تنبيه مهم",
-warningText:"أسعار أذون الخزانة الفعلية وعوائدها قد تختلف حسب الإصدار والسوق والوقت والجهة التي يتم التعامل من خلالها.",
-
-back:"🧮 العودة إلى الحاسبة",
-footer:"حاسبة أذون الخزانة المصرية",
-privacy:"سياسة الخصوصية",
-guide:"الدليل"
+    brand:"حاسبة أذون الخزانة المصرية",
+    title:"🏦 أسواق أذون الخزانة المصرية",
+    intro:"يمكن تداول أذون الخزانة من خلال السوق الأولي عند الإصدار، أو السوق الثانوي بعد الإصدار وفقًا للأنظمة والقواعد المعمول بها.",
+    primaryBadge:"السوق الأولي",
+    primaryTitle:"ما هو السوق الأولي؟",
+    primaryText:"هو السوق الذي يتم فيه طرح أذون الخزانة الجديدة للاكتتاب وفقًا لمواعيد وشروط الإصدار المحددة.",
+    primaryHow:"كيف يعمل؟",
+    primaryHowText:"يتقدم المستثمر للاكتتاب في الإصدار من خلال القنوات والجهات المالية المتاحة، ويتم تحديد سعر أو عائد الإصدار وفقًا لآلية الطرح.",
+    secondaryBadge:"السوق الثانوي",
+    secondaryTitle:"ما هو السوق الثانوي؟",
+    secondaryText:"هو السوق الذي يمكن من خلاله تداول أذون الخزانة بعد إصدارها وقبل تاريخ استحقاقها، وفقًا للقواعد وآليات التداول المتاحة.",
+    secondaryHow:"لماذا يختلف السعر؟",
+    secondaryHowText:"قد يختلف سعر الأذن في السوق الثانوي نتيجة تغيرات أسعار الفائدة والعرض والطلب والمدة المتبقية حتى الاستحقاق وظروف السوق.",
+    compareTitle:"مقارنة بين السوقين",
+    factor:"العنصر",
+    primary:"السوق الأولي",
+    secondary:"السوق الثانوي",
+    timing:"التوقيت",
+    issue:"عند الإصدار",
+    afterIssue:"بعد الإصدار",
+    purpose:"الغرض",
+    newBills:"شراء إصدار جديد",
+    trade:"التداول قبل الاستحقاق",
+    price:"السعر",
+    issuePrice:"وفق آلية الإصدار",
+    marketPrice:"يتأثر بالسوق",
+    factorsTitle:"عوامل تؤثر في السوق الثانوي",
+    factor1:"مستويات أسعار الفائدة.",
+    factor2:"العرض والطلب.",
+    factor3:"المدة المتبقية حتى الاستحقاق.",
+    factor4:"ظروف السوق والسيولة.",
+    factor5:"سعر أو عائد الأذون الجديدة.",
+    investorTitle:"ماذا يعني ذلك للمستثمر؟",
+    investorText:"في السوق الأولي يكون التركيز على شروط الإصدار الجديد، بينما في السوق الثانوي قد يكون السعر مختلفًا عن سعر الإصدار نتيجة تغير ظروف السوق.",
+    calculatorTitle:"علاقة الحاسبة بالسوق",
+    calculatorText:"الحاسبة تساعد في إجراء الحسابات التقديرية بناءً على القيمة الاسمية ومعدل العائد وعدد الأيام التي يتم إدخالها. ولا تعتبر سعرًا فعليًا لأي سوق.",
+    warningTitle:"⚠️ تنبيه مهم",
+    warningText:"أسعار أذون الخزانة الفعلية وعوائدها قد تختلف حسب الإصدار والسوق والوقت والجهة التي يتم التعامل من خلالها.",
+    back:"← العودة إلى الحاسبة",
+    footer:"حاسبة أذون الخزانة المصرية",
+    privacy:"سياسة الخصوصية",
+    guide:"دليل أذون الخزانة",
+    developer:"أ/ طارق متولي"
 },
-
 en:{
-brand:"Egyptian Treasury Bills Calculator",
-title:"🏦 Egyptian Treasury Bills Markets",
-intro:"Treasury Bills may be issued through the primary market and traded in the secondary market according to applicable rules.",
-
-primaryBadge:"Primary Market",
-primaryTitle:"What is the Primary Market?",
-primaryText:"The market where new Treasury Bills are offered for subscription according to specified issue dates and terms.",
-primaryHow:"How does it work?",
-primaryHowText:"Investors subscribe through available financial channels, while the issue price or yield is determined according to the offering mechanism.",
-
-secondaryBadge:"Secondary Market",
-secondaryTitle:"What is the Secondary Market?",
-secondaryText:"The market where Treasury Bills can be traded after issuance and before maturity according to applicable trading rules.",
-secondaryHow:"Why does the price change?",
-secondaryHowText:"Secondary market prices may change due to interest rates, supply and demand, remaining maturity and market conditions.",
-
-compareTitle:"Market Comparison",
-factor:"Item",
-primary:"Primary Market",
-secondary:"Secondary Market",
-timing:"Timing",
-issue:"At issuance",
-afterIssue:"After issuance",
-purpose:"Purpose",
-newBills:"New issue purchase",
-trade:"Trading before maturity",
-price:"Price",
-issuePrice:"According to issue mechanism",
-marketPrice:"Market driven",
-
-factorsTitle:"Factors Affecting the Secondary Market",
-factor1:"Interest rate levels.",
-factor2:"Supply and demand.",
-factor3:"Remaining maturity.",
-factor4:"Market conditions and liquidity.",
-factor5:"Price or yield of new bills.",
-
-investorTitle:"What Does This Mean for Investors?",
-investorText:"In the primary market, the focus is on the terms of the new issue. In the secondary market, the price may differ due to changing market conditions.",
-
-calculatorTitle:"Calculator and Markets",
-calculatorText:"The calculator provides estimates based on nominal value, yield rate and number of days entered. It does not represent an actual market price.",
-
-warningTitle:"⚠️ Important Notice",
-warningText:"Actual Treasury Bill prices and yields may vary by issue, market, time and financial institution.",
-
-back:"🧮 Back to Calculator",
-footer:"Egyptian Treasury Bills Calculator",
-privacy:"Privacy Policy",
-guide:"Guide"
+    brand:"Egyptian Treasury Bills Calculator",
+    title:"🏦 Egyptian Treasury Bills Markets",
+    intro:"Treasury Bills may be issued through the primary market and traded in the secondary market according to applicable rules.",
+    primaryBadge:"Primary Market",
+    primaryTitle:"What is the Primary Market?",
+    primaryText:"The market where new Treasury Bills are offered for subscription according to specified issue dates and terms.",
+    primaryHow:"How does it work?",
+    primaryHowText:"Investors subscribe through available financial channels, while the issue price or yield is determined according to the offering mechanism.",
+    secondaryBadge:"Secondary Market",
+    secondaryTitle:"What is the Secondary Market?",
+    secondaryText:"The market where Treasury Bills can be traded after issuance and before maturity according to applicable trading rules.",
+    secondaryHow:"Why does the price change?",
+    secondaryHowText:"Secondary market prices may change due to interest rates, supply and demand, remaining maturity and market conditions.",
+    compareTitle:"Market Comparison",
+    factor:"Item",
+    primary:"Primary Market",
+    secondary:"Secondary Market",
+    timing:"Timing",
+    issue:"At issuance",
+    afterIssue:"After issuance",
+    purpose:"Purpose",
+    newBills:"New issue purchase",
+    trade:"Trading before maturity",
+    price:"Price",
+    issuePrice:"According to issue mechanism",
+    marketPrice:"Market driven",
+    factorsTitle:"Factors Affecting the Secondary Market",
+    factor1:"Interest rate levels.",
+    factor2:"Supply and demand.",
+    factor3:"Remaining maturity.",
+    factor4:"Market conditions and liquidity.",
+    factor5:"Price or yield of new bills.",
+    investorTitle:"What Does This Mean for Investors?",
+    investorText:"In the primary market, the focus is on the terms of the new issue. In the secondary market, the price may differ due to changing market conditions.",
+    calculatorTitle:"Calculator and Markets",
+    calculatorText:"The calculator provides estimates based on nominal value, yield rate and number of days entered. It does not represent an actual market price.",
+    warningTitle:"⚠️ Important Notice",
+    warningText:"Actual Treasury Bill prices and yields may vary by issue, market, time and financial institution.",
+    back:"← Back to Calculator",
+    footer:"Egyptian Treasury Bills Calculator",
+    privacy:"Privacy Policy",
+    guide:"Treasury Bills Guide",
+    developer:"Tarek Metwally"
 },
-
 fr:{
-brand:"Calculateur des bons du Trésor égyptiens",
-title:"🏦 Marchés des bons du Trésor égyptiens",
-intro:"Les bons du Trésor peuvent être émis sur le marché primaire et négociés sur le marché secondaire selon les règles applicables.",
-
-primaryBadge:"Marché primaire",
-primaryTitle:"Qu’est-ce que le marché primaire ?",
-primaryText:"C’est le marché où de nouveaux bons du Trésor sont proposés selon les dates et conditions de l’émission.",
-primaryHow:"Comment fonctionne-t-il ?",
-primaryHowText:"L’investisseur souscrit par les canaux financiers disponibles et le prix ou rendement est déterminé selon le mécanisme de l’émission.",
-
-secondaryBadge:"Marché secondaire",
-secondaryTitle:"Qu’est-ce que le marché secondaire ?",
-secondaryText:"C’est le marché où les bons peuvent être négociés après leur émission et avant leur échéance.",
-secondaryHow:"Pourquoi le prix change-t-il ?",
-secondaryHowText:"Le prix peut varier selon les taux d’intérêt, l’offre et la demande, la durée restante et les conditions du marché.",
-
-compareTitle:"Comparaison des marchés",
-factor:"Élément",
-primary:"Marché primaire",
-secondary:"Marché secondaire",
-timing:"Moment",
-issue:"À l’émission",
-afterIssue:"Après l’émission",
-purpose:"Objectif",
-newBills:"Nouvelle émission",
-trade:"Négociation avant échéance",
-price:"Prix",
-issuePrice:"Selon l’émission",
-marketPrice:"Déterminé par le marché",
-
-factorsTitle:"Facteurs du marché secondaire",
-factor1:"Niveaux des taux d’intérêt.",
-factor2:"Offre et demande.",
-factor3:"Durée restante.",
-factor4:"Conditions du marché et liquidité.",
-factor5:"Prix ou rendement des nouveaux bons.",
-
-investorTitle:"Que signifie cela pour l’investisseur ?",
-investorText:"Sur le marché primaire, l’attention porte sur les conditions de la nouvelle émission. Sur le marché secondaire, le prix peut varier avec les conditions du marché.",
-
-calculatorTitle:"Calculateur et marchés",
-calculatorText:"Le calculateur fournit des estimations selon la valeur nominale, le rendement et le nombre de jours saisis. Il ne représente pas un prix réel du marché.",
-
-warningTitle:"⚠️ Avis important",
-warningText:"Les prix et rendements réels peuvent varier selon l’émission, le marché, le moment et l’établissement financier.",
-
-back:"🧮 Retour au calculateur",
-footer:"Calculateur des bons du Trésor égyptiens",
-privacy:"Politique de confidentialité",
-guide:"Guide"
+    brand:"Calculateur des bons du Trésor égyptiens",
+    title:"🏦 Marchés des bons du Trésor égyptiens",
+    intro:"Les bons du Trésor peuvent être émis sur le marché primaire et négociés sur le marché secondaire selon les règles applicables.",
+    primaryBadge:"Marché primaire",
+    primaryTitle:"Qu’est-ce que le marché primaire ?",
+    primaryText:"C’est le marché où de nouveaux bons du Trésor sont proposés selon les dates et conditions de l’émission.",
+    primaryHow:"Comment fonctionne-t-il ?",
+    primaryHowText:"L’investisseur souscrit par les canaux financiers disponibles et le prix ou rendement est déterminé selon le mécanisme de l’émission.",
+    secondaryBadge:"Marché secondaire",
+    secondaryTitle:"Qu’est-ce que le marché secondaire ?",
+    secondaryText:"C’est le marché où les bons peuvent être négociés après leur émission et avant leur échéance.",
+    secondaryHow:"Pourquoi le prix change-t-il ?",
+    secondaryHowText:"Le prix peut varier selon les taux d’intérêt, l’offre et la demande, la durée restante et les conditions du marché.",
+    compareTitle:"Comparaison des marchés",
+    factor:"Élément",
+    primary:"Marché primaire",
+    secondary:"Marché secondaire",
+    timing:"Moment",
+    issue:"À l’émission",
+    afterIssue:"Après l’émission",
+    purpose:"Objectif",
+    newBills:"Nouvelle émission",
+    trade:"Négociation avant échéance",
+    price:"Prix",
+    issuePrice:"Selon l’émission",
+    marketPrice:"Déterminé par le marché",
+    factorsTitle:"Facteurs du marché secondaire",
+    factor1:"Niveaux des taux d’intérêt.",
+    factor2:"Offre et demande.",
+    factor3:"Durée restante.",
+    factor4:"Conditions du marché et liquidité.",
+    factor5:"Prix ou rendement des nouveaux bons.",
+    investorTitle:"Que signifie cela pour l’investisseur ?",
+    investorText:"Sur le marché primaire, l’attention porte sur les conditions de la nouvelle émission. Sur le marché secondaire, le prix peut varier avec les conditions du marché.",
+    calculatorTitle:"Calculateur et marchés",
+    calculatorText:"Le calculateur fournit des estimations selon la valeur nominale, le rendement et le nombre de jours saisis. Il ne représente pas un prix réel du marché.",
+    warningTitle:"⚠️ Avis important",
+    warningText:"Les prix et rendements réels peuvent varier selon l’émission, le marché, le moment et l’établissement financier.",
+    back:"← Retour au calculateur",
+    footer:"Calculateur des bons du Trésor égyptiens",
+    privacy:"Politique de confidentialité",
+    guide:"Guide des bons du Trésor",
+    developer:"Tarek Metwally"
 },
-
 it:{
-brand:"Calcolatore dei Buoni del Tesoro egiziani",
-title:"🏦 Mercati dei Buoni del Tesoro egiziani",
-intro:"I Buoni del Tesoro possono essere emessi sul mercato primario e negoziati sul mercato secondario secondo le regole applicabili.",
-
-primaryBadge:"Mercato primario",
-primaryTitle:"Cos’è il mercato primario?",
-primaryText:"È il mercato in cui vengono offerti nuovi Buoni del Tesoro secondo le date e le condizioni dell’emissione.",
-primaryHow:"Come funziona?",
-primaryHowText:"L’investitore sottoscrive tramite i canali finanziari disponibili e il prezzo o rendimento viene determinato secondo il meccanismo di emissione.",
-
-secondaryBadge:"Mercato secondario",
-secondaryTitle:"Cos’è il mercato secondario?",
-secondaryText:"È il mercato in cui i Buoni possono essere negoziati dopo l’emissione e prima della scadenza.",
-secondaryHow:"Perché cambia il prezzo?",
-secondaryHowText:"Il prezzo può variare in base ai tassi d’interesse, domanda e offerta, durata residua e condizioni di mercato.",
-
-compareTitle:"Confronto dei mercati",
-factor:"Elemento",
-primary:"Mercato primario",
-secondary:"Mercato secondario",
-timing:"Momento",
-issue:"All’emissione",
-afterIssue:"Dopo l’emissione",
-purpose:"Scopo",
-newBills:"Nuova emissione",
-trade:"Negoziazione prima della scadenza",
-price:"Prezzo",
-issuePrice:"Secondo l’emissione",
-marketPrice:"Determinato dal mercato",
-
-factorsTitle:"Fattori del mercato secondario",
-factor1:"Livelli dei tassi d’interesse.",
-factor2:"Domanda e offerta.",
-factor3:"Durata residua.",
-factor4:"Condizioni di mercato e liquidità.",
-factor5:"Prezzo o rendimento dei nuovi Buoni.",
-
-investorTitle:"Cosa significa per l’investitore?",
-investorText:"Nel mercato primario l’attenzione è sulle condizioni della nuova emissione. Nel mercato secondario il prezzo può variare con le condizioni di mercato.",
-
-calculatorTitle:"Calcolatore e mercati",
-calculatorText:"Il calcolatore fornisce stime basate su valore nominale, rendimento e giorni inseriti. Non rappresenta un prezzo reale di mercato.",
-
-warningTitle:"⚠️ Avviso importante",
-warningText:"Prezzi e rendimenti effettivi possono variare in base all’emissione, al mercato, al momento e all’istituto finanziario.",
-
-back:"🧮 Torna al calcolatore",
-footer:"Calcolatore dei Buoni del Tesoro egiziani",
-privacy:"Privacy Policy",
-guide:"Guida"
+    brand:"Calcolatore dei Buoni del Tesoro egiziani",
+    title:"🏦 Mercati dei Buoni del Tesoro egiziani",
+    intro:"I Buoni del Tesoro possono essere emessi sul mercato primario e negoziati sul mercato secondario secondo le regole applicabili.",
+    primaryBadge:"Mercato primario",
+    primaryTitle:"Cos’è il mercato primario?",
+    primaryText:"È il mercato in cui vengono offerti nuovi Buoni del Tesoro secondo le date e le condizioni dell’emissione.",
+    primaryHow:"Come funziona?",
+    primaryHowText:"L’investitore sottoscrive tramite i canali finanziari disponibili e il prezzo o rendimento viene determinato secondo il meccanismo di emissione.",
+    secondaryBadge:"Mercato secondario",
+    secondaryTitle:"Cos’è il mercato secondario?",
+    secondaryText:"È il mercato in cui i Buoni possono essere negoziati dopo l’emissione e prima della scadenza.",
+    secondaryHow:"Perché cambia il prezzo?",
+    secondaryHowText:"Il prezzo può variare in base ai tassi d’interesse, domanda e offerta, durata residua e condizioni di mercato.",
+    compareTitle:"Confronto dei mercati",
+    factor:"Elemento",
+    primary:"Mercato primario",
+    secondary:"Mercato secondario",
+    timing:"Momento",
+    issue:"All’emissione",
+    afterIssue:"Dopo l’emissione",
+    purpose:"Scopo",
+    newBills:"Nuova emissione",
+    trade:"Negoziazione prima della scadenza",
+    price:"Prezzo",
+    issuePrice:"Secondo l’emissione",
+    marketPrice:"Determinato dal mercato",
+    factorsTitle:"Fattori del mercato secondario",
+    factor1:"Livelli dei tassi d’interesse.",
+    factor2:"Domanda e offerta.",
+    factor3:"Durata residua.",
+    factor4:"Condizioni di mercato e liquidità.",
+    factor5:"Prezzo o rendimento dei nuovi Buoni.",
+    investorTitle:"Cosa significa per l’investitore?",
+    investorText:"Nel mercato primario l’attenzione è sulle condizioni della nuova emissione. Nel mercato secondario il prezzo può variare con le condizioni di mercato.",
+    calculatorTitle:"Calcolatore e mercati",
+    calculatorText:"Il calcolatore fornisce stime basate su valore nominale, rendimento e giorni inseriti. Non rappresenta un prezzo reale di mercato.",
+    warningTitle:"⚠️ Avviso importante",
+    warningText:"Prezzi e rendimenti effettivi possono variare in base all’emissione, al mercato, al momento e all’istituto finanziario.",
+    back:"🧮 Torna al calcolatore",
+    footer:"Calcolatore dei Buoni del Tesoro egiziani",
+    privacy:"Privacy Policy",
+    guide:"Guida ai Buoni del Tesoro",
+    developer:"Tarek Metwally"
 },
-
 de:{
-brand:"Ägyptischer Schatzwechsel-Rechner",
-title:"🏦 Märkte für ägyptische Schatzwechsel",
-intro:"Schatzwechsel können am Primärmarkt ausgegeben und am Sekundärmarkt gemäß den geltenden Regeln gehandelt werden.",
-
-primaryBadge:"Primärmarkt",
-primaryTitle:"Was ist der Primärmarkt?",
-primaryText:"Der Markt, an dem neue Schatzwechsel gemäß den festgelegten Ausgabezeiten und Bedingungen angeboten werden.",
-primaryHow:"Wie funktioniert er?",
-primaryHowText:"Anleger zeichnen über verfügbare Finanzkanäle. Preis oder Rendite werden gemäß dem Ausgabeverfahren bestimmt.",
-
-secondaryBadge:"Sekundärmarkt",
-secondaryTitle:"Was ist der Sekundärmarkt?",
-secondaryText:"Der Markt, an dem Schatzwechsel nach der Ausgabe und vor der Fälligkeit gehandelt werden können.",
-secondaryHow:"Warum ändert sich der Preis?",
-secondaryHowText:"Der Preis kann sich durch Zinssätze, Angebot und Nachfrage, Restlaufzeit und Marktbedingungen verändern.",
-
-compareTitle:"Marktvergleich",
-factor:"Element",
-primary:"Primärmarkt",
-secondary:"Sekundärmarkt",
-timing:"Zeitpunkt",
-issue:"Bei Ausgabe",
-afterIssue:"Nach Ausgabe",
-purpose:"Zweck",
-newBills:"Neue Ausgabe",
-trade:"Handel vor Fälligkeit",
-price:"Preis",
-issuePrice:"Gemäß Ausgabe",
-marketPrice:"Marktbestimmt",
-
-factorsTitle:"Faktoren des Sekundärmarktes",
-factor1:"Zinsniveau.",
-factor2:"Angebot und Nachfrage.",
-factor3:"Restlaufzeit.",
-factor4:"Marktbedingungen und Liquidität.",
-factor5:"Preis oder Rendite neuer Schatzwechsel.",
-
-investorTitle:"Was bedeutet das für Anleger?",
-investorText:"Am Primärmarkt stehen die Bedingungen der neuen Ausgabe im Mittelpunkt. Am Sekundärmarkt kann der Preis aufgrund veränderter Marktbedingungen abweichen.",
-
-calculatorTitle:"Rechner und Märkte",
-calculatorText:"Der Rechner liefert Schätzungen anhand von Nominalwert, Rendite und eingegebenen Tagen. Er stellt keinen tatsächlichen Marktpreis dar.",
-
-warningTitle:"⚠️ Wichtiger Hinweis",
-warningText:"Tatsächliche Preise und Renditen können je nach Ausgabe, Markt, Zeitpunkt und Finanzinstitut variieren.",
-
-back:"🧮 Zum Rechner",
-footer:"Ägyptischer Schatzwechsel-Rechner",
-privacy:"Datenschutz",
-guide:"Leitfaden"
+    brand:"Ägyptischer Schatzwechsel-Rechner",
+    title:"🏦 Märkte für ägyptische Schatzwechsel",
+    intro:"Schatzwechsel können am Primärmarkt ausgegeben und am Sekundärmarkt gemäß den geltenden Regeln gehandelt werden.",
+    primaryBadge:"Primärmarkt",
+    primaryTitle:"Was ist der Primärmarkt?",
+    primaryText:"Der Markt, an dem neue Schatzwechsel gemäß den festgelegten Ausgabezeiten und Bedingungen angeboten werden.",
+    primaryHow:"Wie funktioniert er?",
+    primaryHowText:"Anleger zeichnen über verfügbare Finanzkanäle. Preis oder Rendite werden gemäß dem Ausgabeverfahren bestimmt.",
+    secondaryBadge:"Sekundärmarkt",
+    secondaryTitle:"Was ist der Sekundärmarkt?",
+    secondaryText:"Der Markt, an dem Schatzwechsel nach der Ausgabe und vor der Fälligkeit gehandelt werden können.",
+    secondaryHow:"Warum ändert sich der Preis?",
+    secondaryHowText:"Der Preis kann sich durch Zinssätze, Angebot und Nachfrage, Restlaufzeit und Marktbedingungen verändern.",
+    compareTitle:"Marktvergleich",
+    factor:"Element",
+    primary:"Primärmarkt",
+    secondary:"Sekundärmarkt",
+    timing:"Zeitpunkt",
+    issue:"Bei Ausgabe",
+    afterIssue:"Nach Ausgabe",
+    purpose:"Zweck",
+    newBills:"Neue Ausgabe",
+    trade:"Handel vor Fälligkeit",
+    price:"Preis",
+    issuePrice:"Gemäß Ausgabe",
+    marketPrice:"Marktbestimmt",
+    factorsTitle:"Faktoren des Sekundärmarktes",
+    factor1:"Zinsniveau.",
+    factor2:"Angebot und Nachfrage.",
+    factor3:"Restlaufzeit.",
+    factor4:"Marktbedingungen und Liquidität.",
+    factor5:"Preis oder Rendite neuer Schatzwechsel.",
+    investorTitle:"Was bedeutet das für Anleger?",
+    investorText:"Am Primärmarkt stehen die Bedingungen der neuen Ausgabe im Mittelpunkt. Am Sekundärmarkt kann der Preis aufgrund veränderter Marktbedingungen abweichen.",
+    calculatorTitle:"Rechner und Märkte",
+    calculatorText:"Der Rechner liefert Schätzungen anhand von Nominalwert, Rendite und eingegebenen Tagen. Er stellt keinen tatsächlichen Marktpreis dar.",
+    warningTitle:"⚠️ Wichtiger Hinweis",
+    warningText:"Tatsächliche Preise und Renditen können je nach Ausgabe, Markt, Zeitpunkt und Finanzinstitut variieren.",
+    back:"🧮 Zum Rechner",
+    footer:"Ägyptischer Schatzwechsel-Rechner",
+    privacy:"Datenschutz",
+    guide:"Schatzwechsel-Leitfaden",
+    developer:"Tarek Metwally"
 }
-
 };
 
-
 function setLang(lang){
+    const chosen = translations[lang] ? lang : "ar";
+    localStorage.setItem("calculatorLanguage", chosen);
+    localStorage.setItem("tb_lang", chosen);
 
-localStorage.setItem(
-"tb_lang",
-lang
-);
+    document.documentElement.lang = chosen;
+    document.documentElement.dir = chosen === "ar" ? "rtl" : "ltr";
+    document.getElementById("language").value = chosen;
 
-document.documentElement.lang=lang;
+    document.querySelectorAll("[data-t]").forEach(el => {
+        const key = el.dataset.t;
+        if(translations[chosen][key]){
+            el.textContent = translations[chosen][key];
+        }
+    });
 
-document.documentElement.dir=
-    lang==="ar" ? "rtl" : "ltr";
-
-document.getElementById("language").value=lang;
-
-document.querySelectorAll(
-"[data-t]"
-).forEach(el=>{
-
-    const key=el.dataset.t;
-
-    if(translations[lang][key]){
-
-        el.textContent=
-            translations[lang][key];
-
-    }
-
-});
-
+    document.getElementById("backBtn").textContent = translations[chosen].back;
 }
 
+function goBack(){
+    window.location.href = "index.html";
+}
 
-setLang(
-localStorage.getItem("tb_lang")
-||"ar"
-);
+const initialLang =
+    localStorage.getItem("calculatorLanguage") ||
+    localStorage.getItem("tb_lang") ||
+    "ar";
 
-
-document.addEventListener(
-"contextmenu",
-e=>e.preventDefault()
-);
-
+setLang(initialLang);
 </script>
 
 </body>
