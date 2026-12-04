@@ -3,57 +3,36 @@
 
 <head>
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width,
-initial-scale=1,
-maximum-scale=1,
-minimum-scale=1,
-user-scalable=no,
-viewport-fit=cover">
-
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
 <title>حساب أرباح أذون الخزانة المصرية</title>
 
 <style>
-
-:root{
-    --gold:#e8bd45;
-    --gold2:#ffd21c;
-    --white:#ffffff;
-    --navy:#020b17;
-    --navy2:#07182c;
-    --navy3:#0b2743;
-    --danger:#dc2626;
-}
-
 *{
     box-sizing:border-box;
     -webkit-tap-highlight-color:transparent;
 }
 
-html{
+html,body{
     margin:0;
     padding:0;
     width:100%;
-    overflow-x:hidden;
+    height:100%;
+    height:100dvh;
+    overflow:hidden;
+    overscroll-behavior:none;
+    background:#050505 !important;
+    background-color:#050505 !important;
 }
 
 body{
-    margin:0;
-    padding:0;
-    width:100%;
-    min-height:100vh;
-
-    background:
-        radial-gradient(
-            circle at 50% 8%,
-            #173c61 0%,
-            #0b1f38 30%,
-            #030d1c 72%,
-            #010812 100%
-        );
-
-    color:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:
+        max(12px, env(safe-area-inset-top))
+        10px
+        max(12px, env(safe-area-inset-bottom));
 
     font-family:
         "Geeza Pro",
@@ -62,309 +41,228 @@ body{
         BlinkMacSystemFont,
         sans-serif;
 
-    line-height:1.75;
-
-    overflow-x:hidden;
-    overflow-y:auto;
-
-    -webkit-text-size-adjust:100%;
+    color:#fff;
     touch-action:manipulation;
 }
 
 a{
-    color:var(--gold2);
+    color:#e7c04f;
     text-decoration:none;
 }
 
-.page{
-    width:calc(100% - 12px);
-    max-width:460px;
+.app{
+    width:100%;
+    max-width:450px;
+    height:100%;
+    max-height:780px;
+    margin:0 auto;
+    padding:14px 12px 12px;
 
-    margin:6px auto;
+    border:1px solid #c99b32;
+    border-radius:20px;
 
-    border:2px solid var(--gold);
-    border-radius:22px;
+    background:#050505;
+    box-shadow:none;
 
-    background:
-        radial-gradient(
-            ellipse at 50% 0%,
-            rgba(30,79,126,.48) 0%,
-            transparent 42%
-        ),
-        linear-gradient(
-            145deg,
-            #020b17 0%,
-            #07182c 25%,
-            #0b2743 48%,
-            #06182c 72%,
-            #020a15 100%
-        );
-
-    box-shadow:
-        inset 0 0 35px rgba(0,0,0,.65),
-        inset 0 1px 2px rgba(255,255,255,.12),
-        0 10px 30px rgba(0,0,0,.5);
-
-    overflow:hidden;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
 }
 
 .header{
     position:relative;
-    padding:9px 9px 8px;
-
-    border-bottom:
-        1px solid rgba(232,189,69,.45);
-}
-
-.header-title{
-    text-align:center;
-
-    color:var(--gold2);
-
-    font-size:21px;
-    font-weight:700;
-
-    line-height:1.2;
-
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-
-    padding:2px 82px 4px;
+    min-height:78px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 5px 10px;
+    border-bottom:1px solid rgba(201,155,50,.5);
 }
 
 .lang-select{
     position:absolute;
-
-    top:8px;
-    left:8px;
-
-    width:82px;
-    height:30px;
-
-    padding:0 5px;
-
-    border:1px solid var(--gold);
-    border-radius:9px;
-
-    background:#061321;
-    color:var(--white);
-
+    left:0;
+    top:0;
+    width:78px;
+    height:28px;
+    padding:0 6px;
+    border:1px solid #80621f;
+    border-radius:8px;
+    background:#090909;
+    color:#e9c55d;
     font-family:inherit;
-    font-size:11px;
-
+    font-size:10px;
     outline:none;
 }
 
-main{
-    padding:11px;
+.title-space{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:40px;
+}
+
+.header-title{
+    width:100%;
+    text-align:center;
+    color:#f5d36b;
+    font-size:18px;
+    font-weight:600;
+    line-height:1.15;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+
+.scroll-area{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
+
+    margin:8px 0;
+    padding:6px 8px;
+    border:1px solid #373737;
+    border-radius:12px;
+    background:#0b0b0b;
 }
 
 h1{
-    margin:4px 0 12px;
-
+    margin:2px 0 8px;
     text-align:center;
-
-    color:var(--gold2);
-
-    font-size:21px;
-    font-weight:700;
-
+    color:#f5d36b;
+    font-size:16px;
+    font-weight:600;
     line-height:1.3;
 }
 
 h2{
-    margin:0 0 6px;
-
-    color:var(--gold2);
-
-    font-size:17px;
-    font-weight:700;
-
-    line-height:1.4;
+    margin:0 0 4px;
+    color:#e7c04f;
+    font-size:12.5px;
+    font-weight:600;
+    line-height:1.35;
 }
 
 p{
-    margin:5px 0;
-    color:var(--white);
-
-    font-size:14px;
+    margin:3px 0;
+    color:#d8d8d8;
+    font-size:11px;
+    line-height:1.55;
+    font-weight:400;
 }
 
 .card{
-    margin:9px 0;
-    padding:11px;
-
-    border:1px solid rgba(232,189,69,.7);
-    border-radius:14px;
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(8,24,43,.96),
-            rgba(3,12,25,.98)
-        );
-
-    box-shadow:
-        inset 0 0 15px rgba(0,0,0,.35);
+    margin:6px 0;
+    padding:8px 10px;
+    border:1px solid rgba(201,155,50,.45);
+    border-radius:11px;
+    background:#090909;
 }
 
 .example{
-    border-color:var(--gold2);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(70,53,13,.45),
-            rgba(15,22,25,.95)
-        );
+    border-color:rgba(245,211,107,.75);
+    background:#131007;
 }
 
 .warning{
-    border-color:var(--danger);
-
-    background:
-        linear-gradient(
-            145deg,
-            rgba(91,20,20,.55),
-            rgba(20,8,12,.95)
-        );
+    border-color:rgba(220,38,38,.75);
+    background:#160707;
 }
 
 .formula{
     direction:ltr;
     text-align:center;
-
-    margin:8px 0 2px;
-    padding:9px;
-
-    border:1px solid rgba(232,189,69,.65);
-    border-radius:10px;
-
-    background:#010a15;
-
-    color:var(--gold2);
-
-    font-family:
-        Arial,
-        sans-serif;
-
-    font-size:15px;
+    margin:6px 0 2px;
+    padding:7px;
+    border:1px solid rgba(201,155,50,.55);
+    border-radius:8px;
+    background:#050505;
+    color:#f5d36b;
+    font-family:Arial,sans-serif;
+    font-size:12.5px;
     font-weight:600;
-
-    line-height:1.4;
+    line-height:1.35;
 }
 
 .number{
-    color:var(--gold2);
+    color:#f5d36b;
     font-weight:600;
 }
 
 ul{
-    margin:5px 0 0;
-    padding-right:21px;
+    margin:4px 0 0;
+    padding-right:18px;
+}
+
+html[dir="ltr"] ul{
+    padding-right:0;
+    padding-left:18px;
 }
 
 li{
     margin:2px 0;
-    font-size:14px;
+    color:#d8d8d8;
+    font-size:11px;
+    line-height:1.5;
 }
 
-.back{
-    display:block;
-
-    margin-top:12px;
-    padding:10px;
-
-    text-align:center;
-
-    border-radius:11px;
-
-    background:
-        linear-gradient(
-            135deg,
-            var(--gold),
-            var(--gold2)
-        );
-
-    color:#061321;
-
+.back-btn{
+    width:100%;
+    height:40px;
+    border:1px solid #d2a83e;
+    border-radius:10px;
+    background:linear-gradient(180deg,#d9b44e 0%,#b88820 50%,#8d6519 100%);
+    color:#080808;
+    font-family:inherit;
     font-size:14px;
     font-weight:700;
+    cursor:pointer;
 }
 
-footer{
-    padding:10px;
+.back-btn:active{
+    transform:translateY(1px);
+}
 
+.footer{
+    margin-top:7px;
+    padding-top:7px;
+    border-top:1px solid rgba(255,255,255,.08);
     text-align:center;
-
-    border-top:
-        1px solid rgba(232,189,69,.35);
-
-    color:#ffffff;
-
-    font-size:11px;
 }
 
-footer div + div{
-    margin-top:4px;
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin-bottom:4px;
 }
 
-footer a{
-    margin:0 4px;
-    color:var(--gold2);
+.footer a{
+    color:#bfa14d;
+    text-decoration:none;
+    font-size:10px;
 }
 
-@media(max-width:420px){
-
-    .page{
-        width:calc(100% - 10px);
-        margin:5px auto;
-    }
-
-    .header-title{
-        font-size:19px;
-        padding-left:76px;
-        padding-right:8px;
-    }
-
-    .lang-select{
-        width:76px;
-        height:28px;
-        font-size:10px;
-        top:7px;
-        left:7px;
-    }
-
-    main{
-        padding:10px;
-    }
-
-    h1{
-        font-size:20px;
-    }
-
-    h2{
-        font-size:16px;
-    }
-
-    p,
-    li{
-        font-size:13.5px;
-    }
-
-    .formula{
-        font-size:14px;
-    }
+.developer{
+    color:#777;
+    font-size:10px;
 }
 
+@media(max-height:700px){
+    .app{ padding:10px 10px 8px; }
+    .header{ min-height:66px; padding-bottom:6px; }
+    .title-space{ margin-top:34px; }
+    .back-btn{ height:36px; }
+}
 </style>
 </head>
 
-
 <body>
 
-<div class="page">
+<div class="app">
 
 <header class="header">
 
@@ -374,520 +272,262 @@ footer a{
     onchange="setLang(this.value)"
     aria-label="Language">
 
-    <option value="ar">🇪🇬 عربي</option>
-    <option value="en">🇬🇧 English</option>
-    <option value="fr">🇫🇷 Français</option>
-    <option value="it">🇮🇹 Italiano</option>
-    <option value="de">🇩🇪 Deutsch</option>
+    <option value="ar">العربية</option>
+    <option value="en">English</option>
+    <option value="fr">Français</option>
+    <option value="it">Italiano</option>
+    <option value="de">Deutsch</option>
 
 </select>
 
-<div
-    class="header-title"
-    data-t="brand">
-
-    حاسبة أذون الخزانة المصرية
-
+<div class="title-space">
+<div class="header-title" data-t="brand">حاسبة أذون الخزانة المصرية</div>
 </div>
 
 </header>
 
+<div class="scroll-area">
 
-<main>
-
-<h1 data-t="title">
-💰 حساب أرباح أذون الخزانة المصرية
-</h1>
-
+<h1 data-t="title">💰 حساب أرباح أذون الخزانة المصرية</h1>
 
 <div class="card">
-
-<h2 data-t="idea">
-فكرة أذون الخزانة
-</h2>
-
-<p data-t="ideaText">
-تصدر أذون الخزانة عادةً بنظام الخصم، أي أن المستثمر يدفع قيمة شراء أقل من القيمة الاسمية، ثم يحصل على القيمة الاسمية عند تاريخ الاستحقاق وفقًا لشروط الإصدار.
-</p>
-
+<h2 data-t="idea">فكرة أذون الخزانة</h2>
+<p data-t="ideaText">تصدر أذون الخزانة عادةً بنظام الخصم، أي أن المستثمر يدفع قيمة شراء أقل من القيمة الاسمية، ثم يحصل على القيمة الاسمية عند تاريخ الاستحقاق وفقًا لشروط الإصدار.</p>
 </div>
-
 
 <div class="card example">
-
-<h2 data-t="exampleTitle">
-مثال مبسط
-</h2>
-
-<p data-t="exampleText">
-إذا كانت القيمة الاسمية لأذن الخزانة
-<span class="number">100,000 جنيه</span>
-وكانت قيمة الشراء
-<span class="number">95,000 جنيه</span>،
-فإن الفرق بين القيمتين يمثل العائد الإجمالي قبل أي ضرائب أو تكاليف أو خصومات أخرى.
-</p>
-
+<h2 data-t="exampleTitle">مثال مبسط</h2>
+<p data-t="exampleText">إذا كانت القيمة الاسمية لأذن الخزانة <span class="number">100,000 جنيه</span> وكانت قيمة الشراء <span class="number">95,000 جنيه</span>، فإن الفرق بين القيمتين يمثل العائد الإجمالي قبل أي ضرائب أو تكاليف أو خصومات أخرى.</p>
 </div>
-
 
 <div class="card">
-
-<h2 data-t="grossTitle">
-العائد الإجمالي
-</h2>
-
-<p data-t="grossText">
-العائد الإجمالي هو الفرق بين القيمة الاسمية وقيمة الشراء.
-</p>
-
-<div class="formula">
-العائد الإجمالي = القيمة الاسمية − قيمة الشراء
+<h2 data-t="grossTitle">العائد الإجمالي</h2>
+<p data-t="grossText">العائد الإجمالي هو الفرق بين القيمة الاسمية وقيمة الشراء.</p>
+<div class="formula">العائد الإجمالي = القيمة الاسمية − قيمة الشراء</div>
 </div>
-
-</div>
-
 
 <div class="card">
-
-<h2 data-t="taxTitle">
-الضرائب والخصومات
-</h2>
-
-<p data-t="taxText">
-قد يخضع العائد للضرائب أو الخصومات وفقًا للقواعد السارية وطبيعة المستثمر والإصدار. لذلك يجب التفرقة بين العائد الإجمالي والربح الصافي.
-</p>
-
+<h2 data-t="taxTitle">الضرائب والخصومات</h2>
+<p data-t="taxText">قد يخضع العائد للضرائب أو الخصومات وفقًا للقواعد السارية وطبيعة المستثمر والإصدار. لذلك يجب التفرقة بين العائد الإجمالي والربح الصافي.</p>
 </div>
-
 
 <div class="card">
-
-<h2 data-t="netTitle">
-الربح الصافي
-</h2>
-
-<p data-t="netText">
-الربح الصافي هو المبلغ المتبقي من العائد بعد تطبيق الضرائب أو الخصومات التي تدخل في طريقة الحساب المستخدمة.
-</p>
-
-<div class="formula">
-الربح الصافي = العائد الإجمالي − الضرائب والخصومات
+<h2 data-t="netTitle">الربح الصافي</h2>
+<p data-t="netText">الربح الصافي هو المبلغ المتبقي من العائد بعد تطبيق الضرائب أو الخصومات التي تدخل في طريقة الحساب المستخدمة.</p>
+<div class="formula">الربح الصافي = العائد الإجمالي − الضرائب والخصومات</div>
 </div>
-
-</div>
-
 
 <div class="card">
-
-<h2 data-t="factorsTitle">
-ما الذي يؤثر في الربح؟
-</h2>
-
+<h2 data-t="factorsTitle">ما الذي يؤثر في الربح؟</h2>
 <ul>
-
 <li data-t="factor1">القيمة الاسمية.</li>
-
 <li data-t="factor2">معدل العائد.</li>
-
 <li data-t="factor3">مدة الأذن بالأيام.</li>
-
 <li data-t="factor4">سعر الشراء في السوق.</li>
-
 <li data-t="factor5">الضرائب والخصومات المطبقة.</li>
-
 </ul>
-
 </div>
-
 
 <div class="card">
-
-<h2 data-t="calculatorTitle">
-دور الحاسبة
-</h2>
-
-<p data-t="calculatorText">
-تستخدم الحاسبة البيانات التي تدخلها لحساب قيمة الشراء والعائد والضريبة والربح الصافي وإجمالي المبلغ عند الاستحقاق والعائد السنوي التقديري.
-</p>
-
+<h2 data-t="calculatorTitle">دور الحاسبة</h2>
+<p data-t="calculatorText">تستخدم الحاسبة البيانات التي تدخلها لحساب قيمة الشراء والعائد والضريبة والربح الصافي وإجمالي المبلغ عند الاستحقاق والعائد السنوي التقديري.</p>
 </div>
-
 
 <div class="card warning">
-
-<h2 data-t="warningTitle">
-⚠️ تنبيه مهم
-</h2>
-
-<p data-t="warningText">
-نتائج الحاسبة تقديرية وحسابية فقط، ولا تمثل سعرًا فعليًا لأذن خزانة في بنك أو سوق، ولا تعد توصية استثمارية بالشراء أو البيع.
-</p>
+<h2 data-t="warningTitle">⚠️ تنبيه مهم</h2>
+<p data-t="warningText">نتائج الحاسبة تقديرية وحسابية فقط، ولا تمثل سعرًا فعليًا لأذن خزانة في بنك أو سوق، ولا تعد توصية استثمارية بالشراء أو البيع.</p>
+</div>
 
 </div>
 
+<button class="back-btn" id="backBtn" onclick="goBack()">← العودة إلى الحاسبة</button>
 
-<a
-    class="back"
-    href="index.html"
-    data-t="back">
+<footer class="footer">
 
-    🧮 العودة إلى الحاسبة
-
-</a>
-
-</main>
-
-
-<footer>
-
-<div data-t="footer">
-حاسبة أذون الخزانة المصرية
+<div class="footer-links">
+<a href="privacy.html" data-t="privacy">سياسة الخصوصية</a>
+<a href="about.html" data-t="guide">دليل أذون الخزانة</a>
 </div>
 
-<div>
-
-<a
-    href="privacy.html"
-    data-t="privacy">
-سياسة الخصوصية
-</a>
-
-|
-
-<a
-    href="about.html"
-    data-t="guide">
-الدليل
-</a>
-
-</div>
+<div class="developer" data-t="developer">أ/ طارق متولي</div>
 
 </footer>
 
 </div>
 
-
 <script>
-
 const translations = {
-
 ar:{
-
-brand:"حاسبة أذون الخزانة المصرية",
-
-title:"💰 حساب أرباح أذون الخزانة المصرية",
-
-idea:"فكرة أذون الخزانة",
-
-ideaText:"تصدر أذون الخزانة عادةً بنظام الخصم، أي أن المستثمر يدفع قيمة شراء أقل من القيمة الاسمية، ثم يحصل على القيمة الاسمية عند تاريخ الاستحقاق وفقًا لشروط الإصدار.",
-
-exampleTitle:"مثال مبسط",
-
-exampleText:"إذا كانت القيمة الاسمية لأذن الخزانة 100,000 جنيه وكانت قيمة الشراء 95,000 جنيه، فإن الفرق بين القيمتين يمثل العائد الإجمالي قبل أي ضرائب أو تكاليف أو خصومات أخرى.",
-
-grossTitle:"العائد الإجمالي",
-
-grossText:"العائد الإجمالي هو الفرق بين القيمة الاسمية وقيمة الشراء.",
-
-taxTitle:"الضرائب والخصومات",
-
-taxText:"قد يخضع العائد للضرائب أو الخصومات وفقًا للقواعد السارية وطبيعة المستثمر والإصدار. لذلك يجب التفرقة بين العائد الإجمالي والربح الصافي.",
-
-netTitle:"الربح الصافي",
-
-netText:"الربح الصافي هو المبلغ المتبقي من العائد بعد تطبيق الضرائب أو الخصومات التي تدخل في طريقة الحساب المستخدمة.",
-
-factorsTitle:"ما الذي يؤثر في الربح؟",
-
-factor1:"القيمة الاسمية.",
-
-factor2:"معدل العائد.",
-
-factor3:"مدة الأذن بالأيام.",
-
-factor4:"سعر الشراء في السوق.",
-
-factor5:"الضرائب والخصومات المطبقة.",
-
-calculatorTitle:"دور الحاسبة",
-
-calculatorText:"تستخدم الحاسبة البيانات التي تدخلها لحساب قيمة الشراء والعائد والضريبة والربح الصافي وإجمالي المبلغ عند الاستحقاق والعائد السنوي التقديري.",
-
-warningTitle:"⚠️ تنبيه مهم",
-
-warningText:"نتائج الحاسبة تقديرية وحسابية فقط، ولا تمثل سعرًا فعليًا لأذن خزانة في بنك أو سوق، ولا تعد توصية استثمارية بالشراء أو البيع.",
-
-back:"🧮 العودة إلى الحاسبة",
-
-footer:"حاسبة أذون الخزانة المصرية",
-
-privacy:"سياسة الخصوصية",
-
-guide:"الدليل"
-
+    brand:"حاسبة أذون الخزانة المصرية",
+    title:"💰 حساب أرباح أذون الخزانة المصرية",
+    idea:"فكرة أذون الخزانة",
+    ideaText:"تصدر أذون الخزانة عادةً بنظام الخصم، أي أن المستثمر يدفع قيمة شراء أقل من القيمة الاسمية، ثم يحصل على القيمة الاسمية عند تاريخ الاستحقاق وفقًا لشروط الإصدار.",
+    exampleTitle:"مثال مبسط",
+    exampleText:"إذا كانت القيمة الاسمية لأذن الخزانة 100,000 جنيه وكانت قيمة الشراء 95,000 جنيه، فإن الفرق بين القيمتين يمثل العائد الإجمالي قبل أي ضرائب أو تكاليف أو خصومات أخرى.",
+    grossTitle:"العائد الإجمالي",
+    grossText:"العائد الإجمالي هو الفرق بين القيمة الاسمية وقيمة الشراء.",
+    taxTitle:"الضرائب والخصومات",
+    taxText:"قد يخضع العائد للضرائب أو الخصومات وفقًا للقواعد السارية وطبيعة المستثمر والإصدار. لذلك يجب التفرقة بين العائد الإجمالي والربح الصافي.",
+    netTitle:"الربح الصافي",
+    netText:"الربح الصافي هو المبلغ المتبقي من العائد بعد تطبيق الضرائب أو الخصومات التي تدخل في طريقة الحساب المستخدمة.",
+    factorsTitle:"ما الذي يؤثر في الربح؟",
+    factor1:"القيمة الاسمية.",
+    factor2:"معدل العائد.",
+    factor3:"مدة الأذن بالأيام.",
+    factor4:"سعر الشراء في السوق.",
+    factor5:"الضرائب والخصومات المطبقة.",
+    calculatorTitle:"دور الحاسبة",
+    calculatorText:"تستخدم الحاسبة البيانات التي تدخلها لحساب قيمة الشراء والعائد والضريبة والربح الصافي وإجمالي المبلغ عند الاستحقاق والعائد السنوي التقديري.",
+    warningTitle:"⚠️ تنبيه مهم",
+    warningText:"نتائج الحاسبة تقديرية وحسابية فقط، ولا تمثل سعرًا فعليًا لأذن خزانة في بنك أو سوق، ولا تعد توصية استثمارية بالشراء أو البيع.",
+    back:"← العودة إلى الحاسبة",
+    privacy:"سياسة الخصوصية",
+    guide:"دليل أذون الخزانة",
+    developer:"أ/ طارق متولي"
 },
-
 en:{
-
-brand:"Egyptian Treasury Bills Calculator",
-
-title:"💰 Egyptian Treasury Bills Profit Calculation",
-
-idea:"Treasury Bills Concept",
-
-ideaText:"Treasury Bills are generally issued at a discount. The investor pays a purchase value below the nominal value and receives the nominal value at maturity according to the issue terms.",
-
-exampleTitle:"Simple Example",
-
-exampleText:"If the nominal value is 100,000 EGP and the purchase value is 95,000 EGP, the difference represents the gross return before any taxes, costs or other deductions.",
-
-grossTitle:"Gross Return",
-
-grossText:"Gross return is the difference between the nominal value and purchase value.",
-
-taxTitle:"Taxes and Deductions",
-
-taxText:"Returns may be subject to taxes or deductions depending on applicable rules, investor status and issue terms. Gross return should therefore be distinguished from net profit.",
-
-netTitle:"Net Profit",
-
-netText:"Net profit is the amount remaining after applying taxes or deductions included in the calculation method.",
-
-factorsTitle:"What Affects Profit?",
-
-factor1:"Nominal value.",
-
-factor2:"Yield rate.",
-
-factor3:"Maturity period in days.",
-
-factor4:"Market purchase price.",
-
-factor5:"Applicable taxes and deductions.",
-
-calculatorTitle:"What the Calculator Does",
-
-calculatorText:"The calculator uses your inputs to estimate purchase value, return, tax, net profit, total maturity amount and annualized yield.",
-
-warningTitle:"⚠️ Important Notice",
-
-warningText:"Calculator results are estimates only. They do not represent an actual Treasury Bill price at a bank or market and are not investment advice.",
-
-back:"🧮 Back to Calculator",
-
-footer:"Egyptian Treasury Bills Calculator",
-
-privacy:"Privacy Policy",
-
-guide:"Guide"
-
+    brand:"Egyptian Treasury Bills Calculator",
+    title:"💰 Egyptian Treasury Bills Profit Calculation",
+    idea:"Treasury Bills Concept",
+    ideaText:"Treasury Bills are generally issued at a discount. The investor pays a purchase value below the nominal value and receives the nominal value at maturity according to the issue terms.",
+    exampleTitle:"Simple Example",
+    exampleText:"If the nominal value is 100,000 EGP and the purchase value is 95,000 EGP, the difference represents the gross return before any taxes, costs or other deductions.",
+    grossTitle:"Gross Return",
+    grossText:"Gross return is the difference between the nominal value and purchase value.",
+    taxTitle:"Taxes and Deductions",
+    taxText:"Returns may be subject to taxes or deductions depending on applicable rules, investor status and issue terms. Gross return should therefore be distinguished from net profit.",
+    netTitle:"Net Profit",
+    netText:"Net profit is the amount remaining after applying taxes or deductions included in the calculation method.",
+    factorsTitle:"What Affects Profit?",
+    factor1:"Nominal value.",
+    factor2:"Yield rate.",
+    factor3:"Maturity period in days.",
+    factor4:"Market purchase price.",
+    factor5:"Applicable taxes and deductions.",
+    calculatorTitle:"What the Calculator Does",
+    calculatorText:"The calculator uses your inputs to estimate purchase value, return, tax, net profit, total maturity amount and annualized yield.",
+    warningTitle:"⚠️ Important Notice",
+    warningText:"Calculator results are estimates only. They do not represent an actual Treasury Bill price at a bank or market and are not investment advice.",
+    back:"← Back to Calculator",
+    privacy:"Privacy Policy",
+    guide:"Treasury Bills Guide",
+    developer:"Tarek Metwally"
 },
-
 fr:{
-
-brand:"Calculateur des bons du Trésor égyptiens",
-
-title:"💰 Calcul du bénéfice des bons du Trésor",
-
-idea:"Principe des bons du Trésor",
-
-ideaText:"Les bons du Trésor sont généralement émis avec une décote. L’investisseur paie une valeur d’achat inférieure à la valeur nominale et reçoit la valeur nominale à l’échéance selon les conditions de l’émission.",
-
-exampleTitle:"Exemple simple",
-
-exampleText:"Si la valeur nominale est de 100 000 EGP et la valeur d’achat de 95 000 EGP, la différence représente le rendement brut avant impôts, coûts ou autres déductions.",
-
-grossTitle:"Rendement brut",
-
-grossText:"Le rendement brut correspond à la différence entre la valeur nominale et la valeur d’achat.",
-
-taxTitle:"Impôts et déductions",
-
-taxText:"Les rendements peuvent être soumis à des impôts ou déductions selon les règles applicables, le statut de l’investisseur et les conditions de l’émission.",
-
-netTitle:"Bénéfice net",
-
-netText:"Le bénéfice net correspond au montant restant après application des impôts ou déductions inclus dans la méthode de calcul.",
-
-factorsTitle:"Facteurs influençant le bénéfice",
-
-factor1:"Valeur nominale.",
-
-factor2:"Taux de rendement.",
-
-factor3:"Durée en jours.",
-
-factor4:"Prix d’achat sur le marché.",
-
-factor5:"Impôts et déductions applicables.",
-
-calculatorTitle:"Rôle du calculateur",
-
-calculatorText:"Le calculateur utilise vos données pour estimer la valeur d’achat, le rendement, l’impôt, le bénéfice net, le montant à l’échéance et le rendement annualisé.",
-
-warningTitle:"⚠️ Avis important",
-
-warningText:"Les résultats sont indicatifs uniquement. Ils ne représentent pas un prix réel et ne constituent pas un conseil en investissement.",
-
-back:"🧮 Retour au calculateur",
-
-footer:"Calculateur des bons du Trésor égyptiens",
-
-privacy:"Politique de confidentialité",
-
-guide:"Guide"
-
+    brand:"Calculateur des bons du Trésor égyptiens",
+    title:"💰 Calcul du bénéfice des bons du Trésor",
+    idea:"Principe des bons du Trésor",
+    ideaText:"Les bons du Trésor sont généralement émis avec une décote. L’investisseur paie une valeur d’achat inférieure à la valeur nominale et reçoit la valeur nominale à l’échéance selon les conditions de l’émission.",
+    exampleTitle:"Exemple simple",
+    exampleText:"Si la valeur nominale est de 100 000 EGP et la valeur d’achat de 95 000 EGP, la différence représente le rendement brut avant impôts, coûts ou autres déductions.",
+    grossTitle:"Rendement brut",
+    grossText:"Le rendement brut correspond à la différence entre la valeur nominale et la valeur d’achat.",
+    taxTitle:"Impôts et déductions",
+    taxText:"Les rendements peuvent être soumis à des impôts ou déductions selon les règles applicables, le statut de l’investisseur et les conditions de l’émission.",
+    netTitle:"Bénéfice net",
+    netText:"Le bénéfice net correspond au montant restant après application des impôts ou déductions inclus dans la méthode de calcul.",
+    factorsTitle:"Facteurs influençant le bénéfice",
+    factor1:"Valeur nominale.",
+    factor2:"Taux de rendement.",
+    factor3:"Durée en jours.",
+    factor4:"Prix d’achat sur le marché.",
+    factor5:"Impôts et déductions applicables.",
+    calculatorTitle:"Rôle du calculateur",
+    calculatorText:"Le calculateur utilise vos données pour estimer la valeur d’achat, le rendement, l’impôt, le bénéfice net, le montant à l’échéance et le rendement annualisé.",
+    warningTitle:"⚠️ Avis important",
+    warningText:"Les résultats sont indicatifs uniquement. Ils ne représentent pas un prix réel et ne constituent pas un conseil en investissement.",
+    back:"← Retour au calculateur",
+    privacy:"Politique de confidentialité",
+    guide:"Guide des bons du Trésor",
+    developer:"Tarek Metwally"
 },
-
 it:{
-
-brand:"Calcolatore dei Buoni del Tesoro egiziani",
-
-title:"💰 Calcolo del profitto dei Buoni del Tesoro",
-
-idea:"Concetto dei Buoni del Tesoro",
-
-ideaText:"I Buoni del Tesoro sono generalmente emessi con uno sconto. L’investitore paga un valore di acquisto inferiore al valore nominale e riceve il valore nominale alla scadenza secondo le condizioni dell’emissione.",
-
-exampleTitle:"Esempio semplice",
-
-exampleText:"Se il valore nominale è di 100.000 EGP e il valore di acquisto è di 95.000 EGP, la differenza rappresenta il rendimento lordo prima di imposte, costi o altre detrazioni.",
-
-grossTitle:"Rendimento lordo",
-
-grossText:"Il rendimento lordo è la differenza tra valore nominale e valore di acquisto.",
-
-taxTitle:"Imposte e detrazioni",
-
-taxText:"I rendimenti possono essere soggetti a imposte o detrazioni secondo le regole applicabili, lo status dell’investitore e le condizioni dell’emissione.",
-
-netTitle:"Profitto netto",
-
-netText:"Il profitto netto è l’importo rimanente dopo l’applicazione delle imposte o detrazioni incluse nel metodo di calcolo.",
-
-factorsTitle:"Cosa influenza il profitto?",
-
-factor1:"Valore nominale.",
-
-factor2:"Tasso di rendimento.",
-
-factor3:"Durata in giorni.",
-
-factor4:"Prezzo di acquisto sul mercato.",
-
-factor5:"Imposte e detrazioni applicabili.",
-
-calculatorTitle:"Funzione del calcolatore",
-
-calculatorText:"Il calcolatore utilizza i dati inseriti per stimare valore di acquisto, rendimento, imposta, profitto netto, importo a scadenza e rendimento annualizzato.",
-
-warningTitle:"⚠️ Avviso importante",
-
-warningText:"I risultati sono solo stime. Non rappresentano un prezzo reale e non costituiscono consulenza d’investimento.",
-
-back:"🧮 Torna al calcolatore",
-
-footer:"Calcolatore dei Buoni del Tesoro egiziani",
-
-privacy:"Privacy Policy",
-
-guide:"Guida"
-
+    brand:"Calcolatore dei Buoni del Tesoro egiziani",
+    title:"💰 Calcolo del profitto dei Buoni del Tesoro",
+    idea:"Concetto dei Buoni del Tesoro",
+    ideaText:"I Buoni del Tesoro sono generalmente emessi con uno sconto. L’investitore paga un valore di acquisto inferiore al valore nominale e riceve il valore nominale alla scadenza secondo le condizioni dell’emissione.",
+    exampleTitle:"Esempio semplice",
+    exampleText:"Se il valore nominale è di 100.000 EGP e il valore di acquisto è di 95.000 EGP, la differenza rappresenta il rendimento lordo prima di imposte, costi o altre detrazioni.",
+    grossTitle:"Rendimento lordo",
+    grossText:"Il rendimento lordo è la differenza tra valore nominale e valore di acquisto.",
+    taxTitle:"Imposte e detrazioni",
+    taxText:"I rendimenti possono essere soggetti a imposte o detrazioni secondo le regole applicabili, lo status dell’investitore e le condizioni dell’emissione.",
+    netTitle:"Profitto netto",
+    netText:"Il profitto netto è l’importo rimanente dopo l’applicazione delle imposte o detrazioni incluse nel metodo di calcolo.",
+    factorsTitle:"Cosa influenza il profitto?",
+    factor1:"Valore nominale.",
+    factor2:"Tasso di rendimento.",
+    factor3:"Durata in giorni.",
+    factor4:"Prezzo di acquisto sul mercato.",
+    factor5:"Imposte e detrazioni applicabili.",
+    calculatorTitle:"Funzione del calcolatore",
+    calculatorText:"Il calcolatore utilizza i dati inseriti per stimare valore di acquisto, rendimento, imposta, profitto netto, importo a scadenza e rendimento annualizzato.",
+    warningTitle:"⚠️ Avviso importante",
+    warningText:"I risultati sono solo stime. Non rappresentano un prezzo reale e non costituiscono consulenza d’investimento.",
+    back:"← Torna al calcolatore",
+    privacy:"Privacy Policy",
+    guide:"Guida ai Buoni del Tesoro",
+    developer:"Tarek Metwally"
 },
-
 de:{
-
-brand:"Ägyptischer Schatzwechsel-Rechner",
-
-title:"💰 Gewinnberechnung ägyptischer Schatzwechsel",
-
-idea:"Grundprinzip",
-
-ideaText:"Schatzwechsel werden in der Regel mit einem Abschlag ausgegeben. Der Anleger zahlt einen Kaufwert unter dem Nominalwert und erhält den Nominalwert bei Fälligkeit gemäß den Emissionsbedingungen.",
-
-exampleTitle:"Einfaches Beispiel",
-
-exampleText:"Bei einem Nominalwert von 100.000 EGP und einem Kaufwert von 95.000 EGP stellt die Differenz den Bruttoertrag vor Steuern, Kosten oder anderen Abzügen dar.",
-
-grossTitle:"Bruttoertrag",
-
-grossText:"Der Bruttoertrag ist die Differenz zwischen Nominalwert und Kaufwert.",
-
-taxTitle:"Steuern und Abzüge",
-
-taxText:"Erträge können abhängig von den geltenden Regeln, dem Anlegerstatus und den Emissionsbedingungen Steuern oder Abzügen unterliegen.",
-
-netTitle:"Nettogewinn",
-
-netText:"Der Nettogewinn ist der verbleibende Betrag nach Anwendung der in der Berechnung berücksichtigten Steuern oder Abzüge.",
-
-factorsTitle:"Was beeinflusst den Gewinn?",
-
-factor1:"Nominalwert.",
-
-factor2:"Renditesatz.",
-
-factor3:"Laufzeit in Tagen.",
-
-factor4:"Kaufpreis am Markt.",
-
-factor5:"Anwendbare Steuern und Abzüge.",
-
-calculatorTitle:"Funktion des Rechners",
-
-calculatorText:"Der Rechner verwendet Ihre Eingaben, um Kaufwert, Ertrag, Steuer, Nettogewinn, Fälligkeitsbetrag und annualisierte Rendite zu schätzen.",
-
-warningTitle:"⚠️ Wichtiger Hinweis",
-
-warningText:"Die Ergebnisse sind Schätzungen. Sie stellen keinen tatsächlichen Preis dar und sind keine Anlageberatung.",
-
-back:"🧮 Zum Rechner",
-
-footer:"Ägyptischer Schatzwechsel-Rechner",
-
-privacy:"Datenschutz",
-
-guide:"Leitfaden"
-
+    brand:"Ägyptischer Schatzwechsel-Rechner",
+    title:"💰 Gewinnberechnung ägyptischer Schatzwechsel",
+    idea:"Grundprinzip",
+    ideaText:"Schatzwechsel werden in der Regel mit einem Abschlag ausgegeben. Der Anleger zahlt einen Kaufwert unter dem Nominalwert und erhält den Nominalwert bei Fälligkeit gemäß den Emissionsbedingungen.",
+    exampleTitle:"Einfaches Beispiel",
+    exampleText:"Bei einem Nominalwert von 100.000 EGP und einem Kaufwert von 95.000 EGP stellt die Differenz den Bruttoertrag vor Steuern, Kosten oder anderen Abzügen dar.",
+    grossTitle:"Bruttoertrag",
+    grossText:"Der Bruttoertrag ist die Differenz zwischen Nominalwert und Kaufwert.",
+    taxTitle:"Steuern und Abzüge",
+    taxText:"Erträge können abhängig von den geltenden Regeln, dem Anlegerstatus und den Emissionsbedingungen Steuern oder Abzügen unterliegen.",
+    netTitle:"Nettogewinn",
+    netText:"Der Nettogewinn ist der verbleibende Betrag nach Anwendung der in der Berechnung berücksichtigten Steuern oder Abzüge.",
+    factorsTitle:"Was beeinflusst den Gewinn?",
+    factor1:"Nominalwert.",
+    factor2:"Renditesatz.",
+    factor3:"Laufzeit in Tagen.",
+    factor4:"Kaufpreis am Markt.",
+    factor5:"Anwendbare Steuern und Abzüge.",
+    calculatorTitle:"Funktion des Rechners",
+    calculatorText:"Der Rechner verwendet Ihre Eingaben, um Kaufwert, Ertrag, Steuer, Nettogewinn, Fälligkeitsbetrag und annualisierte Rendite zu schätzen.",
+    warningTitle:"⚠️ Wichtiger Hinweis",
+    warningText:"Die Ergebnisse sind Schätzungen. Sie stellen keinen tatsächlichen Preis dar und sind keine Anlageberatung.",
+    back:"← Zum Rechner",
+    privacy:"Datenschutz",
+    guide:"Schatzwechsel-Leitfaden",
+    developer:"Tarek Metwally"
 }
-
 };
 
-
 function setLang(lang){
+    const chosen = translations[lang] ? lang : "ar";
+    localStorage.setItem("calculatorLanguage", chosen);
+    localStorage.setItem("tb_lang", chosen);
 
-localStorage.setItem("tb_lang",lang);
+    document.documentElement.lang = chosen;
+    document.documentElement.dir = chosen === "ar" ? "rtl" : "ltr";
+    document.getElementById("language").value = chosen;
 
-document.documentElement.lang=lang;
+    document.querySelectorAll("[data-t]").forEach(el => {
+        const key = el.dataset.t;
+        if(translations[chosen][key]){
+            el.textContent = translations[chosen][key];
+        }
+    });
 
-document.documentElement.dir=
-    lang==="ar" ? "rtl" : "ltr";
-
-document.getElementById("language").value=lang;
-
-document.querySelectorAll("[data-t]").forEach(el=>{
-
-    const key=el.dataset.t;
-
-    if(translations[lang][key]){
-        el.textContent=translations[lang][key];
-    }
-
-});
-
+    document.getElementById("backBtn").textContent = translations[chosen].back;
 }
 
+function goBack(){
+    window.location.href = "index.html";
+}
 
-setLang(
-    localStorage.getItem("tb_lang") || "ar"
-);
+const initialLang =
+    localStorage.getItem("calculatorLanguage") ||
+    localStorage.getItem("tb_lang") ||
+    "ar";
 
-
-document.addEventListener(
-    "contextmenu",
-    e=>e.preventDefault()
-);
-
+setLang(initialLang);
 </script>
 
 </body>
