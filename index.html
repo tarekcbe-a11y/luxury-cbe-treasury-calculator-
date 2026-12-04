@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
 <title>حاسبة أذون الخزانة المصرية</title>
 
@@ -15,10 +15,20 @@
 html,body{
     margin:0;
     padding:0;
-    min-height:100%;
+    width:100%;
+    height:100%;
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    overscroll-behavior:none;
 }
 
 body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:env(safe-area-inset-top, 6px) 9px env(safe-area-inset-bottom, 6px);
+
     font-family:
         "Geeza Pro",
         "Avenir Next",
@@ -28,14 +38,11 @@ body{
     color:#fff;
     background:
         radial-gradient(
-            circle at 50% -12%,
-            #343434 0%,
-            #1b1b1b 24%,
-            #0b0b0b 55%,
+            circle at 50% 50%,
+            #121212 0%,
+            #080808 55%,
             #020202 100%
         );
-    overflow-x:hidden;
-    overflow-y:auto;
     touch-action:manipulation;
 }
 
@@ -47,10 +54,10 @@ body::before{
     background:
         linear-gradient(
             120deg,
-            rgba(255,255,255,.035),
-            transparent 20%,
-            transparent 80%,
-            rgba(255,255,255,.02)
+            rgba(255,255,255,.025),
+            transparent 25%,
+            transparent 75%,
+            rgba(255,255,255,.015)
         );
 }
 
@@ -59,10 +66,11 @@ body::before{
 ========================= */
 
 .app{
-    width:calc(100% - 18px);
+    width:100%;
     max-width:450px;
-    margin:9px auto;
-    padding:11px;
+    max-height:100%;
+    margin:0 auto;
+    padding:10px 11px;
 
     border:1px solid #c99b32;
     border-radius:20px;
@@ -89,15 +97,15 @@ body::before{
 
 .header{
     position:relative;
-    min-height:86px;
+    min-height:76px;
 
     display:flex;
     flex-direction:column;
     align-items:center;
 
-    padding:0 5px 10px;
+    padding:0 5px 8px;
     border-bottom:1px solid rgba(201,155,50,.5);
-    margin-bottom:10px;
+    margin-bottom:8px;
 }
 
 .language{
@@ -106,7 +114,7 @@ body::before{
     top:0;
 
     width:76px;
-    height:28px;
+    height:27px;
 
     padding:0 5px;
 
@@ -128,7 +136,7 @@ body::before{
     justify-content:center;
     align-items:center;
 
-    margin-top:47px;
+    margin-top:40px;
 }
 
 .title{
@@ -155,11 +163,11 @@ body::before{
     display:grid;
     grid-template-columns:1fr 1fr;
     gap:7px;
-    margin-bottom:10px;
+    margin-bottom:8px;
 }
 
 .market-btn{
-    height:38px;
+    height:36px;
 
     border:1px solid #66501c;
     border-radius:10px;
@@ -202,8 +210,8 @@ body::before{
 
 .input-area{
     display:grid;
-    gap:8px;
-    margin-bottom:10px;
+    gap:7px;
+    margin-bottom:8px;
 }
 
 .field{
@@ -213,7 +221,7 @@ body::before{
 .field input,
 .field select{
     width:100%;
-    height:43px;
+    height:40px;
 
     border:1px solid #444;
     border-radius:10px;
@@ -284,7 +292,7 @@ body::before{
 
 .calculate{
     width:100%;
-    height:42px;
+    height:40px;
 
     border:1px solid #d2a83e;
     border-radius:10px;
@@ -319,7 +327,7 @@ body::before{
 ========================= */
 
 .results{
-    margin-top:11px;
+    margin-top:9px;
 
     display:grid;
     grid-template-columns:1fr 1fr;
@@ -327,9 +335,9 @@ body::before{
 }
 
 .result-card{
-    min-height:68px;
+    min-height:62px;
 
-    padding:7px 6px;
+    padding:6px 6px;
 
     border:1px solid #373737;
     border-radius:10px;
@@ -359,7 +367,7 @@ body::before{
 
     line-height:1.25;
 
-    margin-bottom:5px;
+    margin-bottom:4px;
     text-align:center;
 }
 
@@ -382,9 +390,9 @@ body::before{
 .total-box{
     margin-top:7px;
 
-    min-height:66px;
+    min-height:62px;
 
-    padding:8px 10px;
+    padding:7px 10px;
 
     border:1px solid #806322;
     border-radius:10px;
@@ -403,13 +411,13 @@ body::before{
 .total-label{
     color:#b7b7b7;
     font-size:10px;
-    margin-bottom:5px;
+    margin-bottom:4px;
 }
 
 .total-value{
     color:#fff;
 
-    font-size:22px;
+    font-size:21px;
     font-weight:500;
 
     line-height:1.05;
@@ -419,7 +427,7 @@ body::before{
 .annual-yield{
     display:block;
 
-    margin-top:6px;
+    margin-top:5px;
 
     color:#d0ac48;
 
@@ -440,11 +448,11 @@ body::before{
     grid-template-columns:1fr 1fr 1fr;
     gap:7px;
 
-    margin-top:9px;
+    margin-top:8px;
 }
 
 .action-btn{
-    height:39px;
+    height:37px;
 
     border:1px solid #505050;
     border-radius:9px;
@@ -498,16 +506,16 @@ body::before{
 ========================= */
 
 .description{
-    margin:9px 0 0;
+    margin:8px 0 0;
 
-    padding:7px 8px;
+    padding:6px 8px;
 
     border-top:1px dashed rgba(201,155,50,.25);
 
     color:#777;
 
     font-size:9px;
-    line-height:1.5;
+    line-height:1.45;
 
     text-align:center;
 }
@@ -517,9 +525,9 @@ body::before{
 ========================= */
 
 .footer{
-    margin-top:9px;
+    margin-top:7px;
 
-    padding-top:8px;
+    padding-top:7px;
 
     border-top:1px solid rgba(255,255,255,.08);
 
@@ -531,7 +539,7 @@ body::before{
     justify-content:center;
     gap:14px;
 
-    margin-bottom:6px;
+    margin-bottom:5px;
 }
 
 .footer a{
@@ -553,24 +561,26 @@ body::before{
 
 @media(max-width:360px){
 
+    body{
+        padding:env(safe-area-inset-top, 4px) 6px env(safe-area-inset-bottom, 4px);
+    }
+
     .app{
-        width:calc(100% - 12px);
-        padding:9px;
-        margin:6px auto;
+        padding:8px 9px;
     }
 
     .header{
-        min-height:82px;
+        min-height:72px;
     }
 
     .language{
         width:70px;
-        height:27px;
+        height:26px;
         font-size:9px;
     }
 
     .title-space{
-        margin-top:45px;
+        margin-top:38px;
     }
 
     .title{
@@ -578,7 +588,7 @@ body::before{
     }
 
     .result-card{
-        min-height:64px;
+        min-height:58px;
     }
 
     .result-value{
@@ -586,7 +596,74 @@ body::before{
     }
 
     .total-value{
-        font-size:21px;
+        font-size:20px;
+    }
+}
+
+@media(max-height:700px){
+
+    .app{
+        padding:8px 10px;
+    }
+
+    .header{
+        min-height:66px;
+        padding-bottom:6px;
+        margin-bottom:6px;
+    }
+
+    .title-space{
+        margin-top:34px;
+    }
+
+    .market-tabs,
+    .input-area{
+        margin-bottom:6px;
+        gap:6px;
+    }
+
+    .market-btn{
+        height:33px;
+    }
+
+    .field input,
+    .field select,
+    .calculate{
+        height:36px;
+    }
+
+    .results{
+        margin-top:7px;
+        gap:6px;
+    }
+
+    .result-card{
+        min-height:54px;
+        padding:5px;
+    }
+
+    .total-box{
+        margin-top:6px;
+        min-height:56px;
+        padding:6px 8px;
+    }
+
+    .actions{
+        margin-top:6px;
+    }
+
+    .action-btn{
+        height:34px;
+    }
+
+    .description{
+        margin-top:6px;
+        padding:5px 6px;
+    }
+
+    .footer{
+        margin-top:6px;
+        padding-top:6px;
     }
 }
 
