@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
 <title>حاسبة أذون الخزانة المصرية</title>
 
 <style>
@@ -15,11 +16,13 @@ html,body{
     margin:0;
     padding:0;
     width:100%;
-    min-height:100%;
-    overflow-x:hidden;
+    height:100%;
+    position:fixed;
+    inset:0;
+    overflow:hidden;
     overscroll-behavior:none;
-    background:transparent !important;
-    background-color:transparent !important;
+    background:#050505 !important;
+    background-color:#050505 !important;
 }
 
 body{
@@ -45,13 +48,14 @@ body{
 .app{
     width:100%;
     max-width:450px;
+    max-height:100%;
     margin:0 auto;
     padding:10px 11px;
 
     border:1px solid #c99b32;
     border-radius:20px;
 
-    background:transparent;
+    background:#050505;
     box-shadow:none;
 }
 
