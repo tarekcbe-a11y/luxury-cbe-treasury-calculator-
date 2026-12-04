@@ -3,153 +3,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-
+<meta name="theme-color" content="#050505">
 <title>الشروط والأحكام - حاسبة أذون الخزانة المصرية</title>
 
 <style>
-:root{
-    --gold:#e8bd45;
-    --gold2:#ffd21c;
-    --white:#ffffff;
-    --navy1:#020a15;
-    --navy2:#07182c;
-    --navy3:#0b2743;
-    --red:#ff6b6b;
-}
-
 *{
     box-sizing:border-box;
     -webkit-tap-highlight-color:transparent;
 }
 
-html{
+html,body{
+    margin:0;
+    padding:0;
     width:100%;
-    overflow-x:hidden;
+    height:100%;
+    height:100dvh;
+    overflow:hidden;
+    overscroll-behavior:none;
+    background:#050505 !important;
+    background-color:#050505 !important;
 }
 
 body{
-    margin:0;
-    padding:6px;
-    width:100%;
-    min-height:100vh;
-    overflow-x:hidden;
-    overflow-y:auto;
-    background:
-        radial-gradient(circle at 50% 8%,#173c61 0%,#0b1f38 30%,#030d1c 72%,#010812 100%);
-    color:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:
+        max(12px, env(safe-area-inset-top))
+        10px
+        max(12px, env(safe-area-inset-bottom));
+
     font-family:
         "Geeza Pro",
         "Avenir Next",
         -apple-system,
         BlinkMacSystemFont,
         sans-serif;
-    -webkit-text-size-adjust:100%;
-    touch-action:pan-y;
-    overscroll-behavior-x:none;
+
+    color:#fff;
+    touch-action:manipulation;
 }
 
-.page{
-    width:calc(100% - 4px);
-    max-width:520px;
+a{
+    color:#e7c04f;
+    text-decoration:none;
+}
+
+.app{
+    width:100%;
+    max-width:450px;
+    height:100%;
+    max-height:780px;
     margin:0 auto;
-    padding:14px;
-    border:2px solid var(--gold);
+    padding:14px 12px 12px;
+
+    border:1px solid #c99b32;
     border-radius:20px;
-    background:
-        radial-gradient(ellipse at 50% 0%,rgba(30,79,126,.48) 0%,transparent 42%),
-        linear-gradient(
-            145deg,
-            #020b17 0%,
-            #07182c 25%,
-            #0b2743 48%,
-            #06182c 72%,
-            #020a15 100%
-        );
-    box-shadow:
-        inset 0 0 35px rgba(0,0,0,.65),
-        inset 0 1px 2px rgba(255,255,255,.12),
-        0 10px 30px rgba(0,0,0,.5);
+
+    background:#050505;
+    box-shadow:none;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
 }
 
 .header{
-    text-align:center;
+    position:relative;
+    min-height:78px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 5px 10px;
+    border-bottom:1px solid rgba(201,155,50,.5);
+}
+
+.lang-select{
+    position:absolute;
+    left:0;
+    top:0;
+    width:78px;
+    height:28px;
+    padding:0 6px;
+    border:1px solid #80621f;
+    border-radius:8px;
+    background:#090909;
+    color:#e9c55d;
+    font-family:inherit;
+    font-size:10px;
+    outline:none;
+}
+
+.title-space{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:34px;
 }
 
 .brand{
     margin:0;
-    color:var(--gold2);
-    font-size:21px;
+    color:#f5d36b;
+    font-size:18px;
     font-weight:600;
-    line-height:1.2;
+    line-height:1.15;
     white-space:nowrap;
+    text-align:center;
 }
 
 .subtitle{
-    margin:7px 0 10px;
-    color:#fff;
-    font-size:14px;
+    margin:3px 0 0;
+    color:#d0ac48;
+    font-size:11.5px;
     font-weight:500;
+    text-align:center;
 }
 
-.languages{
-    display:flex;
-    justify-content:flex-start;
-    margin-bottom:14px;
-}
+.scroll-area{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
 
-.languages select{
-    width:82px;
-    height:30px;
-    padding:0 5px;
-    border:1px solid var(--gold);
-    border-radius:8px;
-    background:#07182c;
-    color:#fff;
-    font-family:inherit;
-    font-size:11px;
-    outline:none;
-}
-
-.content{
+    margin:8px 0;
+    padding:6px 8px;
+    border:1px solid #373737;
+    border-radius:12px;
+    background:#0b0b0b;
     text-align:right;
 }
 
+html[dir="ltr"] .scroll-area{
+    text-align:left;
+}
+
 .content-title{
-    margin:4px 0 12px;
-    color:var(--gold2);
-    font-size:20px;
+    margin:2px 0 8px;
+    color:#f5d36b;
+    font-size:16px;
+    font-weight:600;
+    line-height:1.3;
+    text-align:center;
+}
+
+.card{
+    margin:6px 0;
+    padding:8px 10px;
+    border:1px solid rgba(201,155,50,.45);
+    border-radius:11px;
+    background:#090909;
+}
+
+h2{
+    margin:4px 0 3px;
+    color:#e7c04f;
+    font-size:12.5px;
     font-weight:600;
     line-height:1.35;
 }
 
-.card{
-    margin:10px 0;
-    padding:12px;
-    border:1px solid rgba(232,189,69,.65);
-    border-radius:13px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(2,10,21,.92),
-            rgba(9,31,53,.94)
-        );
-    box-shadow:inset 0 0 18px rgba(0,0,0,.35);
-}
-
-h2{
-    margin:3px 0 7px;
-    color:var(--gold2);
-    font-size:16px;
-    font-weight:600;
-    line-height:1.4;
+h2:first-child{
+    margin-top:0;
 }
 
 p{
-    margin:0 0 10px;
-    color:#fff;
-    font-size:13px;
+    margin:3px 0 7px;
+    color:#d8d8d8;
+    font-size:11px;
     font-weight:400;
-    line-height:1.8;
+    line-height:1.55;
 }
 
 p:last-child{
@@ -157,13 +181,8 @@ p:last-child{
 }
 
 .warning{
-    border-color:rgba(255,107,107,.7);
-    background:
-        linear-gradient(
-            145deg,
-            rgba(75,15,20,.48),
-            rgba(35,9,15,.72)
-        );
+    border-color:rgba(220,38,38,.75);
+    background:#160707;
 }
 
 .warning h2{
@@ -173,122 +192,101 @@ p:last-child{
 .actions{
     display:flex;
     gap:8px;
-    margin-top:15px;
+    margin-top:6px;
 }
 
 .btn{
     flex:1;
-    display:block;
-    padding:11px 7px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 8px;
     border-radius:10px;
     text-align:center;
     text-decoration:none;
-    font-size:12px;
-    font-weight:600;
-    border:1px solid var(--gold);
+    font-size:12.5px;
+    font-weight:700;
+    border:1px solid #d2a83e;
     font-family:inherit;
 }
 
 .btn-primary{
-    background:var(--gold);
-    color:#07131d;
+    background:linear-gradient(180deg,#d9b44e 0%,#b88820 50%,#8d6519 100%);
+    color:#080808;
 }
 
 .btn-secondary{
-    background:transparent;
-    color:var(--gold2);
+    background:#0c0c0c;
+    color:#f5d36b;
 }
 
 .footer{
-    margin-top:14px;
-    padding-top:10px;
-    border-top:1px solid rgba(255,255,255,.14);
+    margin-top:7px;
+    padding-top:7px;
+    border-top:1px solid rgba(255,255,255,.08);
     text-align:center;
-    color:#fff;
+    color:#bfa14d;
     font-size:10px;
-    line-height:1.6;
+    line-height:1.5;
 }
 
-@media(max-width:380px){
+.developer{
+    color:#777;
+    font-size:10px;
+    margin-top:2px;
+}
 
-    .page{
-        padding:12px;
-    }
-
-    .brand{
-        font-size:19px;
-    }
-
-    .subtitle{
-        font-size:13px;
-    }
-
-    .languages select{
-        width:76px;
-        height:28px;
-        font-size:10px;
-    }
-
-    .content-title{
-        font-size:18px;
-    }
-
-    h2{
-        font-size:15px;
-    }
-
-    p{
-        font-size:12.5px;
-    }
-
-    .btn{
-        font-size:11px;
-    }
+@media(max-height:700px){
+    .app{ padding:10px 10px 8px; }
+    .header{ min-height:66px; padding-bottom:6px; }
+    .title-space{ margin-top:28px; }
+    .btn{ height:36px; }
 }
 
 ::selection{
-    background:rgba(232,189,69,.35);
+    background:rgba(201,155,50,.35);
 }
 </style>
 </head>
 
 <body>
 
-<div class="page">
+<div class="app">
 
     <header class="header">
 
-        <h1 class="brand"
-            data-ar="حاسبة أذون الخزانة المصرية"
-            data-en="Egyptian Treasury Bills Calculator"
-            data-fr="Calculatrice des bons du Trésor égyptiens"
-            data-it="Calcolatore dei Buoni del Tesoro Egiziani"
-            data-de="Ägyptischer Schatzwechsel-Rechner">
-            حاسبة أذون الخزانة المصرية
-        </h1>
+        <select id="language" class="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
+            <option value="de">Deutsch</option>
+        </select>
 
-        <div class="subtitle"
-             data-ar="الشروط والأحكام"
-             data-en="Terms and Conditions"
-             data-fr="Conditions générales"
-             data-it="Termini e condizioni"
-             data-de="Allgemeine Geschäftsbedingungen">
-            الشروط والأحكام
-        </div>
+        <div class="title-space">
+            <h1 class="brand"
+                data-ar="حاسبة أذون الخزانة المصرية"
+                data-en="Egyptian Treasury Bills Calculator"
+                data-fr="Calculatrice des bons du Trésor égyptiens"
+                data-it="Calcolatore dei Buoni del Tesoro Egiziani"
+                data-de="Ägyptischer Schatzwechsel-Rechner">
+                حاسبة أذون الخزانة المصرية
+            </h1>
 
-        <div class="languages">
-            <select onchange="setLanguage(this.value)" aria-label="Language">
-                <option value="ar">العربية</option>
-                <option value="en">English</option>
-                <option value="fr">Français</option>
-                <option value="it">Italiano</option>
-                <option value="de">Deutsch</option>
-            </select>
+            <div class="subtitle"
+                 data-ar="الشروط والأحكام"
+                 data-en="Terms and Conditions"
+                 data-fr="Conditions générales"
+                 data-it="Termini e condizioni"
+                 data-de="Allgemeine Geschäftsbedingungen">
+                الشروط والأحكام
+            </div>
         </div>
 
     </header>
 
-    <main class="content">
+    <main class="scroll-area">
 
         <h1 class="content-title"
             data-ar="الشروط والأحكام"
@@ -443,81 +441,69 @@ p:last-child{
 
         </div>
 
-        <div class="actions">
-
-            <a class="btn btn-primary"
-               href="index.html"
-               data-ar="العودة للحاسبة"
-               data-en="Back to Calculator"
-               data-fr="Retour à la calculatrice"
-               data-it="Torna al calcolatore"
-               data-de="Zurück zum Rechner">
-                العودة للحاسبة
-            </a>
-
-            <a class="btn btn-secondary"
-               href="about.html"
-               data-ar="دليل الحاسبة"
-               data-en="Calculator Guide"
-               data-fr="Guide de la calculatrice"
-               data-it="Guida al calcolatore"
-               data-de="Rechner-Handbuch">
-                دليل الحاسبة
-            </a>
-
-        </div>
-
     </main>
 
-    <footer class="footer"
-            data-ar="حاسبة أذون الخزانة المصرية"
-            data-en="Egyptian Treasury Bills Calculator"
-            data-fr="Calculatrice des bons du Trésor égyptiens"
-            data-it="Calcolatore dei Buoni del Tesoro Egiziani"
-            data-de="Ägyptischer Schatzwechsel-Rechner">
-        حاسبة أذون الخزانة المصرية
+    <div class="actions">
+
+        <a class="btn btn-primary"
+           href="index.html"
+           data-ar="العودة للحاسبة"
+           data-en="Back to Calculator"
+           data-fr="Retour à la calculatrice"
+           data-it="Torna al calcolatore"
+           data-de="Zurück zum Rechner">
+            العودة للحاسبة
+        </a>
+
+        <a class="btn btn-secondary"
+           href="about.html"
+           data-ar="دليل الحاسبة"
+           data-en="Calculator Guide"
+           data-fr="Guide de la calculatrice"
+           data-it="Guida al calcolatore"
+           data-de="Rechner-Handbuch">
+            دليل الحاسبة
+        </a>
+
+    </div>
+
+    <footer class="footer">
+        <div data-ar="حاسبة أذون الخزانة المصرية"
+             data-en="Egyptian Treasury Bills Calculator"
+             data-fr="Calculatrice des bons du Trésor égyptiens"
+             data-it="Calcolatore dei Buoni del Tesoro Egiziani"
+             data-de="Ägyptischer Schatzwechsel-Rechner">
+            حاسبة أذون الخزانة المصرية
+        </div>
+        <div class="developer">أ/ طارق متولي</div>
     </footer>
 
 </div>
 
 <script>
 function setLanguage(lang){
-
-    document.documentElement.lang = lang;
-
-    const rtl = lang === "ar";
-    document.documentElement.dir = rtl ? "rtl" : "ltr";
+    const chosen = ["ar","en","fr","it","de"].includes(lang) ? lang : "ar";
+    document.documentElement.lang = chosen;
+    document.documentElement.dir = chosen === "ar" ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-ar]").forEach(function(el){
-
-        const text = el.getAttribute("data-" + lang);
-
+        const text = el.getAttribute("data-" + chosen);
         if(text !== null){
             el.textContent = text;
         }
-
     });
 
-    const selector = document.querySelector(".languages select");
-
+    const selector = document.getElementById("language");
     if(selector){
-        selector.value = lang;
+        selector.value = chosen;
     }
 
-    localStorage.setItem("calculatorLanguage",lang);
+    localStorage.setItem("calculatorLanguage", chosen);
 }
 
 document.addEventListener("DOMContentLoaded",function(){
-
-    const saved =
-        localStorage.getItem("calculatorLanguage") || "ar";
-
+    const saved = localStorage.getItem("calculatorLanguage") || "ar";
     setLanguage(saved);
-
-});
-
-document.addEventListener("contextmenu",function(e){
-    e.preventDefault();
 });
 </script>
 
