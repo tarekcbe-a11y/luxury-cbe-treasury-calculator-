@@ -3,298 +3,288 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-
+<meta name="theme-color" content="#050505">
 <title>الأسئلة الشائعة - حاسبة أذون الخزانة المصرية</title>
 
 <style>
-:root{
-    --gold:#e8bd45;
-    --gold2:#ffd21c;
-    --white:#ffffff;
-    --navy1:#020a15;
-    --navy2:#07182c;
-    --navy3:#0b2743;
-    --red:#ff6b6b;
-}
-
 *{
     box-sizing:border-box;
     -webkit-tap-highlight-color:transparent;
 }
 
-html{
+html,body{
+    margin:0;
+    padding:0;
     width:100%;
-    overflow-x:hidden;
+    height:100%;
+    height:100dvh;
+    overflow:hidden;
+    overscroll-behavior:none;
+    background:#050505 !important;
+    background-color:#050505 !important;
 }
 
 body{
-    margin:0;
-    padding:6px;
-    width:100%;
-    min-height:100vh;
-    overflow-x:hidden;
-    overflow-y:auto;
-    background:
-        radial-gradient(circle at 50% 8%,#173c61 0%,#0b1f38 30%,#030d1c 72%,#010812 100%);
-    color:var(--white);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:
+        max(12px, env(safe-area-inset-top))
+        10px
+        max(12px, env(safe-area-inset-bottom));
+
     font-family:
         "Geeza Pro",
         "Avenir Next",
         -apple-system,
         BlinkMacSystemFont,
         sans-serif;
-    -webkit-text-size-adjust:100%;
-    touch-action:pan-y;
-    overscroll-behavior-x:none;
+
+    color:#fff;
+    touch-action:manipulation;
 }
 
-.page{
-    width:calc(100% - 4px);
-    max-width:520px;
+a{
+    color:#e7c04f;
+    text-decoration:none;
+}
+
+.app{
+    width:100%;
+    max-width:450px;
+    height:100%;
+    max-height:780px;
     margin:0 auto;
-    padding:14px;
-    border:2px solid var(--gold);
+    padding:14px 12px 12px;
+
+    border:1px solid #c99b32;
     border-radius:20px;
-    background:
-        radial-gradient(ellipse at 50% 0%,rgba(30,79,126,.48) 0%,transparent 42%),
-        linear-gradient(
-            145deg,
-            #020b17 0%,
-            #07182c 25%,
-            #0b2743 48%,
-            #06182c 72%,
-            #020a15 100%
-        );
-    box-shadow:
-        inset 0 0 35px rgba(0,0,0,.65),
-        inset 0 1px 2px rgba(255,255,255,.12),
-        0 10px 30px rgba(0,0,0,.5);
+
+    background:#050505;
+    box-shadow:none;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
 }
 
 .header{
-    text-align:center;
+    position:relative;
+    min-height:78px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 5px 10px;
+    border-bottom:1px solid rgba(201,155,50,.5);
+}
+
+.lang-select{
+    position:absolute;
+    left:0;
+    top:0;
+    width:78px;
+    height:28px;
+    padding:0 6px;
+    border:1px solid #80621f;
+    border-radius:8px;
+    background:#090909;
+    color:#e9c55d;
+    font-family:inherit;
+    font-size:10px;
+    outline:none;
+}
+
+.title-space{
+    width:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-top:34px;
 }
 
 .brand{
     margin:0;
-    color:var(--gold2);
-    font-size:21px;
+    color:#f5d36b;
+    font-size:18px;
     font-weight:600;
-    line-height:1.2;
+    line-height:1.15;
     white-space:nowrap;
+    text-align:center;
 }
 
 .subtitle{
-    margin:7px 0 10px;
-    color:#fff;
-    font-size:14px;
+    margin:3px 0 0;
+    color:#d0ac48;
+    font-size:11.5px;
     font-weight:500;
+    text-align:center;
 }
 
-.languages{
-    display:flex;
-    justify-content:flex-start;
-    margin-bottom:14px;
-}
+.scroll-area{
+    flex:1 1 auto;
+    min-height:0;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior:contain;
 
-.languages select{
-    width:82px;
-    height:30px;
-    padding:0 5px;
-    border:1px solid var(--gold);
-    border-radius:8px;
-    background:#07182c;
-    color:#fff;
-    font-family:inherit;
-    font-size:11px;
-    outline:none;
-}
-
-.content{
+    margin:8px 0;
+    padding:6px 8px;
+    border:1px solid #373737;
+    border-radius:12px;
+    background:#0b0b0b;
     text-align:right;
 }
 
+html[dir="ltr"] .scroll-area{
+    text-align:left;
+}
+
 .page-title{
-    margin:4px 0 12px;
-    color:var(--gold2);
-    font-size:20px;
+    margin:2px 0 8px;
+    color:#f5d36b;
+    font-size:16px;
     font-weight:600;
-    line-height:1.35;
+    line-height:1.3;
+    text-align:center;
 }
 
 .faq{
-    margin:10px 0;
-    padding:12px;
-    border:1px solid rgba(232,189,69,.65);
-    border-radius:13px;
-    background:
-        linear-gradient(
-            145deg,
-            rgba(2,10,21,.92),
-            rgba(9,31,53,.94)
-        );
-    box-shadow:inset 0 0 18px rgba(0,0,0,.35);
+    margin:6px 0;
+    padding:8px 10px;
+    border:1px solid rgba(201,155,50,.45);
+    border-radius:11px;
+    background:#090909;
 }
 
 .question{
-    margin:2px 0 7px;
-    color:var(--gold2);
-    font-size:15px;
+    margin:0 0 3px;
+    color:#e7c04f;
+    font-size:12px;
     font-weight:600;
-    line-height:1.5;
+    line-height:1.4;
 }
 
 .answer{
     margin:0;
-    color:#fff;
-    font-size:13px;
+    color:#d8d8d8;
+    font-size:11px;
     font-weight:400;
-    line-height:1.8;
+    line-height:1.55;
 }
 
 .warning{
-    margin-top:14px;
-    padding:12px;
-    border-radius:13px;
-    border:1px solid rgba(255,107,107,.7);
-    background:
-        linear-gradient(
-            145deg,
-            rgba(75,15,20,.48),
-            rgba(35,9,15,.72)
-        );
+    margin-top:8px;
+    padding:8px 10px;
+    border-radius:11px;
+    border:1px solid rgba(220,38,38,.75);
+    background:#160707;
 }
 
 .warning strong{
     color:#ff8585;
-    font-size:14px;
+    font-size:12px;
 }
 
 .actions{
     display:flex;
     gap:8px;
-    margin-top:15px;
+    margin-top:6px;
 }
 
 .btn{
     flex:1;
-    display:block;
-    padding:11px 7px;
+    height:40px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0 8px;
     border-radius:10px;
     text-align:center;
     text-decoration:none;
-    font-size:12px;
-    font-weight:600;
-    border:1px solid var(--gold);
+    font-size:12.5px;
+    font-weight:700;
+    border:1px solid #d2a83e;
     font-family:inherit;
 }
 
 .btn-primary{
-    background:var(--gold);
-    color:#07131d;
+    background:linear-gradient(180deg,#d9b44e 0%,#b88820 50%,#8d6519 100%);
+    color:#080808;
 }
 
 .btn-secondary{
-    background:transparent;
-    color:var(--gold2);
+    background:#0c0c0c;
+    color:#f5d36b;
 }
 
 .footer{
-    margin-top:14px;
-    padding-top:10px;
-    border-top:1px solid rgba(255,255,255,.14);
+    margin-top:7px;
+    padding-top:7px;
+    border-top:1px solid rgba(255,255,255,.08);
     text-align:center;
-    color:#fff;
+    color:#bfa14d;
     font-size:10px;
-    line-height:1.6;
+    line-height:1.5;
 }
 
-@media(max-width:380px){
+.developer{
+    color:#777;
+    font-size:10px;
+    margin-top:2px;
+}
 
-    .page{
-        padding:12px;
-    }
-
-    .brand{
-        font-size:19px;
-    }
-
-    .subtitle{
-        font-size:13px;
-    }
-
-    .languages select{
-        width:76px;
-        height:28px;
-        font-size:10px;
-    }
-
-    .page-title{
-        font-size:18px;
-    }
-
-    .question{
-        font-size:14px;
-    }
-
-    .answer{
-        font-size:12.5px;
-    }
-
-    .warning strong{
-        font-size:13px;
-    }
-
-    .btn{
-        font-size:11px;
-    }
+@media(max-height:700px){
+    .app{ padding:10px 10px 8px; }
+    .header{ min-height:66px; padding-bottom:6px; }
+    .title-space{ margin-top:28px; }
+    .btn{ height:36px; }
 }
 
 ::selection{
-    background:rgba(232,189,69,.35);
+    background:rgba(201,155,50,.35);
 }
 </style>
 </head>
 
 <body>
 
-<div class="page">
+<div class="app">
 
 <header class="header">
 
-    <h1
-        class="brand"
-        data-ar="حاسبة أذون الخزانة المصرية"
-        data-en="Egyptian Treasury Bills Calculator"
-        data-fr="Calculatrice des bons du Trésor égyptiens"
-        data-it="Calcolatore dei Buoni del Tesoro Egiziani"
-        data-de="Ägyptischer Schatzwechsel-Rechner">
-        حاسبة أذون الخزانة المصرية
-    </h1>
+    <select id="language" class="lang-select" onchange="setLanguage(this.value)" aria-label="Language">
+        <option value="ar">العربية</option>
+        <option value="en">English</option>
+        <option value="fr">Français</option>
+        <option value="it">Italiano</option>
+        <option value="de">Deutsch</option>
+    </select>
 
-    <div
-        class="subtitle"
-        data-ar="الأسئلة الشائعة"
-        data-en="Frequently Asked Questions"
-        data-fr="Questions fréquentes"
-        data-it="Domande frequenti"
-        data-de="Häufig gestellte Fragen">
-        الأسئلة الشائعة
-    </div>
+    <div class="title-space">
+        <h1
+            class="brand"
+            data-ar="حاسبة أذون الخزانة المصرية"
+            data-en="Egyptian Treasury Bills Calculator"
+            data-fr="Calculatrice des bons du Trésor égyptiens"
+            data-it="Calcolatore dei Buoni del Tesoro Egiziani"
+            data-de="Ägyptischer Schatzwechsel-Rechner">
+            حاسبة أذون الخزانة المصرية
+        </h1>
 
-    <div class="languages">
-        <select onchange="setLanguage(this.value)" aria-label="Language">
-            <option value="ar">العربية</option>
-            <option value="en">English</option>
-            <option value="fr">Français</option>
-            <option value="it">Italiano</option>
-            <option value="de">Deutsch</option>
-        </select>
+        <div
+            class="subtitle"
+            data-ar="الأسئلة الشائعة"
+            data-en="Frequently Asked Questions"
+            data-fr="Questions fréquentes"
+            data-it="Domande frequenti"
+            data-de="Häufig gestellte Fragen">
+            الأسئلة الشائعة
+        </div>
     </div>
 
 </header>
 
-<main class="content">
+<main class="scroll-area">
 
 <h1
     class="page-title"
@@ -306,11 +296,8 @@ body{
     الأسئلة الشائعة
 </h1>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="1. ما هي أذون الخزانة؟"
     data-en="1. What are Treasury Bills?"
     data-fr="1. Que sont les bons du Trésor ?"
@@ -318,9 +305,7 @@ body{
     data-de="1. Was sind Schatzwechsel?">
     1. ما هي أذون الخزانة؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="أذون الخزانة هي أدوات دين حكومية قصيرة الأجل تصدرها الدولة لتمويل احتياجاتها، ويستثمر فيها الأفراد والمؤسسات وفق القواعد المتاحة."
     data-en="Treasury bills are short-term government debt instruments issued to finance government needs and may be purchased by individuals and institutions according to applicable rules."
     data-fr="Les bons du Trésor sont des titres de dette publique à court terme émis pour financer les besoins de l'État et pouvant être acquis par des particuliers et des institutions selon les règles applicables."
@@ -328,14 +313,10 @@ body{
     data-de="Schatzwechsel sind kurzfristige staatliche Schuldtitel, die zur Finanzierung staatlicher Bedürfnisse ausgegeben werden und nach den geltenden Regeln von Privatpersonen und Institutionen erworben werden können.">
     أذون الخزانة هي أدوات دين حكومية قصيرة الأجل تصدرها الدولة لتمويل احتياجاتها، ويستثمر فيها الأفراد والمؤسسات وفق القواعد المتاحة.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="2. ما أشهر مدد أذون الخزانة؟"
     data-en="2. What are the common Treasury bill maturities?"
     data-fr="2. Quelles sont les échéances courantes ?"
@@ -343,9 +324,7 @@ body{
     data-de="2. Welche Laufzeiten sind üblich?">
     2. ما أشهر مدد أذون الخزانة؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="من المدد الشائعة 91 و182 و273 و364 يومًا، وقد تختلف المدد المتاحة حسب الطروحات وظروف السوق."
     data-en="Common maturities include 91, 182, 273, and 364 days. Available maturities may vary depending on auctions and market conditions."
     data-fr="Les échéances courantes comprennent 91, 182, 273 et 364 jours. Les échéances disponibles peuvent varier selon les adjudications et les conditions du marché."
@@ -353,14 +332,10 @@ body{
     data-de="Übliche Laufzeiten sind 91, 182, 273 und 364 Tage. Die verfügbaren Laufzeiten können je nach Auktionen und Marktbedingungen variieren.">
     من المدد الشائعة 91 و182 و273 و364 يومًا، وقد تختلف المدد المتاحة حسب الطروحات وظروف السوق.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="3. ما الفرق بين أذون الخزانة وشهادات البنك؟"
     data-en="3. What is the difference between Treasury bills and bank certificates?"
     data-fr="3. Quelle est la différence entre les bons du Trésor et les certificats bancaires ?"
@@ -368,9 +343,7 @@ body{
     data-de="3. Was ist der Unterschied zwischen Schatzwechseln und Bankzertifikaten?">
     3. ما الفرق بين أذون الخزانة وشهادات البنك؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="أذون الخزانة أدوات دين حكومية قصيرة الأجل، بينما شهادات البنك منتجات ادخارية أو استثمارية تصدرها البنوك بشروط وعوائد محددة وفق كل منتج."
     data-en="Treasury bills are short-term government debt instruments, while bank certificates are savings or investment products issued by banks with terms and returns determined by each product."
     data-fr="Les bons du Trésor sont des titres de dette publique à court terme, tandis que les certificats bancaires sont des produits d'épargne ou d'investissement émis par les banques avec des conditions et rendements propres à chaque produit."
@@ -378,14 +351,10 @@ body{
     data-de="Schatzwechsel sind kurzfristige staatliche Schuldtitel, während Bankzertifikate Spar- oder Anlageprodukte sind, die von Banken mit produktspezifischen Bedingungen und Renditen ausgegeben werden.">
     أذون الخزانة أدوات دين حكومية قصيرة الأجل، بينما شهادات البنك منتجات ادخارية أو استثمارية تصدرها البنوك بشروط وعوائد محددة وفق كل منتج.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="4. كيف يحقق المستثمر عائدًا من أذون الخزانة؟"
     data-en="4. How does an investor earn a return?"
     data-fr="4. Comment l'investisseur obtient-il un rendement ?"
@@ -393,9 +362,7 @@ body{
     data-de="4. Wie erzielt ein Anleger eine Rendite?">
     4. كيف يحقق المستثمر عائدًا من أذون الخزانة؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="يتم شراء الإذن عادةً بقيمة أقل من قيمته الاسمية، ويحصل المستثمر على القيمة الاسمية عند الاستحقاق، ويمثل الفرق بينهما العائد الإجمالي."
     data-en="A bill is generally purchased below its nominal value, and the investor receives the nominal value at maturity. The difference represents the gross return."
     data-fr="Un bon est généralement acheté en dessous de sa valeur nominale et l'investisseur reçoit la valeur nominale à l'échéance. La différence représente le rendement brut."
@@ -403,14 +370,10 @@ body{
     data-de="Ein Schatzwechsel wird in der Regel unter seinem Nominalwert gekauft, und der Anleger erhält bei Fälligkeit den Nominalwert. Die Differenz stellt den Bruttoertrag dar.">
     يتم شراء الإذن عادةً بقيمة أقل من قيمته الاسمية، ويحصل المستثمر على القيمة الاسمية عند الاستحقاق، ويمثل الفرق بينهما العائد الإجمالي.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="5. ما المقصود بالقيمة الاسمية؟"
     data-en="5. What is nominal value?"
     data-fr="5. Qu'est-ce que la valeur nominale ?"
@@ -418,9 +381,7 @@ body{
     data-de="5. Was ist der Nominalwert?">
     5. ما المقصود بالقيمة الاسمية؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="هي القيمة التي يمثلها الإذن والتي يتم استحقاقها عند نهاية المدة وفق شروط الإصدار."
     data-en="It is the value represented by the bill and payable at maturity according to the issuance terms."
     data-fr="Il s'agit de la valeur représentée par le bon et payable à l'échéance selon les conditions d'émission."
@@ -428,14 +389,10 @@ body{
     data-de="Dies ist der durch den Schatzwechsel repräsentierte Wert, der gemäß den Emissionsbedingungen bei Fälligkeit zahlbar ist.">
     هي القيمة التي يمثلها الإذن والتي يتم استحقاقها عند نهاية المدة وفق شروط الإصدار.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="6. ما المقصود بقيمة الشراء؟"
     data-en="6. What is purchase value?"
     data-fr="6. Qu'est-ce que la valeur d'achat ?"
@@ -443,9 +400,7 @@ body{
     data-de="6. Was ist der Kaufwert?">
     6. ما المقصود بقيمة الشراء؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="هي المبلغ الذي يدفعه المستثمر للحصول على الإذن. وغالبًا تكون أقل من القيمة الاسمية بسبب أسلوب الخصم."
     data-en="It is the amount paid by the investor to acquire the bill. It is generally lower than the nominal value because of the discount mechanism."
     data-fr="Il s'agit du montant payé par l'investisseur pour acquérir le bon. Il est généralement inférieur à la valeur nominale en raison du mécanisme d'escompte."
@@ -453,14 +408,10 @@ body{
     data-de="Dies ist der vom Anleger für den Erwerb des Schatzwechsels gezahlte Betrag. Aufgrund des Diskontmechanismus liegt er normalerweise unter dem Nominalwert.">
     هي المبلغ الذي يدفعه المستثمر للحصول على الإذن. وغالبًا تكون أقل من القيمة الاسمية بسبب أسلوب الخصم.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="7. هل يمكن بيع الإذن قبل تاريخ الاستحقاق؟"
     data-en="7. Can a bill be sold before maturity?"
     data-fr="7. Peut-on vendre le bon avant l'échéance ?"
@@ -468,9 +419,7 @@ body{
     data-de="7. Kann ein Schatzwechsel vor Fälligkeit verkauft werden?">
     7. هل يمكن بيع الإذن قبل تاريخ الاستحقاق؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="قد يكون ذلك ممكنًا من خلال السوق الثانوية وفق القواعد والإجراءات المتاحة. وقد يكون سعر البيع مختلفًا عن قيمة الشراء الأصلية."
     data-en="This may be possible through the secondary market according to applicable rules and procedures. The selling price may differ from the original purchase value."
     data-fr="Cela peut être possible via le marché secondaire selon les règles et procédures applicables. Le prix de vente peut différer de la valeur d'achat initiale."
@@ -478,14 +427,10 @@ body{
     data-de="Dies kann über den Sekundärmarkt gemäß den geltenden Regeln und Verfahren möglich sein. Der Verkaufspreis kann vom ursprünglichen Kaufwert abweichen.">
     قد يكون ذلك ممكنًا من خلال السوق الثانوية وفق القواعد والإجراءات المتاحة. وقد يكون سعر البيع مختلفًا عن قيمة الشراء الأصلية.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="8. هل المدة الأطول تعني دائمًا عائدًا أعلى؟"
     data-en="8. Does a longer maturity always mean a higher return?"
     data-fr="8. Une échéance plus longue signifie-t-elle toujours un rendement plus élevé ?"
@@ -493,9 +438,7 @@ body{
     data-de="8. Bedeutet eine längere Laufzeit immer eine höhere Rendite?">
     8. هل المدة الأطول تعني دائمًا عائدًا أعلى؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="لا. العائد يعتمد على معدل العائد وسعر الشراء ومدة الإذن وظروف السوق، لذلك لا يمكن اعتبار المدة وحدها مؤشرًا على ارتفاع الربح."
     data-en="No. Return depends on the rate, purchase value, maturity, and market conditions, so maturity alone does not determine a higher profit."
     data-fr="Non. Le rendement dépend du taux, de la valeur d'achat, de l'échéance et des conditions du marché. L'échéance seule ne détermine donc pas un bénéfice plus élevé."
@@ -503,14 +446,10 @@ body{
     data-de="Nein. Die Rendite hängt von Zinssatz, Kaufwert, Laufzeit und Marktbedingungen ab. Die Laufzeit allein bestimmt daher keinen höheren Gewinn.">
     لا. العائد يعتمد على معدل العائد وسعر الشراء ومدة الإذن وظروف السوق، لذلك لا يمكن اعتبار المدة وحدها مؤشرًا على ارتفاع الربح.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="9. لماذا تختلف أسعار السوق الثانوية؟"
     data-en="9. Why do secondary-market prices differ?"
     data-fr="9. Pourquoi les prix du marché secondaire diffèrent-ils ?"
@@ -518,9 +457,7 @@ body{
     data-de="9. Warum unterscheiden sich die Preise am Sekundärmarkt?">
     9. لماذا تختلف أسعار السوق الثانوية؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="يمكن أن تتأثر الأسعار بمعدلات العائد السائدة، والمدة المتبقية، والطلب والعرض، وظروف السوق والسيولة."
     data-en="Prices may be affected by prevailing rates, remaining maturity, supply and demand, market conditions, and liquidity."
     data-fr="Les prix peuvent être influencés par les taux en vigueur, la durée restante, l'offre et la demande, les conditions du marché et la liquidité."
@@ -528,14 +465,10 @@ body{
     data-de="Preise können durch aktuelle Zinssätze, Restlaufzeit, Angebot und Nachfrage, Marktbedingungen und Liquidität beeinflusst werden.">
     يمكن أن تتأثر الأسعار بمعدلات العائد السائدة، والمدة المتبقية، والطلب والعرض، وظروف السوق والسيولة.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="10. هل العائد الذي تظهره الحاسبة مضمون؟"
     data-en="10. Is the calculator's return guaranteed?"
     data-fr="10. Le rendement affiché est-il garanti ?"
@@ -543,9 +476,7 @@ body{
     data-de="10. Ist die angezeigte Rendite garantiert?">
     10. هل العائد الذي تظهره الحاسبة مضمون؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="لا. الحاسبة تقدم نتيجة تقديرية بناءً على البيانات التي تدخلها، ولا تمثل ضمانًا للعائد أو للسعر الفعلي."
     data-en="No. The calculator provides an estimate based on the data entered and does not guarantee the actual return or price."
     data-fr="Non. La calculatrice fournit une estimation basée sur les données saisies et ne garantit ni le rendement ni le prix réel."
@@ -553,14 +484,10 @@ body{
     data-de="Nein. Der Rechner liefert eine Schätzung auf Grundlage der eingegebenen Daten und garantiert weder die tatsächliche Rendite noch den Preis.">
     لا. الحاسبة تقدم نتيجة تقديرية بناءً على البيانات التي تدخلها، ولا تمثل ضمانًا للعائد أو للسعر الفعلي.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="11. ماذا تحسب الحاسبة؟"
     data-en="11. What does the calculator calculate?"
     data-fr="11. Que calcule la calculatrice ?"
@@ -568,9 +495,7 @@ body{
     data-de="11. Was berechnet der Rechner?">
     11. ماذا تحسب الحاسبة؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="تحسب قيمة الشراء والخصم والضريبة والربح الصافي والمبلغ المتوقع عند الاستحقاق والعائد السنوي التقديري."
     data-en="It calculates purchase value, discount, tax, net profit, expected amount at maturity, and estimated annual yield."
     data-fr="Elle calcule la valeur d'achat, l'escompte, l'impôt, le bénéfice net, le montant attendu à l'échéance et le rendement annuel estimé."
@@ -578,14 +503,10 @@ body{
     data-de="Sie berechnet Kaufwert, Abschlag, Steuer, Nettogewinn, den erwarteten Betrag bei Fälligkeit und die geschätzte Jahresrendite.">
     تحسب قيمة الشراء والخصم والضريبة والربح الصافي والمبلغ المتوقع عند الاستحقاق والعائد السنوي التقديري.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="12. هل الحاسبة تقدم نصيحة استثمارية؟"
     data-en="12. Does the calculator provide investment advice?"
     data-fr="12. La calculatrice fournit-elle des conseils en investissement ?"
@@ -593,9 +514,7 @@ body{
     data-de="12. Bietet der Rechner Anlageberatung?">
     12. هل الحاسبة تقدم نصيحة استثمارية؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="لا. الحاسبة أداة حسابية فقط، ولا تقدم توصية بالشراء أو البيع أو اختيار مدة معينة."
     data-en="No. The calculator is only a calculation tool and does not recommend buying, selling, or choosing a specific maturity."
     data-fr="Non. La calculatrice est uniquement un outil de calcul et ne recommande ni l'achat, ni la vente, ni une échéance particulière."
@@ -603,14 +522,10 @@ body{
     data-de="Nein. Der Rechner ist ausschließlich ein Berechnungstool und empfiehlt weder Kauf noch Verkauf noch eine bestimmte Laufzeit.">
     لا. الحاسبة أداة حسابية فقط، ولا تقدم توصية بالشراء أو البيع أو اختيار مدة معينة.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="13. لماذا قد تختلف نتيجة الحاسبة عن السعر الفعلي في البنك؟"
     data-en="13. Why may the calculator result differ from the bank's actual price?"
     data-fr="13. Pourquoi le résultat peut-il différer du prix réel de la banque ?"
@@ -618,9 +533,7 @@ body{
     data-de="13. Warum kann das Ergebnis vom tatsächlichen Bankpreis abweichen?">
     13. لماذا قد تختلف نتيجة الحاسبة عن السعر الفعلي في البنك؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="لأن السعر الفعلي قد يعتمد على عطاء أو تسعير حالي، وعمولات أو رسوم أو شروط خاصة بالعملية، بينما الحاسبة تعتمد على البيانات التي يدخلها المستخدم."
     data-en="The actual price may depend on a current auction or quotation, fees, commissions, or transaction-specific terms, while the calculator relies on the data entered by the user."
     data-fr="Le prix réel peut dépendre d'une adjudication ou cotation actuelle, de frais, de commissions ou de conditions spécifiques, tandis que la calculatrice utilise les données saisies par l'utilisateur."
@@ -628,14 +541,10 @@ body{
     data-de="Der tatsächliche Preis kann von einer aktuellen Auktion oder Quotierung, Gebühren, Provisionen oder transaktionsspezifischen Bedingungen abhängen, während der Rechner auf den vom Nutzer eingegebenen Daten basiert.">
     لأن السعر الفعلي قد يعتمد على عطاء أو تسعير حالي، وعمولات أو رسوم أو شروط خاصة بالعملية، بينما الحاسبة تعتمد على البيانات التي يدخلها المستخدم.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="14. ماذا عن الضرائب؟"
     data-en="14. What about taxes?"
     data-fr="14. Qu'en est-il des impôts ?"
@@ -643,9 +552,7 @@ body{
     data-de="14. Wie sieht es mit Steuern aus?">
     14. ماذا عن الضرائب؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="قد تخضع العوائد لمعالجة ضريبية وفق القواعد السارية. أي قيمة ضريبية تظهر في الحاسبة هي تقدير حسابي وليست بديلاً عن القواعد الرسمية."
     data-en="Returns may be subject to tax treatment under applicable rules. Any tax amount shown by the calculator is an estimate and is not a substitute for official rules."
     data-fr="Les revenus peuvent être soumis à un traitement fiscal selon les règles applicables. Tout montant fiscal affiché est une estimation et ne remplace pas les règles officielles."
@@ -653,14 +560,10 @@ body{
     data-de="Erträge können gemäß den geltenden Regeln steuerlich behandelt werden. Ein vom Rechner angezeigter Steuerbetrag ist eine Schätzung und ersetzt keine offiziellen Vorschriften.">
     قد تخضع العوائد لمعالجة ضريبية وفق القواعد السارية. أي قيمة ضريبية تظهر في الحاسبة هي تقدير حسابي وليست بديلاً عن القواعد الرسمية.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="15. هل يمكن معرفة صافي الربح قبل شراء الإذن؟"
     data-en="15. Can net profit be estimated before buying?"
     data-fr="15. Peut-on estimer le bénéfice net avant l'achat ?"
@@ -668,24 +571,18 @@ body{
     data-de="15. Kann der Nettogewinn vor dem Kauf geschätzt werden?">
     15. هل يمكن معرفة صافي الربح قبل شراء الإذن؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="نعم، يمكن استخدام الحاسبة لإجراء تقدير مبدئي إذا كانت قيمة الإذن ومعدل العائد وعدد الأيام والبيانات الأخرى المطلوبة معروفة."
     data-en="Yes. The calculator can provide an initial estimate when the nominal value, annual rate, number of days, and other required data are known."
     data-fr="Oui. La calculatrice peut fournir une première estimation lorsque la valeur nominale, le taux annuel, le nombre de jours et les autres données nécessaires sont connus."
-    data-it="Sì. Il calcolatore può fornire una stima iniziale quando sono noti il valore nominale, il tasso annuo, il numero di giorni e gli altri dati richiesti."
+    data-it="Sì. Il calcolatore può fornire una stima iniziale quando sono noti il valore nominale, il tasso annuo, il numero de giorni e gli altri dati richiesti."
     data-de="Ja. Der Rechner kann eine erste Schätzung liefern, wenn Nominalwert, Jahreszins, Anzahl der Tage und andere erforderliche Daten bekannt sind.">
     نعم، يمكن استخدام الحاسبة لإجراء تقدير مبدئي إذا كانت قيمة الإذن ومعدل العائد وعدد الأيام والبيانات الأخرى المطلوبة معروفة.
 </p>
-
 </div>
 
-
 <div class="faq">
-
-<h2
-    class="question"
+<h2 class="question"
     data-ar="16. ما أهم شيء يجب معرفته قبل شراء أذون الخزانة؟"
     data-en="16. What should be known before buying Treasury bills?"
     data-fr="16. Que faut-il savoir avant d'acheter des bons du Trésor ?"
@@ -693,9 +590,7 @@ body{
     data-de="16. Was sollte man vor dem Kauf von Schatzwechseln wissen?">
     16. ما أهم شيء يجب معرفته قبل شراء أذون الخزانة؟
 </h2>
-
-<p
-    class="answer"
+<p class="answer"
     data-ar="يجب معرفة القيمة الاسمية، وقيمة الشراء، ومعدل العائد، ومدة الإذن، والضرائب والرسوم إن وجدت، وشروط البيع قبل الاستحقاق، والتأكد من البيانات الفعلية لدى الجهة المالية."
     data-en="You should know the nominal value, purchase value, annual rate, maturity, applicable taxes and fees, conditions for selling before maturity, and verify the actual details with the financial institution."
     data-fr="Il faut connaître la valeur nominale, la valeur d'achat, le taux annuel, l'échéance, les impôts et frais applicables, les conditions de vente avant échéance et vérifier les informations réelles auprès de l'institution financière."
@@ -703,12 +598,9 @@ body{
     data-de="Sie sollten Nominalwert, Kaufwert, Jahreszins, Laufzeit, anwendbare Steuern und Gebühren sowie die Bedingungen für einen Verkauf vor Fälligkeit kennen und die tatsächlichen Angaben beim Finanzinstitut überprüfen.">
     يجب معرفة القيمة الاسمية، وقيمة الشراء، ومعدل العائد، ومدة الإذن، والضرائب والرسوم إن وجدت، وشروط البيع قبل الاستحقاق، والتأكد من البيانات الفعلية لدى الجهة المالية.
 </p>
-
 </div>
 
-
 <div class="warning">
-
 <strong
     data-ar="تنبيه مهم"
     data-en="Important Notice"
@@ -717,10 +609,8 @@ body{
     data-de="Wichtiger Hinweis">
     تنبيه مهم
 </strong>
-
-<p
-    class="answer"
-    style="margin-top:6px"
+<p class="answer"
+    style="margin-top:4px"
     data-ar="هذه المعلومات للتوعية والحساب فقط. لا تعتمد على نتائج الحاسبة وحدها لاتخاذ قرار استثماري، وتحقق دائمًا من البيانات والشروط الفعلية قبل تنفيذ أي عملية."
     data-en="This information is provided for awareness and calculation purposes only. Do not rely solely on calculator results for an investment decision, and always verify actual data and terms before carrying out a transaction."
     data-fr="Ces informations sont fournies uniquement à des fins d'information et de calcul. Ne vous fiez pas uniquement aux résultats de la calculatrice pour prendre une décision d'investissement et vérifiez toujours les données et conditions réelles avant toute transaction."
@@ -728,12 +618,9 @@ body{
     data-de="Diese Informationen dienen ausschließlich der Aufklärung und Berechnung. Verlassen Sie sich bei einer Anlageentscheidung nicht ausschließlich auf die Ergebnisse des Rechners und prüfen Sie vor jeder Transaktion stets die tatsächlichen Daten und Bedingungen.">
     هذه المعلومات للتوعية والحساب فقط. لا تعتمد على نتائج الحاسبة وحدها لاتخاذ قرار استثماري، وتحقق دائمًا من البيانات والشروط الفعلية قبل تنفيذ أي عملية.
 </p>
-
 </div>
 
-
 <div class="actions">
-
 <a
     class="btn btn-primary"
     href="index.html"
@@ -755,62 +642,48 @@ body{
     data-de="Rechner-Handbuch">
     دليل الحاسبة
 </a>
-
 </div>
 
 </main>
 
-<footer
-    class="footer"
+<footer class="footer">
+<div
     data-ar="حاسبة أذون الخزانة المصرية"
     data-en="Egyptian Treasury Bills Calculator"
     data-fr="Calculatrice des bons du Trésor égyptiens"
     data-it="Calcolatore dei Buoni del Tesoro Egiziani"
     data-de="Ägyptischer Schatzwechsel-Rechner">
     حاسبة أذون الخزانة المصرية
+</div>
+<div class="developer">أ/ طارق متولي</div>
 </footer>
 
 </div>
 
 <script>
 function setLanguage(lang){
-
-    document.documentElement.lang = lang;
-
-    const rtl = lang === "ar";
-
-    document.documentElement.dir = rtl ? "rtl" : "ltr";
+    const chosen = ["ar","en","fr","it","de"].includes(lang) ? lang : "ar";
+    document.documentElement.lang = chosen;
+    document.documentElement.dir = chosen === "ar" ? "rtl" : "ltr";
 
     document.querySelectorAll("[data-ar]").forEach(function(el){
-
-        const text = el.getAttribute("data-" + lang);
-
+        const text = el.getAttribute("data-" + chosen);
         if(text !== null){
             el.textContent = text;
         }
-
     });
 
-    const selector = document.querySelector(".languages select");
-
+    const selector = document.getElementById("language");
     if(selector){
-        selector.value = lang;
+        selector.value = chosen;
     }
 
-    localStorage.setItem("calculatorLanguage",lang);
+    localStorage.setItem("calculatorLanguage", chosen);
 }
 
-document.addEventListener("DOMContentLoaded",function(){
-
-    const saved =
-        localStorage.getItem("calculatorLanguage") || "ar";
-
+document.addEventListener("DOMContentLoaded", function(){
+    const saved = localStorage.getItem("calculatorLanguage") || "ar";
     setLanguage(saved);
-
-});
-
-document.addEventListener("contextmenu",function(e){
-    e.preventDefault();
 });
 </script>
 
