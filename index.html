@@ -1375,10 +1375,16 @@ function getValues(){
             nominalInput.value
         );
 
-    const R =
+    const rawRateText =
+        rateInput.value.trim();
+
+    const rateNum =
         normalizeInput(
-            rateInput.value
-        ) / 100;
+            rawRateText
+        );
+
+    const R =
+        rateNum / 100;
 
     const D =
         parseInt(
@@ -1421,7 +1427,9 @@ function getValues(){
     return {
         P,
         R,
-        D
+        D,
+        rawRateText,
+        rateNum
     };
 
 }
@@ -1508,7 +1516,9 @@ function calculate(){
 
         nominal:P,
 
-        rate:R * 100,
+        rawRate:values.rawRateText,
+
+        rate:Number(values.rateNum.toFixed(6)),
 
         days:D,
 
@@ -1685,12 +1695,23 @@ function restoreValues(){
         }
 
         if(
+            saved.rawRate !== undefined &&
+            saved.rawRate !== null &&
+            String(saved.rawRate).trim() !== ""
+        ){
+
+            rateInput.value =
+                String(saved.rawRate);
+
+        }else if(
             saved.rate !== undefined &&
             saved.rate !== null
         ){
 
             rateInput.value =
-                saved.rate;
+                Number(
+                    Number(saved.rate).toFixed(6)
+                );
 
         }
 
