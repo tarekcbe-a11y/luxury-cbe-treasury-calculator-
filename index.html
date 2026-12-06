@@ -558,11 +558,23 @@ function getValues(){
     return {P,R,D,rawRateText,rateNum};
 }
 
+function getRawPVFactor(R, D){
+    if(D <= 0 || R < 0) return 0;
+    return 1 / (1 + (R * D / 365));
+}
+
+function getEffectivePVFactor(R, D){
+    const rawFactor = getRawPVFactor(R, D);
+    if(rawFactor <= 0) return 0;
+    return Number(rawFactor.toFixed(5));
+}
+
 function calculate(){
     const values = getValues();
     if(!values) return null;
     const {P,R,D} = values;
-    const price = P / (1 + (R * D / 365));
+    const pvFactor = getEffectivePVFactor(R, D);
+    const price = P * pvFactor;
     const profit = P - price;
     const tax = profit * 0.20;
     const netProfit = profit - tax;
