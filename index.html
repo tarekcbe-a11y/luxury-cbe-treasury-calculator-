@@ -311,18 +311,18 @@ body{
 
 .actions{
     display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:7px;
+    grid-template-columns:1fr 1fr;
+    gap:6px;
 }
 
 .action-btn{
-    height:38px;
+    height:35px;
     border:1px solid #505050;
     border-radius:9px;
     background:#0d0d0d;
     color:#ddd;
     font-family:inherit;
-    font-size:12px;
+    font-size:11.5px;
     font-weight:500;
     cursor:pointer;
 }
@@ -336,6 +336,13 @@ body{
     border-color:#9b2424;
     color:#fff;
     background:#8e1818;
+}
+
+.sell-btn{
+    border-color:#d2a83e;
+    color:#f5d36b;
+    background:#1a1407;
+    font-weight:600;
 }
 
 /* =========================
@@ -374,7 +381,7 @@ body{
     .field input,.field select,.calculate{ height:37px; }
     .result-card{ min-height:56px; }
     .total-box{ min-height:58px; }
-    .action-btn{ height:34px; }
+    .action-btn{ height:32px; }
 }
 
 html[lang="en"] .title{ font-size:17px; }
@@ -451,6 +458,7 @@ html[lang="de"] .title{ font-size:14px; }
     <button class="action-btn new-entry-btn" onclick="newEntry()" id="newEntryBtn">إدخال جديد</button>
     <button class="action-btn" onclick="saveOperations()" id="saveBtn">حفظ العمليتين</button>
     <button class="action-btn" onclick="openAssistant()" id="assistantBtn">مساعدك الذكي</button>
+    <button class="action-btn sell-btn" onclick="openSellPage()" id="sellBtn">بيع الأذون</button>
 </section>
 
 <footer class="footer">
@@ -464,11 +472,11 @@ html[lang="de"] .title{ font-size:14px; }
 
 <script>
 const translations = {
-    ar:{title:"حاسبة أذون الخزانة المصرية",primary:"السوق الأولي",secondary:"السوق الثانوي",nominal:"القيمة الاسمية",rate:"سعر العائد (%)",calculate:"حساب العملية",purchase:"قيمة الشراء",discount:"خصم الشراء",tax:"الضريبة (20%)",profit:"صافي الربح بعد خصم الضريبة",total:"المبلغ المسترد نهاية المدة",annual:"نسبة العائد السنوي:",save:"حفظ العمليتين",assistant:"مساعدك الذكي",newEntry:"إدخال جديد",privacy:"سياسة الخصوصية",guide:"دليل أذون الخزانة",developer:"أ/ طارق متولي",description:"تساعدك هذه الأداة على حساب العائد المتوقع من أذون الخزانة المصرية، ومعرفة قيمة الضريبة وصافي الأرباح."},
-    en:{title:"Egyptian Treasury Bills Calculator",primary:"Primary Market",secondary:"Secondary Market",nominal:"Nominal Value",rate:"Yield Rate (%)",calculate:"Calculate",purchase:"Purchase Value",discount:"Purchase Discount",tax:"Tax (20%)",profit:"Net Profit After Tax",total:"Amount Returned at Maturity",annual:"Net Annual Yield:",save:"Save Operations",assistant:"Smart Assistant",newEntry:"New Entry",privacy:"Privacy Policy",guide:"Treasury Bills Guide",developer:"Tarek Metwally",description:"This tool helps calculate the expected return on Egyptian Treasury Bills, including tax and net profit."},
-    fr:{title:"Calculateur des bons du Trésor égyptiens",primary:"Marché primaire",secondary:"Marché secondaire",nominal:"Valeur nominale",rate:"Taux de rendement (%)",calculate:"Calculer",purchase:"Valeur d'achat",discount:"Remise d'achat",tax:"Impôt (20%)",profit:"Bénéfice net après impôt",total:"Montant remboursé à l'échéance",annual:"Rendement annuel net:",save:"Enregistrer",assistant:"Assistant intelligent",newEntry:"Nouvelle saisie",privacy:"Politique de confidentialité",guide:"Guide des bons du Trésor",developer:"Tarek Metwally",description:"Cet outil calcule le rendement attendu des bons du Trésor égyptiens, y compris l'impôt et le bénéfice net."},
-    it:{title:"Calcolatore dei Buoni del Tesoro egiziani",primary:"Mercato primario",secondary:"Mercato secondario",nominal:"Valore nominale",rate:"Tasso di rendimento (%)",calculate:"Calcola",purchase:"Valore di acquisto",discount:"Sconto di acquisto",tax:"Imposta (20%)",profit:"Profitto netto dopo le imposte",total:"Importo restituito a scadenza",annual:"Rendimento annuo netto:",save:"Salva operazioni",assistant:"Assistente intelligente",newEntry:"Nuovo inserimento",privacy:"Privacy Policy",guide:"Guida ai Buoni del Tesoro",developer:"Tarek Metwally",description:"Questo strumento calcola il rendimento previsto dei Buoni del Tesoro egiziani, incluse imposte e profitto netto."},
-    de:{title:"Ägyptischer Schatzwechsel-Rechner",primary:"Primärmarkt",secondary:"Sekundärmarkt",nominal:"Nominalwert",rate:"Rendite (%)",calculate:"Berechnen",purchase:"Kaufwert",discount:"Kaufrabatt",tax:"Steuer (20%)",profit:"Nettogewinn nach Steuern",total:"Rückzahlungsbetrag bei Fälligkeit",annual:"Netto-Jahresrendite:",save:"Vorgänge speichern",assistant:"Intelligenter Assistent",newEntry:"Neue Eingabe",privacy:"Datenschutz",guide:"Schatzwechsel-Leitfaden",developer:"Tarek Metwally",description:"Dieses Tool berechnet die erwartete Rendite ägyptischer Schatzwechsel einschließlich Steuer und Nettogewinn."}
+    ar:{title:"حاسبة أذون الخزانة المصرية",primary:"السوق الأولي",secondary:"السوق الثانوي",nominal:"القيمة الاسمية",rate:"سعر العائد (%)",calculate:"حساب العملية",purchase:"قيمة الشراء",discount:"خصم الشراء",tax:"الضريبة (20%)",profit:"صافي الربح بعد خصم الضريبة",total:"المبلغ المسترد نهاية المدة",annual:"نسبة العائد السنوي:",save:"حفظ العمليتين",assistant:"مساعدك الذكي",newEntry:"إدخال جديد",sell:"بيع الأذون",privacy:"سياسة الخصوصية",guide:"دليل أذون الخزانة",developer:"أ/ طارق متولي",description:"تساعدك هذه الأداة على حساب العائد المتوقع من أذون الخزانة المصرية، ومعرفة قيمة الضريبة وصافي الأرباح."},
+    en:{title:"Egyptian Treasury Bills Calculator",primary:"Primary Market",secondary:"Secondary Market",nominal:"Nominal Value",rate:"Yield Rate (%)",calculate:"Calculate",purchase:"Purchase Value",discount:"Purchase Discount",tax:"Tax (20%)",profit:"Net Profit After Tax",total:"Amount Returned at Maturity",annual:"Net Annual Yield:",save:"Save Operations",assistant:"Smart Assistant",newEntry:"New Entry",sell:"Sell T-Bills",privacy:"Privacy Policy",guide:"Treasury Bills Guide",developer:"Tarek Metwally",description:"This tool helps calculate the expected return on Egyptian Treasury Bills, including tax and net profit."},
+    fr:{title:"Calculateur des bons du Trésor égyptiens",primary:"Marché primaire",secondary:"Marché secondaire",nominal:"Valeur nominale",rate:"Taux de rendement (%)",calculate:"Calculer",purchase:"Valeur d'achat",discount:"Remise d'achat",tax:"Impôt (20%)",profit:"Bénéfice net après impôt",total:"Montant remboursé à l'échéance",annual:"Rendement annuel net:",save:"Enregistrer",assistant:"Assistant intelligent",newEntry:"Nouvelle saisie",sell:"Vendre bons",privacy:"Politique de confidentialité",guide:"Guide des bons du Trésor",developer:"Tarek Metwally",description:"Cet outil calcule le rendement attendu des bons du Trésor égyptiens, y compris l'impôt et le bénéfice net."},
+    it:{title:"Calcolatore dei Buoni del Tesoro egiziani",primary:"Mercato primario",secondary:"Mercato secondario",nominal:"Valore nominale",rate:"Tasso di rendimento (%)",calculate:"Calcola",purchase:"Valore di acquisto",discount:"Sconto di acquisto",tax:"Imposta (20%)",profit:"Profitto netto dopo le imposte",total:"Importo restituito a scadenza",annual:"Rendimento annuo netto:",save:"Salva operazioni",assistant:"Assistente intelligente",newEntry:"Nuovo inserimento",sell:"Vendi Buoni",privacy:"Privacy Policy",guide:"Guida ai Buoni del Tesoro",developer:"Tarek Metwally",description:"Questo strumento calcola il rendimento previsto dei Buoni del Tesoro egiziani, incluse imposte e profitto netto."},
+    de:{title:"Ägyptischer Schatzwechsel-Rechner",primary:"Primärmarkt",secondary:"Sekundärmarkt",nominal:"Nominalwert",rate:"Rendite (%)",calculate:"Berechnen",purchase:"Kaufwert",discount:"Kaufrabatt",tax:"Steuer (20%)",profit:"Nettogewinn nach Steuern",total:"Rückzahlungsbetrag bei Fälligkeit",annual:"Netto-Jahresrendite:",save:"Vorgänge speichern",assistant:"Intelligenter Assistent",newEntry:"Neue Eingabe",sell:"Verkaufen",privacy:"Datenschutz",guide:"Schatzwechsel-Leitfaden",developer:"Tarek Metwally",description:"Dieses Tool berechnet die erwartete Rendite ägyptischer Schatzwechsel einschließlich Steuer und Nettogewinn."}
 };
 
 let currentLanguage = localStorage.getItem("calculatorLanguage") || "ar";
@@ -536,9 +544,10 @@ function applyLanguage(){
     document.getElementById("totalLabel").textContent = t.total;
     const prevAnnual = document.getElementById("annualValue") ? document.getElementById("annualValue").textContent : "0.00";
     document.getElementById("annualLabel").innerHTML = t.annual + ' <strong id="annualValue">' + prevAnnual + '</strong>%';
+    document.getElementById("newEntryBtn").textContent = t.newEntry;
     document.getElementById("saveBtn").textContent = t.save;
     document.getElementById("assistantBtn").textContent = t.assistant;
-    document.getElementById("newEntryBtn").textContent = t.newEntry;
+    document.getElementById("sellBtn").textContent = t.sell;
     document.getElementById("privacyLink").textContent = t.privacy;
     document.getElementById("guideLink").textContent = t.guide;
     document.getElementById("developer").textContent = t.developer;
@@ -639,6 +648,10 @@ function openAssistant(){
     const operation = calculate();
     if(!operation) return;
     window.location.href = "assistant.html";
+}
+
+function openSellPage(){
+    window.location.href = "sell.html";
 }
 
 function restoreValues(){
