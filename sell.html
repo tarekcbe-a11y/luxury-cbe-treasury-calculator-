@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#050505">
+<title>بيع الأذون - حاسبة أذون الخزانة المصرية</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%;
+    height:100dvh;
+    overflow:hidden;
+    overscroll-behavior:none;
+    background:#050505 !important;
+    background-color:#050505 !important;
+}
+
+body{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:
+        max(12px, env(safe-area-inset-top))
+        10px
+        max(12px, env(safe-area-inset-bottom));
+    font-family:"Geeza Pro","Avenir Next",-apple-system,BlinkMacSystemFont,sans-serif;
+    color:#fff;
+    touch-action:manipulation;
+}
+
+.app{
+    width:100%;
+    max-width:450px;
+    height:100%;
+    max-height:780px;
+    margin:0 auto;
+    padding:12px 11px 10px;
+    border:1px solid #c99b32;
+    border-radius:20px;
+    background:#050505;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+}
+
+.header{
+    position:relative;
+    min-height:66px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding:0 4px 8px;
+    border-bottom:1px solid rgba(201,155,50,.5);
+}
+
+.language{
+    position:absolute;
+    left:0;
+    top:0;
+    width:74px;
+    height:26px;
+    padding:0 5px;
+    border:1px solid #80621f;
+    border-radius:8px;
+    background:#090909;
+    color:#e9c55d;
+    font-family:inherit;
+    font-size:10px;
+    outline:none;
+}
+
+.title-space{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    margin-top:32px;
+}
+
+.title{
+    margin:0;
+    color:#f5d36b;
+    font-size:18px;
+    font-weight:600;
+    line-height:1.15;
+    white-space:nowrap;
+}
+
+.split-grid{
+    display:grid;
+    grid-template-columns:1fr 1px 1fr;
+    gap:7px;
+    align-items:stretch;
+}
+
+.gold-divider{
+    width:1px;
+    background:linear-gradient(180deg,rgba(201,155,50,.15),rgba(245,211,107,.85),rgba(201,155,50,.15));
+}
+
+.col-panel{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.col-title{
+    text-align:center;
+    font-size:11px;
+    font-weight:600;
+    color:#f5d36b;
+    padding:3px 4px;
+    border:1px solid rgba(201,155,50,.35);
+    border-radius:7px;
+    background:#120e06;
+}
+
+.s-field{
+    position:relative;
+}
+
+.s-field input,
+.s-field select{
+    width:100%;
+    height:31px;
+    border:1px solid #444;
+    border-radius:8px;
+    outline:none;
+    background:#0c0c0c;
+    color:#fff;
+    font-family:inherit;
+    font-size:11.5px;
+    padding:0 8px;
+}
+
+.s-field select{
+    padding-left:22px;
+    appearance:none;
+    -webkit-appearance:none;
+}
+
+.s-field input:focus,
+.s-field select:focus{
+    border-color:#b78d2d;
+}
+
+.s-field input::placeholder{
+    color:#858585;
+    font-size:10.5px;
+}
+
+.s-arrow{
+    position:absolute;
+    left:8px;
+    top:50%;
+    width:6px;
+    height:6px;
+    border-left:1.5px solid #d5ad4b;
+    border-bottom:1.5px solid #d5ad4b;
+    transform:translateY(-65%) rotate(-45deg);
+    pointer-events:none;
+}
+
+.mini-box{
+    min-height:40px;
+    padding:4px 5px;
+    border:1px solid #373737;
+    border-radius:8px;
+    background:#0b0b0b;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+
+.mini-label{
+    color:#a8a8a8;
+    font-size:9px;
+    line-height:1.2;
+    margin-bottom:2px;
+}
+
+.mini-val{
+    color:#e7c04f;
+    font-size:12.5px;
+    font-weight:500;
+    line-height:1.1;
+    white-space:nowrap;
+}
+
+.calculate{
+    width:100%;
+    height:36px;
+    border:1px solid #d2a83e;
+    border-radius:10px;
+    background:linear-gradient(180deg,#d9b44e 0%,#b88820 50%,#8d6519 100%);
+    color:#080808;
+    font-family:inherit;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+}
+
+.calculate:active{
+    transform:translateY(1px);
+}
+
+.sell-summary{
+    padding:6px 8px;
+    border:1px solid #806322;
+    border-radius:10px;
+    background:#0d0c08;
+    text-align:center;
+}
+
+.calc-lines{
+    display:flex;
+    justify-content:space-between;
+    gap:6px;
+    font-size:10px;
+    color:#cfcfcf;
+    padding-bottom:4px;
+    margin-bottom:4px;
+    border-bottom:1px dashed rgba(201,155,50,.25);
+}
+
+.calc-lines .tax-diff-line{
+    color:#e79b6b;
+}
+
+.net-label{
+    color:#b7b7b7;
+    font-size:10px;
+    margin-bottom:2px;
+}
+
+.net-value{
+    color:#fff;
+    font-size:18px;
+    font-weight:600;
+    line-height:1.1;
+    white-space:nowrap;
+}
+
+.net-profit-sub{
+    display:block;
+    margin-top:3px;
+    color:#d0ac48;
+    font-size:9.5px;
+}
+
+.net-profit-sub strong{
+    color:#f5d36b;
+    font-weight:500;
+}
+
+.sell-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:7px;
+}
+
+.action-btn{
+    height:35px;
+    border:1px solid #505050;
+    border-radius:9px;
+    background:#0d0d0d;
+    color:#ddd;
+    font-family:inherit;
+    font-size:12px;
+    font-weight:500;
+    cursor:pointer;
+}
+
+.new-entry-btn{
+    border-color:#9b2424;
+    color:#fff;
+    background:#8e1818;
+}
+
+.home-btn{
+    border-color:#d2a83e;
+    color:#f5d36b;
+    background:#1a1407;
+    font-weight:600;
+}
+
+.footer{
+    padding-top:6px;
+    border-top:1px solid rgba(255,255,255,.08);
+    text-align:center;
+}
+
+.footer-links{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    margin-bottom:3px;
+}
+
+.footer a{
+    color:#bfa14d;
+    text-decoration:none;
+    font-size:9.5px;
+}
+
+.developer{
+    color:#777;
+    font-size:9.5px;
+}
+
+@media(max-height:700px){
+    .app{ padding:9px 9px 8px; }
+    .header{ min-height:58px; padding-bottom:5px; }
+    .title-space{ margin-top:28px; }
+    .s-field input,.s-field select{ height:28px; }
+    .mini-box{ min-height:36px; }
+    .calculate{ height:33px; }
+    .net-value{ font-size:16px; }
+    .action-btn{ height:32px; }
+}
+
+html[lang="en"] .title{ font-size:16px; }
+html[lang="fr"] .title, html[lang="it"] .title, html[lang="de"] .title{ font-size:14px; }
+</style>
+</head>
+
+<body>
+<div class="app">
+    <header class="header">
+        <select id="sellLanguage" class="language" aria-label="Language">
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="it">Italiano</option>
+            <option value="de">Deutsch</option>
+        </select>
+        <div class="title-space">
+            <h1 class="title" id="sellTitle">بيع الأذون</h1>
+        </div>
+    </header>
+
+    <section class="split-grid">
+        <!-- عمود البائع -->
+        <div class="col-panel">
+            <div class="col-title" id="sellerColTitle">البائع</div>
+            <div class="s-field">
+                <input id="sellerNominal" type="text" inputmode="decimal" placeholder="القيمة الاسمية" autocomplete="off">
+            </div>
+            <div class="s-field">
+                <input id="sellerRate" type="text" inputmode="decimal" placeholder="عائد الشراء (%)" autocomplete="off">
+            </div>
+            <div class="s-field">
+                <select id="sellerDays"></select>
+                <span class="s-arrow"></span>
+            </div>
+            <div class="mini-box">
+                <div class="mini-label" id="buyPriceLabel">قيمة الشراء</div>
+                <div class="mini-val" id="buyPriceVal">0</div>
+            </div>
+            <div class="mini-box">
+                <div class="mini-label" id="buyTaxLabel">ضريبة الشراء (20%)</div>
+                <div class="mini-val" id="buyTaxVal">0</div>
+            </div>
+        </div>
+
+        <div class="gold-divider"></div>
+
+        <!-- عمود المشتري -->
+        <div class="col-panel">
+            <div class="col-title" id="buyerColTitle">المشتري</div>
+            <div class="s-field">
+                <input id="buyerRate" type="text" inputmode="decimal" placeholder="عائد البيع (%)" autocomplete="off">
+            </div>
+            <div class="s-field">
+                <select id="remainingDays"></select>
+                <span class="s-arrow"></span>
+            </div>
+            <div class="mini-box">
+                <div class="mini-label" id="saleAmountLabel">مبلغ البيع</div>
+                <div class="mini-val" id="saleAmountVal">0</div>
+            </div>
+            <div class="mini-box">
+                <div class="mini-label" id="buyerTaxLabel">ضريبة المشتري (20%)</div>
+                <div class="mini-val" id="buyerTaxVal">0</div>
+            </div>
+            <div class="mini-box">
+                <div class="mini-label" id="taxDiffLabel">فرق الضريبة (على البائع)</div>
+                <div class="mini-val" id="taxDiffVal">0</div>
+            </div>
+        </div>
+    </section>
+
+    <button class="calculate" id="calcSellBtn" onclick="calculateSell()">حساب عملية البيع</button>
+
+    <section class="sell-summary">
+        <div class="calc-lines">
+            <span id="saleLine">مبلغ البيع: 0</span>
+            <span class="tax-diff-line" id="taxDiffLine">ناقص فرق الضريبة: 0</span>
+        </div>
+        <div class="net-label" id="netDueLabel">المبلغ المستحق للبائع</div>
+        <div class="net-value" id="netDueVal">0</div>
+        <span class="net-profit-sub" id="sellerProfitLabel">صافي الربح مقارنة بالشراء: <strong id="sellerProfitVal">0</strong></span>
+    </section>
+
+    <section class="sell-actions">
+        <button class="action-btn new-entry-btn" id="sellResetBtn" onclick="resetSell()">إدخال جديد</button>
+        <button class="action-btn home-btn" id="returnHomeBtn" onclick="returnHome()">العودة للحاسبة</button>
+    </section>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="privacy.html" id="sPrivacyLink">سياسة الخصوصية</a>
+            <a href="about.html" id="sGuideLink">دليل أذون الخزانة</a>
+        </div>
+        <div class="developer" id="sDeveloper">أ/ طارق متولي</div>
+    </footer>
+</div>
+
+<script>
+const sellTexts = {
+    ar:{title:"بيع الأذون",seller:"البائع",buyer:"المشتري",nominal:"القيمة الاسمية",buyRate:"عائد الشراء (%)",sellRate:"عائد البيع (%)",buyPrice:"قيمة الشراء",buyTax:"ضريبة الشراء (20%)",saleAmount:"مبلغ البيع",buyerTax:"ضريبة المشتري (20%)",taxDiff:"فرق الضريبة (على البائع)",calc:"حساب عملية البيع",saleLine:"مبلغ البيع",diffLine:"ناقص فرق الضريبة",netDue:"المبلغ المستحق للبائع",sellerProfit:"صافي الربح مقارنة بالشراء:",reset:"إدخال جديد",home:"العودة للحاسبة",privacy:"سياسة الخصوصية",guide:"دليل أذون الخزانة",dev:"أ/ طارق متولي",daySuffix:" يوم"},
+    en:{title:"Sell T-Bills",seller:"Seller",buyer:"Buyer",nominal:"Nominal Value",buyRate:"Purchase Yield (%)",sellRate:"Sale Yield (%)",buyPrice:"Purchase Value",buyTax:"Purchase Tax (20%)",saleAmount:"Sale Amount",buyerTax:"Buyer Tax (20%)",taxDiff:"Tax Diff (Seller)",calc:"Calculate Sale",saleLine:"Sale Amount",diffLine:"Less Tax Diff",netDue:"Net Amount Due to Seller",sellerProfit:"Net Profit vs Purchase:",reset:"New Entry",home:"Return to Calculator",privacy:"Privacy Policy",guide:"T-Bills Guide",dev:"Tarek Metwally",daySuffix:" days"},
+    fr:{title:"Vendre Bons",seller:"Vendeur",buyer:"Acheteur",nominal:"Valeur nominale",buyRate:"Taux d'achat (%)",sellRate:"Taux de vente (%)",buyPrice:"Valeur d'achat",buyTax:"Impôt d'achat (20%)",saleAmount:"Montant de vente",buyerTax:"Impôt acheteur (20%)",taxDiff:"Écart d'impôt",calc:"Calculer la vente",saleLine:"Montant vente",diffLine:"Moins écart impôt",netDue:"Montant net dû au vendeur",sellerProfit:"Profit net vs achat:",reset:"Nouvelle saisie",home:"Retour calculateur",privacy:"Confidentialité",guide:"Guide Bons",dev:"Tarek Metwally",daySuffix:" jours"},
+    it:{title:"Vendi Buoni",seller:"Venditore",buyer:"Acquirente",nominal:"Valore nominale",buyRate:"Rendimento acquisto (%)",sellRate:"Rendimento vendita (%)",buyPrice:"Valore acquisto",buyTax:"Imposta acquisto (20%)",saleAmount:"Importo vendita",buyerTax:"Imposta acquirente (20%)",taxDiff:"Differenza imposta",calc:"Calcola vendita",saleLine:"Importo vendita",diffLine:"Meno diff. imposta",netDue:"Importo netto al venditore",sellerProfit:"Profitto netto vs acquisto:",reset:"Nuovo inserimento",home:"Torna al calcolatore",privacy:"Privacy",guide:"Guida Buoni",dev:"Tarek Metwally",daySuffix:" giorni"},
+    de:{title:"Schatzwechsel verkaufen",seller:"Verkäufer",buyer:"Käufer",nominal:"Nominalwert",buyRate:"Kaufrendite (%)",sellRate:"Verkaufsrendite (%)",buyPrice:"Kaufwert",buyTax:"Kaufsteuer (20%)",saleAmount:"Verkaufsbetrag",buyerTax:"Käufersteuer (20%)",taxDiff:"Steuerdifferenz",calc:"Verkauf berechnen",saleLine:"Verkauf",diffLine:"Abzgl. Steuerdiff.",netDue:"Nettobetrag für Verkäufer",sellerProfit:"Nettogewinn vs. Kauf:",reset:"Neue Eingabe",home:"Zurück zum Rechner",privacy:"Datenschutz",guide:"Leitfaden",dev:"Tarek Metwally",daySuffix:" Tage"}
+};
+
+let lang = localStorage.getItem("calculatorLanguage") || "ar";
+const sellerNominalEl = document.getElementById("sellerNominal");
+const sellerRateEl = document.getElementById("sellerRate");
+const sellerDaysEl = document.getElementById("sellerDays");
+const buyerRateEl = document.getElementById("buyerRate");
+const remainingDaysEl = document.getElementById("remainingDays");
+
+function normalizeNum(val){
+    if(!val) return 0;
+    const map = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
+    const s = val.toString().replace(/[٠-٩]/g, d => map[d]);
+    return parseFloat(s.replace(/[^0-9.]/g,"")) || 0;
+}
+
+function fmt(val){
+    const n = Number(val);
+    if(!Number.isFinite(n) || n === 0) return "0";
+    return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+sellerNominalEl.addEventListener("input", function(){
+    const n = normalizeNum(this.value);
+    this.value = n > 0 ? Math.floor(n).toLocaleString("en-US") : "";
+});
+
+function populateDays(){
+    const prevSeller = Number(sellerDaysEl.value) || 364;
+    const prevRem = Number(remainingDaysEl.value) || 120;
+    const suffix = sellTexts[lang].daySuffix;
+
+    sellerDaysEl.innerHTML = "";
+    [91,182,273,364].forEach(d=>{
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d + suffix;
+        sellerDaysEl.appendChild(opt);
+    });
+    sellerDaysEl.value = [91,182,273,364].includes(prevSeller) ? prevSeller : 364;
+
+    remainingDaysEl.innerHTML = "";
+    for(let d = 1; d <= 364; d++){
+        const opt = document.createElement("option");
+        opt.value = d;
+        opt.textContent = d + suffix;
+        remainingDaysEl.appendChild(opt);
+    }
+    remainingDaysEl.value = (prevRem >= 1 && prevRem <= 364) ? prevRem : 120;
+}
+
+function pvFactor(rateDecimal, days){
+    if(days <= 0 || rateDecimal < 0) return 0;
+    const raw = 1 / (1 + (rateDecimal * days / 365));
+    return Number(raw.toFixed(5));
+}
+
+function calculateSell(){
+    const P = normalizeNum(sellerNominalEl.value);
+    const rBuy = normalizeNum(sellerRateEl.value) / 100;
+    const rSell = normalizeNum(buyerRateEl.value) / 100;
+    const dTotal = parseInt(sellerDaysEl.value, 10) || 0;
+    const dRem = parseInt(remainingDaysEl.value, 10) || 0;
+
+    if(P <= 0){ alert(lang === "ar" ? "أدخل القيمة الاسمية." : "Enter nominal value."); return; }
+    if(rBuy <= 0){ alert(lang === "ar" ? "أدخل عائد الشراء." : "Enter purchase yield."); return; }
+    if(rSell <= 0){ alert(lang === "ar" ? "أدخل عائد البيع." : "Enter sale yield."); return; }
+    if(dTotal <= 0 || dRem <= 0){ alert(lang === "ar" ? "اختر المدد بالأيام." : "Select days."); return; }
+
+    const buyPrice = P * pvFactor(rBuy, dTotal);
+    const buyTax = (P - buyPrice) * 0.20;
+
+    const saleAmount = P * pvFactor(rSell, dRem);
+    const buyerTax = (P - saleAmount) * 0.20;
+
+    const taxDiff = buyTax - buyerTax;
+    const netDue = saleAmount - taxDiff;
+    const sellerProfit = netDue - buyPrice;
+
+    document.getElementById("buyPriceVal").textContent = fmt(buyPrice);
+    document.getElementById("buyTaxVal").textContent = fmt(buyTax);
+    document.getElementById("saleAmountVal").textContent = fmt(saleAmount);
+    document.getElementById("buyerTaxVal").textContent = fmt(buyerTax);
+    document.getElementById("taxDiffVal").textContent = fmt(taxDiff);
+
+    const t = sellTexts[lang];
+    document.getElementById("saleLine").textContent = `${t.saleLine}: ${fmt(saleAmount)}`;
+    document.getElementById("taxDiffLine").textContent = `${t.diffLine}: ${fmt(taxDiff)}`;
+    document.getElementById("netDueVal").textContent = fmt(netDue);
+    document.getElementById("sellerProfitVal").textContent = (sellerProfit >= 0 ? "+" : "") + fmt(sellerProfit);
+}
+
+function resetSell(){
+    sellerNominalEl.value = "";
+    sellerRateEl.value = "";
+    buyerRateEl.value = "";
+    sellerDaysEl.value = "364";
+    remainingDaysEl.value = "120";
+    ["buyPriceVal","buyTaxVal","saleAmountVal","buyerTaxVal","taxDiffVal","netDueVal"].forEach(id=>{
+        document.getElementById(id).textContent = "0";
+    });
+    document.getElementById("sellerProfitVal").textContent = "0";
+    const t = sellTexts[lang];
+    document.getElementById("saleLine").textContent = `${t.saleLine}: 0`;
+    document.getElementById("taxDiffLine").textContent = `${t.diffLine}: 0`;
+    sellerNominalEl.focus();
+}
+
+function returnHome(){
+    window.location.href = "index.html";
+}
+
+function applySellLang(){
+    const t = sellTexts[lang];
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    document.getElementById("sellTitle").textContent = t.title;
+    document.getElementById("sellerColTitle").textContent = t.seller;
+    document.getElementById("buyerColTitle").textContent = t.buyer;
+    sellerNominalEl.placeholder = t.nominal;
+    sellerRateEl.placeholder = t.buyRate;
+    buyerRateEl.placeholder = t.sellRate;
+    document.getElementById("buyPriceLabel").textContent = t.buyPrice;
+    document.getElementById("buyTaxLabel").textContent = t.buyTax;
+    document.getElementById("saleAmountLabel").textContent = t.saleAmount;
+    document.getElementById("buyerTaxLabel").textContent = t.buyerTax;
+    document.getElementById("taxDiffLabel").textContent = t.taxDiff;
+    document.getElementById("calcSellBtn").textContent = t.calc;
+    document.getElementById("netDueLabel").textContent = t.netDue;
+    document.getElementById("sellerProfitLabel").innerHTML = `${t.sellerProfit} <strong id="sellerProfitVal">${document.getElementById("sellerProfitVal").textContent}</strong>`;
+    document.getElementById("sellResetBtn").textContent = t.reset;
+    document.getElementById("returnHomeBtn").textContent = t.home;
+    document.getElementById("sPrivacyLink").textContent = t.privacy;
+    document.getElementById("sGuideLink").textContent = t.guide;
+    document.getElementById("sDeveloper").textContent = t.dev;
+    populateDays();
+}
+
+const langSel = document.getElementById("sellLanguage");
+langSel.value = lang;
+langSel.addEventListener("change", function(){
+    lang = this.value;
+    localStorage.setItem("calculatorLanguage", lang);
+    applySellLang();
+});
+
+applySellLang();
+</script>
+</body>
+</html>
