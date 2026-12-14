@@ -466,11 +466,11 @@ html[lang="fr"] .title, html[lang="it"] .title, html[lang="de"] .title{ font-siz
 const SELL_STORAGE_KEY = "sellTreasuryOperation";
 
 const sellTexts = {
-    ar:{title:"بيع الأذون",seller:"البائع",buyer:"المشتري",nominal:"القيمة الاسمية للعملية (مثال: 100,000)",buyRate:"عائد الشراء (%)",sellRate:"عائد البيع في السوق (%)",otherDays:"مدد أخرى",customDays:"اكتب المدة بالأيام (مثال: 357)",buyPrice:"قيمة الشراء",saleAmount:"مبلغ البيع",calcSeller:"بيانات البائع",calc:"حساب عملية البيع",buyTaxLine:"ضريبة الشراء",buyerTaxLine:"ضريبة المشتري",diffLine:"فرق الضريبة",netDue:"المبلغ المستحق للبائع",sellerProfit:"صافي الربح مقارنة بالشراء:",reset:"إدخال جديد",home:"العودة للحاسبة",privacy:"سياسة الخصوصية",guide:"دليل أذون الخزانة",dev:"أ/ طارق متولي",daySuffix:" يوم"},
-    en:{title:"Sell T-Bills",seller:"Seller",buyer:"Buyer",nominal:"Deal Nominal Value (e.g. 100,000)",buyRate:"Purchase Yield (%)",sellRate:"Market Sale Yield (%)",otherDays:"Other Terms",customDays:"Enter days (e.g. 357)",buyPrice:"Purchase Value",saleAmount:"Sale Amount",calcSeller:"Seller Data",calc:"Calculate Sale",buyTaxLine:"Buy Tax",buyerTaxLine:"Buyer Tax",diffLine:"Tax Diff",netDue:"Net Amount Due to Seller",sellerProfit:"Net Profit vs Purchase:",reset:"New Entry",home:"Return to Calculator",privacy:"Privacy Policy",guide:"T-Bills Guide",dev:"Tarek Metwally",daySuffix:" days"},
-    fr:{title:"Vendre Bons",seller:"Vendeur",buyer:"Acheteur",nominal:"Valeur nominale opération (ex: 100,000)",buyRate:"Taux d'achat (%)",sellRate:"Taux marché vente (%)",otherDays:"Autres durées",customDays:"Durée en jours (ex: 357)",buyPrice:"Valeur d'achat",saleAmount:"Montant de vente",calcSeller:"Données vendeur",calc:"Calculer la vente",buyTaxLine:"Impôt achat",buyerTaxLine:"Impôt acheteur",diffLine:"Écart impôt",netDue:"Montant net dû au vendeur",sellerProfit:"Profit net vs achat:",reset:"Nouvelle saisie",home:"Retour calculateur",privacy:"Confidentialité",guide:"Guide Bons",dev:"Tarek Metwally",daySuffix:" jours"},
-    it:{title:"Vendi Buoni",seller:"Venditore",buyer:"Acquirente",nominal:"Nominale operazione (es: 100,000)",buyRate:"Rendimento acquisto (%)",sellRate:"Rendimento mercato (%)",otherDays:"Altre durate",customDays:"Giorni (es: 357)",buyPrice:"Valore acquisto",saleAmount:"Importo vendita",calcSeller:"Dati venditore",calc:"Calcola vendita",buyTaxLine:"Imposta acquisto",buyerTaxLine:"Imposta acquirente",diffLine:"Diff. imposta",netDue:"Importo netto al venditore",sellerProfit:"Profitto netto vs acquisto:",reset:"Nuovo inserimento",home:"Torna al calcolatore",privacy:"Privacy",guide:"Guida Buoni",dev:"Tarek Metwally",daySuffix:" giorni"},
-    de:{title:"Schatzwechsel verkaufen",seller:"Verkäufer",buyer:"Käufer",nominal:"Nominalwert Vorgang (z.B. 100,000)",buyRate:"Kaufrendite (%)",sellRate:"Markt-Verkaufsrendite (%)",otherDays:"Andere Laufzeiten",customDays:"Tage eingeben (z.B. 357)",buyPrice:"Kaufwert",saleAmount:"Verkaufsbetrag",calcSeller:"Verkäuferdaten",calc:"Verkauf berechnen",buyTaxLine:"Kaufsteuer",buyerTaxLine:"Käufersteuer",diffLine:"Steuerdiff.",netDue:"Nettobetrag für Verkäufer",sellerProfit:"Nettogewinn vs. Kauf:",reset:"Neue Eingabe",home:"Zurück zum Rechner",privacy:"Datenschutz",guide:"Leitfaden",dev:"Tarek Metwally",daySuffix:" Tage"}
+    ar:{title:"بيع الأذون",seller:"البائع",buyer:"المشتري",nominal:"القيمة الاسمية للعملية (مثال: 100,000)",buyRate:"عائد الشراء (%)",sellRate:"عائد البيع في السوق (%)",otherDays:"مدد أخرى",customDays:"اكتب المدة بالأيام (مثال: 357)",buyPrice:"قيمة الشراء",saleAmount:"مبلغ البيع",calcSeller:"بيانات البائع",calc:"حساب عملية البيع",buyTaxLine:"ضريبة الشراء",buyerTaxLine:"ضريبة المشتري",diffLine:"فرق الضريبة",noBuyData:"بدون بيانات شراء",netDue:"المبلغ المستحق للبائع",sellerProfit:"صافي الربح مقارنة بالشراء:",reset:"إدخال جديد",home:"العودة للحاسبة",privacy:"سياسة الخصوصية",guide:"دليل أذون الخزانة",dev:"أ/ طارق متولي",daySuffix:" يوم"},
+    en:{title:"Sell T-Bills",seller:"Seller",buyer:"Buyer",nominal:"Deal Nominal Value (e.g. 100,000)",buyRate:"Purchase Yield (%)",sellRate:"Market Sale Yield (%)",otherDays:"Other Terms",customDays:"Enter days (e.g. 357)",buyPrice:"Purchase Value",saleAmount:"Sale Amount",calcSeller:"Seller Data",calc:"Calculate Sale",buyTaxLine:"Buy Tax",buyerTaxLine:"Buyer Tax",diffLine:"Tax Diff",noBuyData:"No buy data",netDue:"Net Amount Due to Seller",sellerProfit:"Net Profit vs Purchase:",reset:"New Entry",home:"Return to Calculator",privacy:"Privacy Policy",guide:"T-Bills Guide",dev:"Tarek Metwally",daySuffix:" days"},
+    fr:{title:"Vendre Bons",seller:"Vendeur",buyer:"Acheteur",nominal:"Valeur nominale opération (ex: 100,000)",buyRate:"Taux d'achat (%)",sellRate:"Taux marché vente (%)",otherDays:"Autres durées",customDays:"Durée en jours (ex: 357)",buyPrice:"Valeur d'achat",saleAmount:"Montant de vente",calcSeller:"Données vendeur",calc:"Calculer la vente",buyTaxLine:"Impôt achat",buyerTaxLine:"Impôt acheteur",diffLine:"Écart impôt",noBuyData:"Sans données achat",netDue:"Montant net dû au vendeur",sellerProfit:"Profit net vs achat:",reset:"Nouvelle saisie",home:"Retour calculateur",privacy:"Confidentialité",guide:"Guide Bons",dev:"Tarek Metwally",daySuffix:" jours"},
+    it:{title:"Vendi Buoni",seller:"Venditore",buyer:"Acquirente",nominal:"Nominale operazione (es: 100,000)",buyRate:"Rendimento acquisto (%)",sellRate:"Rendimento mercato (%)",otherDays:"Altre durate",customDays:"Giorni (es: 357)",buyPrice:"Valore acquisto",saleAmount:"Importo vendita",calcSeller:"Dati venditore",calc:"Calcola vendita",buyTaxLine:"Imposta acquisto",buyerTaxLine:"Imposta acquirente",diffLine:"Diff. imposta",noBuyData:"Senza dati acquisto",netDue:"Importo netto al venditore",sellerProfit:"Profitto netto vs acquisto:",reset:"Nuovo inserimento",home:"Torna al calcolatore",privacy:"Privacy",guide:"Guida Buoni",dev:"Tarek Metwally",daySuffix:" giorni"},
+    de:{title:"Schatzwechsel verkaufen",seller:"Verkäufer",buyer:"Käufer",nominal:"Nominalwert Vorgang (z.B. 100,000)",buyRate:"Kaufrendite (%)",sellRate:"Markt-Verkaufsrendite (%)",otherDays:"Andere Laufzeiten",customDays:"Tage eingeben (z.B. 357)",buyPrice:"Kaufwert",saleAmount:"Verkaufsbetrag",calcSeller:"Verkäuferdaten",calc:"Verkauf berechnen",buyTaxLine:"Kaufsteuer",buyerTaxLine:"Käufersteuer",diffLine:"Steuerdiff.",noBuyData:"Keine Kaufdaten",netDue:"Nettobetrag für Verkäufer",sellerProfit:"Nettogewinn vs. Kauf:",reset:"Neue Eingabe",home:"Zurück zum Rechner",privacy:"Datenschutz",guide:"Leitfaden",dev:"Tarek Metwally",daySuffix:" Tage"}
 };
 
 let lang = localStorage.getItem("calculatorLanguage") || "ar";
@@ -586,14 +586,23 @@ function pvFactor(rateDecimal, days){
     return Number(raw.toFixed(5));
 }
 
-function getSellerData(){
+function getSellerData(showAlerts){
     const P = normalizeNum(dealNominalEl.value);
     const rBuy = normalizeNum(sellerRateEl.value) / 100;
     const dTotal = getSellerDaysValue();
 
-    if(P <= 0){ alert(lang === "ar" ? "أدخل القيمة الاسمية للعملية." : "Enter deal nominal value."); return null; }
-    if(rBuy <= 0){ alert(lang === "ar" ? "أدخل عائد الشراء." : "Enter purchase yield."); return null; }
-    if(dTotal <= 0){ alert(lang === "ar" ? "اختر أو اكتب مدة الأذن للبائع." : "Select or enter seller days."); return null; }
+    if(P <= 0){
+        if(showAlerts) alert(lang === "ar" ? "أدخل القيمة الاسمية للعملية." : "Enter deal nominal value.");
+        return null;
+    }
+    if(rBuy <= 0){
+        if(showAlerts) alert(lang === "ar" ? "أدخل عائد الشراء." : "Enter purchase yield.");
+        return null;
+    }
+    if(dTotal <= 0){
+        if(showAlerts) alert(lang === "ar" ? "اختر أو اكتب مدة الأذن للبائع." : "Select or enter seller days.");
+        return null;
+    }
 
     const buyPrice = P * pvFactor(rBuy, dTotal);
     const buyTax = (P - buyPrice) * 0.20;
@@ -601,7 +610,7 @@ function getSellerData(){
 }
 
 function calculateSellerOnly(){
-    const seller = getSellerData();
+    const seller = getSellerData(true);
     if(!seller) return null;
     document.getElementById("buyPriceVal").textContent = fmt(seller.buyPrice);
     document.getElementById("buyTaxLine").textContent = `${sellTexts[lang].buyTaxLine}: ${fmt(seller.buyTax)}`;
@@ -618,41 +627,70 @@ function calculateSellerOnly(){
 }
 
 function calculateSell(){
-    const seller = calculateSellerOnly();
-    if(!seller) return;
-
+    const P = normalizeNum(dealNominalEl.value);
     const rSell = normalizeNum(buyerRateEl.value) / 100;
     const dRem = parseInt(remainingDaysEl.value, 10) || 0;
 
+    if(P <= 0){ alert(lang === "ar" ? "أدخل القيمة الاسمية للعملية." : "Enter deal nominal value."); return; }
     if(rSell <= 0){ alert(lang === "ar" ? "أدخل عائد البيع في السوق." : "Enter market sale yield."); return; }
     if(dRem <= 0){ alert(lang === "ar" ? "اختر المدة المتبقية." : "Select remaining days."); return; }
 
-    const saleAmount = seller.P * pvFactor(rSell, dRem);
-    const buyerTax = (seller.P - saleAmount) * 0.20;
-
-    const taxDiff = seller.buyTax - buyerTax;
-    const netDue = saleAmount - taxDiff;
-    const sellerProfit = netDue - seller.buyPrice;
-
+    const saleAmount = P * pvFactor(rSell, dRem);
+    const buyerTax = (P - saleAmount) * 0.20;
     document.getElementById("saleAmountVal").textContent = fmt(saleAmount);
 
     const t = sellTexts[lang];
-    document.getElementById("buyTaxLine").textContent = `${t.buyTaxLine}: ${fmt(seller.buyTax)}`;
     document.getElementById("buyerTaxLine").textContent = `${t.buyerTaxLine}: ${fmt(buyerTax)}`;
-    document.getElementById("taxDiffLine").textContent = `${t.diffLine}: ${fmt(taxDiff)}`;
-    document.getElementById("netDueVal").textContent = fmt(netDue);
-    document.getElementById("sellerProfitVal").textContent = (sellerProfit >= 0 ? "+" : "") + fmt(sellerProfit);
 
-    writeSellState({
-        buyerRateRaw: buyerRateEl.value,
-        remainingDays: dRem,
-        hasFullCalc: true,
-        saleAmount: saleAmount,
-        buyerTax: buyerTax,
-        taxDiff: taxDiff,
-        netDue: netDue,
-        sellerProfit: sellerProfit
-    });
+    const seller = getSellerData(false);
+    if(seller){
+        document.getElementById("buyPriceVal").textContent = fmt(seller.buyPrice);
+        document.getElementById("buyTaxLine").textContent = `${t.buyTaxLine}: ${fmt(seller.buyTax)}`;
+
+        const taxDiff = seller.buyTax - buyerTax;
+        const netDue = saleAmount - taxDiff;
+        const sellerProfit = netDue - seller.buyPrice;
+
+        document.getElementById("taxDiffLine").textContent = `${t.diffLine}: ${fmt(taxDiff)}`;
+        document.getElementById("netDueVal").textContent = fmt(netDue);
+        document.getElementById("sellerProfitVal").textContent = (sellerProfit >= 0 ? "+" : "") + fmt(sellerProfit);
+
+        writeSellState({
+            nominalRaw: dealNominalEl.value,
+            sellerRateRaw: sellerRateEl.value,
+            sellerDaysMode: sellerDaysEl.value,
+            customSellerDays: customSellerDaysEl.value,
+            buyerRateRaw: buyerRateEl.value,
+            remainingDays: dRem,
+            hasSellerCalc: true,
+            hasFullCalc: true,
+            buyPrice: seller.buyPrice,
+            buyTax: seller.buyTax,
+            saleAmount: saleAmount,
+            buyerTax: buyerTax,
+            taxDiff: taxDiff,
+            netDue: netDue,
+            sellerProfit: sellerProfit
+        });
+    }else{
+        document.getElementById("buyTaxLine").textContent = `${t.buyTaxLine}: ${t.noBuyData}`;
+        document.getElementById("taxDiffLine").textContent = `${t.diffLine}: ${t.noBuyData}`;
+        document.getElementById("netDueVal").textContent = fmt(saleAmount);
+        document.getElementById("sellerProfitVal").textContent = "0";
+
+        writeSellState({
+            nominalRaw: dealNominalEl.value,
+            buyerRateRaw: buyerRateEl.value,
+            remainingDays: dRem,
+            hasSellerCalc: false,
+            hasFullCalc: true,
+            saleAmount: saleAmount,
+            buyerTax: buyerTax,
+            taxDiff: null,
+            netDue: saleAmount,
+            sellerProfit: 0
+        });
+    }
 }
 
 function resetSell(){
@@ -701,7 +739,12 @@ function restoreSellState(){
     if(saved.hasFullCalc){
         document.getElementById("saleAmountVal").textContent = fmt(saved.saleAmount || 0);
         document.getElementById("buyerTaxLine").textContent = `${t.buyerTaxLine}: ${fmt(saved.buyerTax || 0)}`;
-        document.getElementById("taxDiffLine").textContent = `${t.diffLine}: ${fmt(saved.taxDiff || 0)}`;
+        if(saved.taxDiff === null || saved.taxDiff === undefined){
+            document.getElementById("buyTaxLine").textContent = `${t.buyTaxLine}: ${t.noBuyData}`;
+            document.getElementById("taxDiffLine").textContent = `${t.diffLine}: ${t.noBuyData}`;
+        }else{
+            document.getElementById("taxDiffLine").textContent = `${t.diffLine}: ${fmt(saved.taxDiff || 0)}`;
+        }
         document.getElementById("netDueVal").textContent = fmt(saved.netDue || 0);
         const p = Number(saved.sellerProfit || 0);
         document.getElementById("sellerProfitVal").textContent = (p >= 0 ? "+" : "") + fmt(p);
