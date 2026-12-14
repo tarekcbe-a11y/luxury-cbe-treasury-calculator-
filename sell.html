@@ -463,6 +463,8 @@ html[lang="fr"] .title, html[lang="it"] .title, html[lang="de"] .title{ font-siz
 </div>
 
 <script>
+const SELL_STORAGE_KEY = "sellTreasuryOperation";
+
 const sellTexts = {
     ar:{title:"بيع الأذون",seller:"البائع",buyer:"المشتري",nominal:"القيمة الاسمية للعملية (مثال: 100,000)",buyRate:"عائد الشراء (%)",sellRate:"عائد البيع في السوق (%)",otherDays:"مدد أخرى",customDays:"اكتب المدة بالأيام (مثال: 357)",buyPrice:"قيمة الشراء",saleAmount:"مبلغ البيع",calcSeller:"بيانات البائع",calc:"حساب عملية البيع",buyTaxLine:"ضريبة الشراء",buyerTaxLine:"ضريبة المشتري",diffLine:"فرق الضريبة",netDue:"المبلغ المستحق للبائع",sellerProfit:"صافي الربح مقارنة بالشراء:",reset:"إدخال جديد",home:"العودة للحاسبة",privacy:"سياسة الخصوصية",guide:"دليل أذون الخزانة",dev:"أ/ طارق متولي",daySuffix:" يوم"},
     en:{title:"Sell T-Bills",seller:"Seller",buyer:"Buyer",nominal:"Deal Nominal Value (e.g. 100,000)",buyRate:"Purchase Yield (%)",sellRate:"Market Sale Yield (%)",otherDays:"Other Terms",customDays:"Enter days (e.g. 357)",buyPrice:"Purchase Value",saleAmount:"Sale Amount",calcSeller:"Seller Data",calc:"Calculate Sale",buyTaxLine:"Buy Tax",buyerTaxLine:"Buyer Tax",diffLine:"Tax Diff",netDue:"Net Amount Due to Seller",sellerProfit:"Net Profit vs Purchase:",reset:"New Entry",home:"Return to Calculator",privacy:"Privacy Policy",guide:"T-Bills Guide",dev:"Tarek Metwally",daySuffix:" days"},
@@ -493,19 +495,48 @@ function fmt(val){
     return n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 
+function readSellState(){
+    try{
+        return JSON.parse(localStorage.getItem(SELL_STORAGE_KEY) || "null") || {};
+    }catch(e){
+        return {};
+    }
+}
+
+function writeSellState(partial){
+    const current = readSellState();
+    const next = Object.assign({}, current, partial);
+    localStorage.setItem(SELL_STORAGE_KEY, JSON.stringify(next));
+}
+
 dealNominalEl.addEventListener("input", function(){
     const n = normalizeNum(this.value);
     this.value = n > 0 ? Math.floor(n).toLocaleString("en-US") : "";
+    writeSellState({nominalRaw: this.value});
+});
+
+sellerRateEl.addEventListener("input", function(){
+    writeSellState({sellerRateRaw: this.value});
+});
+
+buyerRateEl.addEventListener("input", function(){
+    writeSellState({buyerRateRaw: this.value});
 });
 
 customSellerDaysEl.addEventListener("input", function(){
     const n = Math.floor(normalizeNum(this.value));
     this.value = n > 0 ? String(n) : "";
+    writeSellState({customSellerDays: this.value});
+});
+
+remainingDaysEl.addEventListener("change", function(){
+    writeSellState({remainingDays: parseInt(this.value, 10) || 120});
 });
 
 function handleSellerDaysChange(){
     const isOther = sellerDaysEl.value === "other";
     customDaysWrapEl.style.display = isOther ? "block" : "none";
+    writeSellState({sellerDaysMode: sellerDaysEl.value});
     if(isOther){
         customSellerDaysEl.focus();
     }
@@ -519,8 +550,9 @@ function getSellerDaysValue(){
 }
 
 function populateDays(){
-    const prevSeller = sellerDaysEl.value || "364";
-    const prevRem = Number(remainingDaysEl.value) || 120;
+    const saved = readSellState();
+    const prevSeller = sellerDaysEl.value || saved.sellerDaysMode || "364";
+    const prevRem = Number(remainingDaysEl.value) || Number(saved.remainingDays) || 120;
     const suffix = sellTexts[lang].daySuffix;
 
     sellerDaysEl.innerHTML = "";
@@ -536,7 +568,7 @@ function populateDays(){
     sellerDaysEl.appendChild(otherOpt);
 
     sellerDaysEl.value = ["91","182","273","364","other"].includes(prevSeller) ? prevSeller : "364";
-    handleSellerDaysChange();
+    customDaysWrapEl.style.display = sellerDaysEl.value === "other" ? "block" : "none";
 
     remainingDaysEl.innerHTML = "";
     for(let d = 1; d <= 364; d++){
@@ -573,6 +605,15 @@ function calculateSellerOnly(){
     if(!seller) return null;
     document.getElementById("buyPriceVal").textContent = fmt(seller.buyPrice);
     document.getElementById("buyTaxLine").textContent = `${sellTexts[lang].buyTaxLine}: ${fmt(seller.buyTax)}`;
+    writeSellState({
+        nominalRaw: dealNominalEl.value,
+        sellerRateRaw: sellerRateEl.value,
+        sellerDaysMode: sellerDaysEl.value,
+        customSellerDays: customSellerDaysEl.value,
+        hasSellerCalc: true,
+        buyPrice: seller.buyPrice,
+        buyTax: seller.buyTax
+    });
     return seller;
 }
 
@@ -601,6 +642,17 @@ function calculateSell(){
     document.getElementById("taxDiffLine").textContent = `${t.diffLine}: ${fmt(taxDiff)}`;
     document.getElementById("netDueVal").textContent = fmt(netDue);
     document.getElementById("sellerProfitVal").textContent = (sellerProfit >= 0 ? "+" : "") + fmt(sellerProfit);
+
+    writeSellState({
+        buyerRateRaw: buyerRateEl.value,
+        remainingDays: dRem,
+        hasFullCalc: true,
+        saleAmount: saleAmount,
+        buyerTax: buyerTax,
+        taxDiff: taxDiff,
+        netDue: netDue,
+        sellerProfit: sellerProfit
+    });
 }
 
 function resetSell(){
@@ -609,7 +661,7 @@ function resetSell(){
     buyerRateEl.value = "";
     customSellerDaysEl.value = "";
     sellerDaysEl.value = "364";
-    handleSellerDaysChange();
+    customDaysWrapEl.style.display = "none";
     remainingDaysEl.value = "120";
     document.getElementById("buyPriceVal").textContent = "0";
     document.getElementById("saleAmountVal").textContent = "0";
@@ -619,11 +671,41 @@ function resetSell(){
     document.getElementById("buyTaxLine").textContent = `${t.buyTaxLine}: 0`;
     document.getElementById("buyerTaxLine").textContent = `${t.buyerTaxLine}: 0`;
     document.getElementById("taxDiffLine").textContent = `${t.diffLine}: 0`;
+    localStorage.removeItem(SELL_STORAGE_KEY);
     dealNominalEl.focus();
 }
 
 function returnHome(){
     window.location.href = "index.html";
+}
+
+function restoreSellState(){
+    const saved = readSellState();
+    if(!saved || Object.keys(saved).length === 0) return;
+
+    if(saved.nominalRaw) dealNominalEl.value = saved.nominalRaw;
+    if(saved.sellerRateRaw) sellerRateEl.value = saved.sellerRateRaw;
+    if(saved.buyerRateRaw) buyerRateEl.value = saved.buyerRateRaw;
+    if(saved.sellerDaysMode && ["91","182","273","364","other"].includes(saved.sellerDaysMode)){
+        sellerDaysEl.value = saved.sellerDaysMode;
+        customDaysWrapEl.style.display = saved.sellerDaysMode === "other" ? "block" : "none";
+    }
+    if(saved.customSellerDays) customSellerDaysEl.value = saved.customSellerDays;
+    if(saved.remainingDays) remainingDaysEl.value = saved.remainingDays;
+
+    const t = sellTexts[lang];
+    if(saved.hasSellerCalc){
+        document.getElementById("buyPriceVal").textContent = fmt(saved.buyPrice || 0);
+        document.getElementById("buyTaxLine").textContent = `${t.buyTaxLine}: ${fmt(saved.buyTax || 0)}`;
+    }
+    if(saved.hasFullCalc){
+        document.getElementById("saleAmountVal").textContent = fmt(saved.saleAmount || 0);
+        document.getElementById("buyerTaxLine").textContent = `${t.buyerTaxLine}: ${fmt(saved.buyerTax || 0)}`;
+        document.getElementById("taxDiffLine").textContent = `${t.diffLine}: ${fmt(saved.taxDiff || 0)}`;
+        document.getElementById("netDueVal").textContent = fmt(saved.netDue || 0);
+        const p = Number(saved.sellerProfit || 0);
+        document.getElementById("sellerProfitVal").textContent = (p >= 0 ? "+" : "") + fmt(p);
+    }
 }
 
 function applySellLang(){
@@ -649,6 +731,7 @@ function applySellLang(){
     document.getElementById("sGuideLink").textContent = t.guide;
     document.getElementById("sDeveloper").textContent = t.dev;
     populateDays();
+    restoreSellState();
 }
 
 const langSel = document.getElementById("sellLanguage");
