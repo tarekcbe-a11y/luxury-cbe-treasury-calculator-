@@ -29,9 +29,10 @@ body{
     align-items:center;
     justify-content:center;
     padding:
-        max(12px, env(safe-area-inset-top))
-        10px
-        max(12px, env(safe-area-inset-bottom));
+        max(8px, env(safe-area-inset-top))
+        max(8px, env(safe-area-inset-right))
+        max(8px, env(safe-area-inset-bottom))
+        max(8px, env(safe-area-inset-left));
     font-family:"Geeza Pro","Avenir Next",-apple-system,BlinkMacSystemFont,sans-serif;
     color:#fff;
     touch-action:manipulation;
@@ -43,14 +44,13 @@ body{
 
 .app{
     width:100%;
-    max-width:450px;
+    max-width:420px;
     height:100%;
-    max-height:780px;
     margin:0 auto;
     padding:14px 12px 12px;
 
     border:1px solid #c99b32;
-    border-radius:20px;
+    border-radius:16px;
     background:#050505;
 
     display:flex;
@@ -456,7 +456,7 @@ html[lang="de"] .title{ font-size:14px; }
 <footer class="footer">
     <div class="footer-links">
         <a href="privacy.html" id="privacyLink">سياسة الخصوصية</a>
-        <a href="about.html" id="guideLink">دليل أذون الخزانة</a>
+        <a href="guide.html" id="guideLink">دليل أذون الخزانة</a>
     </div>
     <div class="developer" id="developer">أ/ طارق متولي</div>
 </footer>
@@ -674,4 +674,3 @@ restoreValues();
 </script>
 </body>
 </html>
-بس هل نخلي الزر برضه بلون مختلف عشان يبان؟
