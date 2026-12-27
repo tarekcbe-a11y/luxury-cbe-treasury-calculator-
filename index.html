@@ -38,9 +38,7 @@ body{
     touch-action:manipulation;
 }
 
-/* =========================
-   MAIN FRAME (موحد الارتفاع)
-========================= */
+/* MAIN FRAME */
 
 .app{
     width:100%;
@@ -58,9 +56,7 @@ body{
     justify-content:space-between;
 }
 
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 .header{
     position:relative;
@@ -105,9 +101,7 @@ body{
     white-space:nowrap;
 }
 
-/* =========================
-   MARKET
-========================= */
+/* MARKET */
 
 .market-tabs{
     display:grid;
@@ -133,9 +127,7 @@ body{
     background:#171309;
 }
 
-/* =========================
-   INPUTS
-========================= */
+/* INPUTS */
 
 .input-area{
     display:grid;
@@ -194,9 +186,7 @@ body{
     pointer-events:none;
 }
 
-/* =========================
-   CALCULATE
-========================= */
+/* CALCULATE */
 
 .calculate{
     width:100%;
@@ -215,9 +205,7 @@ body{
     transform:translateY(1px);
 }
 
-/* =========================
-   RESULTS
-========================= */
+/* RESULTS */
 
 .results{
     display:grid;
@@ -253,38 +241,54 @@ body{
     white-space:nowrap;
 }
 
-/* =========================
-   TOTAL
-========================= */
+/* SUMMARY RESULTS */
 
-.total-box{
-    min-height:66px;
-    padding:8px 10px;
+.summary-results{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+}
+
+.summary-card{
+    min-height:82px;
+    padding:8px 5px;
     border:1px solid #806322;
     border-radius:10px;
     background:#0d0c08;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
     text-align:center;
 }
 
-.total-label{
+.summary-label{
     color:#b7b7b7;
     font-size:10px;
-    margin-bottom:4px;
+    line-height:1.3;
+    margin-bottom:5px;
 }
 
-.total-value{
+.summary-value{
     color:#fff;
-    font-size:21px;
+    font-size:19px;
     font-weight:500;
-    line-height:1.05;
+    line-height:1.1;
     white-space:nowrap;
+}
+
+.profit-highlight{
+    color:#39FF88;
+    font-weight:700;
 }
 
 .annual-yield{
     display:block;
-    margin-top:5px;
+    margin-top:6px;
     color:#d0ac48;
     font-size:10px;
+    line-height:1.3;
+    white-space:nowrap;
 }
 
 .annual-yield strong{
@@ -292,9 +296,7 @@ body{
     font-weight:500;
 }
 
-/* =========================
-   DESCRIPTION
-========================= */
+/* DESCRIPTION */
 
 .description{
     padding:6px 8px;
@@ -305,9 +307,7 @@ body{
     text-align:center;
 }
 
-/* =========================
-   ACTIONS
-========================= */
+/* ACTIONS */
 
 .actions{
     display:grid;
@@ -338,9 +338,7 @@ body{
     background:#8e1818;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* FOOTER */
 
 .footer{
     padding-top:7px;
@@ -373,7 +371,7 @@ body{
     .market-btn{ height:34px; }
     .field input,.field select,.calculate{ height:37px; }
     .result-card{ min-height:56px; }
-    .total-box{ min-height:58px; }
+    .summary-card{ min-height:70px; }
     .action-btn{ height:34px; }
 }
 
@@ -385,6 +383,7 @@ html[lang="de"] .title{ font-size:14px; }
 
 <body>
 <div class="app">
+
 <header class="header">
     <select id="language" class="language" aria-label="Language">
         <option value="ar">العربية</option>
@@ -393,6 +392,7 @@ html[lang="de"] .title{ font-size:14px; }
         <option value="it">Italiano</option>
         <option value="de">Deutsch</option>
     </select>
+
     <div class="title-space">
         <h1 class="title" id="appTitle">حاسبة أذون الخزانة المصرية</h1>
     </div>
@@ -419,28 +419,45 @@ html[lang="de"] .title{ font-size:14px; }
 <button class="calculate" onclick="calculate()" id="calculateBtn">حساب العملية</button>
 
 <section class="results">
+
     <div class="result-card">
         <div class="result-label" id="purchaseLabel">قيمة الشراء</div>
         <div class="result-value" id="purchaseValue">0</div>
     </div>
+
     <div class="result-card">
         <div class="result-label" id="discountLabel">خصم الشراء</div>
         <div class="result-value" id="discountValue">0</div>
     </div>
+
+    <div class="result-card">
+        <div class="result-label" id="beforeTaxLabel">المبلغ المسترد قبل الضريبة</div>
+        <div class="result-value" id="beforeTaxValue">0</div>
+    </div>
+
     <div class="result-card">
         <div class="result-label" id="taxLabel">الضريبة (20%)</div>
         <div class="result-value" id="taxValue">0</div>
     </div>
-    <div class="result-card">
-        <div class="result-label" id="profitLabel">صافي الربح بعد خصم الضريبة</div>
-        <div class="result-value" id="profitValue">0</div>
-    </div>
+
 </section>
 
-<section class="total-box">
-    <div class="total-label" id="totalLabel">المبلغ المسترد نهاية المدة</div>
-    <div class="total-value" id="totalValue">0</div>
-    <span class="annual-yield" id="annualLabel">نسبة العائد السنوي: <strong id="annualValue">0.00</strong>%</span>
+<section class="summary-results">
+
+    <div class="summary-card">
+        <div class="summary-label" id="totalLabel">المبلغ المسترد بعد خصم الضريبة</div>
+        <div class="summary-value" id="totalValue">0</div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-label" id="profitLabel">صافي الربح</div>
+        <div class="summary-value profit-highlight" id="profitValue">0</div>
+        <span class="annual-yield" id="annualLabel">
+            نسبة العائد السنوي:
+            <strong id="annualValue">0.00</strong>%
+        </span>
+    </div>
+
 </section>
 
 <div class="description" id="description">
@@ -460,15 +477,125 @@ html[lang="de"] .title{ font-size:14px; }
     </div>
     <div class="developer" id="developer">أ/ طارق متولي</div>
 </footer>
+
 </div>
 
 <script>
 const translations = {
-    ar:{title:"حاسبة أذون الخزانة المصرية",primary:"السوق الأولي",secondary:"السوق الثانوي",nominal:"القيمة الاسمية",rate:"سعر العائد (%)",calculate:"حساب العملية",purchase:"قيمة الشراء",discount:"خصم الشراء",tax:"الضريبة (20%)",profit:"صافي الربح بعد خصم الضريبة",total:"المبلغ المسترد نهاية المدة",annual:"نسبة العائد السنوي:",save:"حفظ العمليتين",assistant:"مساعدك الذكي",newEntry:"إدخال جديد",privacy:"سياسة الخصوصية",guide:"دليل أذون الخزانة",developer:"أ/ طارق متولي",description:"تساعدك هذه الأداة على حساب العائد المتوقع من أذون الخزانة المصرية، ومعرفة قيمة الضريبة وصافي الأرباح."},
-    en:{title:"Egyptian Treasury Bills Calculator",primary:"Primary Market",secondary:"Secondary Market",nominal:"Nominal Value",rate:"Yield Rate (%)",calculate:"Calculate",purchase:"Purchase Value",discount:"Purchase Discount",tax:"Tax (20%)",profit:"Net Profit After Tax",total:"Amount Returned at Maturity",annual:"Net Annual Yield:",save:"Save Operations",assistant:"Smart Assistant",newEntry:"New Entry",privacy:"Privacy Policy",guide:"Treasury Bills Guide",developer:"Tarek Metwally",description:"This tool helps calculate the expected return on Egyptian Treasury Bills, including tax and net profit."},
-    fr:{title:"Calculateur des bons du Trésor égyptiens",primary:"Marché primaire",secondary:"Marché secondaire",nominal:"Valeur nominale",rate:"Taux de rendement (%)",calculate:"Calculer",purchase:"Valeur d'achat",discount:"Remise d'achat",tax:"Impôt (20%)",profit:"Bénéfice net après impôt",total:"Montant remboursé à l'échéance",annual:"Rendement annuel net:",save:"Enregistrer",assistant:"Assistant intelligent",newEntry:"Nouvelle saisie",privacy:"Politique de confidentialité",guide:"Guide des bons du Trésor",developer:"Tarek Metwally",description:"Cet outil calcule le rendement attendu des bons du Trésor égyptiens, y compris l'impôt et le bénéfice net."},
-    it:{title:"Calcolatore dei Buoni del Tesoro egiziani",primary:"Mercato primario",secondary:"Mercato secondario",nominal:"Valore nominale",rate:"Tasso di rendimento (%)",calculate:"Calcola",purchase:"Valore di acquisto",discount:"Sconto di acquisto",tax:"Imposta (20%)",profit:"Profitto netto dopo le imposte",total:"Importo restituito a scadenza",annual:"Rendimento annuo netto:",save:"Salva operazioni",assistant:"Assistente intelligente",newEntry:"Nuovo inserimento",privacy:"Privacy Policy",guide:"Guida ai Buoni del Tesoro",developer:"Tarek Metwally",description:"Questo strumento calcola il rendimento previsto dei Buoni del Tesoro egiziani, incluse imposte e profitto netto."},
-    de:{title:"Ägyptischer Schatzwechsel-Rechner",primary:"Primärmarkt",secondary:"Sekundärmarkt",nominal:"Nominalwert",rate:"Rendite (%)",calculate:"Berechnen",purchase:"Kaufwert",discount:"Kaufrabatt",tax:"Steuer (20%)",profit:"Nettogewinn nach Steuern",total:"Rückzahlungsbetrag bei Fälligkeit",annual:"Netto-Jahresrendite:",save:"Vorgänge speichern",assistant:"Intelligenter Assistent",newEntry:"Neue Eingabe",privacy:"Datenschutz",guide:"Schatzwechsel-Leitfaden",developer:"Tarek Metwally",description:"Dieses Tool berechnet die erwartete Rendite ägyptischer Schatzwechsel einschließlich Steuer und Nettogewinn."}
+    ar:{
+        title:"حاسبة أذون الخزانة المصرية",
+        primary:"السوق الأولي",
+        secondary:"السوق الثانوي",
+        nominal:"القيمة الاسمية",
+        rate:"سعر العائد (%)",
+        calculate:"حساب العملية",
+        purchase:"قيمة الشراء",
+        discount:"خصم الشراء",
+        beforeTax:"المبلغ المسترد قبل الضريبة",
+        tax:"الضريبة (20%)",
+        profit:"صافي الربح",
+        total:"المبلغ المسترد بعد خصم الضريبة",
+        annual:"نسبة العائد السنوي:",
+        save:"حفظ العمليتين",
+        assistant:"مساعدك الذكي",
+        newEntry:"إدخال جديد",
+        privacy:"سياسة الخصوصية",
+        guide:"دليل أذون الخزانة",
+        developer:"أ/ طارق متولي",
+        description:"تساعدك هذه الأداة على حساب العائد المتوقع من أذون الخزانة المصرية، ومعرفة قيمة الضريبة وصافي الأرباح."
+    },
+
+    en:{
+        title:"Egyptian Treasury Bills Calculator",
+        primary:"Primary Market",
+        secondary:"Secondary Market",
+        nominal:"Nominal Value",
+        rate:"Yield Rate (%)",
+        calculate:"Calculate",
+        purchase:"Purchase Value",
+        discount:"Purchase Discount",
+        beforeTax:"Amount Returned Before Tax",
+        tax:"Tax (20%)",
+        profit:"Net Profit",
+        total:"Amount Returned After Tax",
+        annual:"Net Annual Yield:",
+        save:"Save Operations",
+        assistant:"Smart Assistant",
+        newEntry:"New Entry",
+        privacy:"Privacy Policy",
+        guide:"Treasury Bills Guide",
+        developer:"Tarek Metwally",
+        description:"This tool helps calculate the expected return on Egyptian Treasury Bills, including tax and net profit."
+    },
+
+    fr:{
+        title:"Calculateur des bons du Trésor égyptiens",
+        primary:"Marché primaire",
+        secondary:"Marché secondaire",
+        nominal:"Valeur nominale",
+        rate:"Taux de rendement (%)",
+        calculate:"Calculer",
+        purchase:"Valeur d'achat",
+        discount:"Remise d'achat",
+        beforeTax:"Montant avant impôt",
+        tax:"Impôt (20%)",
+        profit:"Bénéfice net",
+        total:"Montant après impôt",
+        annual:"Rendement annuel net:",
+        save:"Enregistrer",
+        assistant:"Assistant intelligent",
+        newEntry:"Nouvelle saisie",
+        privacy:"Politique de confidentialité",
+        guide:"Guide des bons du Trésor",
+        developer:"Tarek Metwally",
+        description:"Cet outil calcule le rendement attendu des bons du Trésor égyptiens, y compris l'impôt et le bénéfice net."
+    },
+
+    it:{
+        title:"Calcolatore dei Buoni del Tesoro egiziani",
+        primary:"Mercato primario",
+        secondary:"Mercato secondario",
+        nominal:"Valore nominale",
+        rate:"Tasso di rendimento (%)",
+        calculate:"Calcola",
+        purchase:"Valore di acquisto",
+        discount:"Sconto di acquisto",
+        beforeTax:"Importo prima delle imposte",
+        tax:"Imposta (20%)",
+        profit:"Profitto netto",
+        total:"Importo dopo le imposte",
+        annual:"Rendimento annuo netto:",
+        save:"Salva operazioni",
+        assistant:"Assistente intelligente",
+        newEntry:"Nuovo inserimento",
+        privacy:"Privacy Policy",
+        guide:"Guida ai Buoni del Tesoro",
+        developer:"Tarek Metwally",
+        description:"Questo strumento calcola il rendimento previsto dei Buoni del Tesoro egiziani, incluse imposte e profitto netto."
+    },
+
+    de:{
+        title:"Ägyptischer Schatzwechsel-Rechner",
+        primary:"Primärmarkt",
+        secondary:"Sekundärmarkt",
+        nominal:"Nominalwert",
+        rate:"Rendite (%)",
+        calculate:"Berechnen",
+        purchase:"Kaufwert",
+        discount:"Kaufrabatt",
+        beforeTax:"Betrag vor Steuern",
+        tax:"Steuer (20%)",
+        profit:"Nettogewinn",
+        total:"Betrag nach Steuern",
+        annual:"Netto-Jahresrendite:",
+        save:"Vorgänge speichern",
+        assistant:"Intelligenter Assistent",
+        newEntry:"Neue Eingabe",
+        privacy:"Datenschutz",
+        guide:"Schatzwechsel-Leitfaden",
+        developer:"Tarek Metwally",
+        description:"Dieses Tool berechnet die erwartete Rendite ägyptischer Schatzwechsel einschließlich Steuer und Nettogewinn."
+    }
 };
 
 let currentLanguage = localStorage.getItem("calculatorLanguage") || "ar";
@@ -480,100 +607,166 @@ const daysSelect = document.getElementById("days");
 
 function normalizeInput(value){
     if(!value) return 0;
-    const map = {"٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"};
+
+    const map = {
+        "٠":"0","١":"1","٢":"2","٣":"3","٤":"4",
+        "٥":"5","٦":"6","٧":"7","٨":"8","٩":"9"
+    };
+
     const str = value.toString().replace(/[٠-٩]/g, d => map[d]);
+
     return parseFloat(str.replace(/[^0-9.]/g,"")) || 0;
 }
 
 function formatNumber(value){
     if(value === "" || value === null || value === undefined) return "";
+
     const number = Number(value);
+
     if(!Number.isFinite(number) || number === 0) return "0";
-    return number.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+
+    return number.toLocaleString("en-US",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    });
 }
 
 nominalInput.addEventListener("input", function(){
     const raw = this.value.replace(/,/g,"").replace(/[^\d٠-٩.]/g,"");
     const number = normalizeInput(raw);
+
     this.value = number > 0 ? Math.floor(number).toLocaleString("en-US") : "";
 });
 
 function updateDays(){
     const oldValue = Number(daysSelect.value);
+
     daysSelect.innerHTML = "";
-    const values = currentMarket === "primary" ? [91,182,273,364] : Array.from({length:364},(_,i)=>i+1);
+
+    const values = currentMarket === "primary"
+        ? [91,182,273,364]
+        : Array.from({length:364},(_,i)=>i+1);
+
     values.forEach(day=>{
         const option = document.createElement("option");
+
         option.value = day;
-        option.textContent = currentLanguage === "ar" ? (day + " يوم") : (day + (currentLanguage === "en" ? (day === 1 ? " day" : " days") : " days"));
+
+        option.textContent = currentLanguage === "ar"
+            ? (day + " يوم")
+            : (day + (currentLanguage === "en"
+                ? (day === 1 ? " day" : " days")
+                : " days"));
+
         daysSelect.appendChild(option);
     });
+
     daysSelect.value = values.includes(oldValue) ? oldValue : values[0];
 }
 
 function setMarket(market){
     currentMarket = market;
+
     localStorage.setItem("calculatorMarket", market);
+
     document.getElementById("primaryBtn").classList.toggle("active", market === "primary");
     document.getElementById("secondaryBtn").classList.toggle("active", market === "secondary");
+
     updateDays();
 }
 
 function applyLanguage(){
     const t = translations[currentLanguage];
+
     document.documentElement.lang = currentLanguage;
     document.documentElement.dir = currentLanguage === "ar" ? "rtl" : "ltr";
+
     document.getElementById("appTitle").textContent = t.title;
     document.getElementById("primaryBtn").textContent = t.primary;
     document.getElementById("secondaryBtn").textContent = t.secondary;
+
     nominalInput.placeholder = t.nominal;
     rateInput.placeholder = t.rate;
+
     document.getElementById("calculateBtn").textContent = t.calculate;
+
     document.getElementById("purchaseLabel").textContent = t.purchase;
     document.getElementById("discountLabel").textContent = t.discount;
+    document.getElementById("beforeTaxLabel").textContent = t.beforeTax;
     document.getElementById("taxLabel").textContent = t.tax;
+
     document.getElementById("profitLabel").textContent = t.profit;
     document.getElementById("totalLabel").textContent = t.total;
-    const prevAnnual = document.getElementById("annualValue") ? document.getElementById("annualValue").textContent : "0.00";
-    document.getElementById("annualLabel").innerHTML = t.annual + ' <strong id="annualValue">' + prevAnnual + '</strong>%';
+
+    const prevAnnual = document.getElementById("annualValue")
+        ? document.getElementById("annualValue").textContent
+        : "0.00";
+
+    document.getElementById("annualLabel").innerHTML =
+        t.annual + ' <strong id="annualValue">' + prevAnnual + '</strong>%';
+
     document.getElementById("saveBtn").textContent = t.save;
     document.getElementById("assistantBtn").textContent = t.assistant;
     document.getElementById("newEntryBtn").textContent = t.newEntry;
+
     document.getElementById("privacyLink").textContent = t.privacy;
     document.getElementById("guideLink").textContent = t.guide;
     document.getElementById("developer").textContent = t.developer;
     document.getElementById("description").textContent = t.description;
+
     updateDays();
 }
 
 function getValues(){
     const P = normalizeInput(nominalInput.value);
+
     const rawRateText = rateInput.value.trim();
     const rateNum = normalizeInput(rawRateText);
     const R = rateNum / 100;
+
     const D = parseInt(daysSelect.value) || 0;
-    if(!P || P <= 0){ alert(currentLanguage === "ar" ? "أدخل القيمة الاسمية." : "Please enter the nominal value."); return null; }
-    if(!R || R <= 0){ alert(currentLanguage === "ar" ? "أدخل سعر العائد." : "Please enter the yield rate."); return null; }
-    if(!D || D <= 0){ alert(currentLanguage === "ar" ? "اختر مدة الأذن." : "Please select the bill term."); return null; }
+
+    if(!P || P <= 0){
+        alert(currentLanguage === "ar" ? "أدخل القيمة الاسمية." : "Please enter the nominal value.");
+        return null;
+    }
+
+    if(!R || R <= 0){
+        alert(currentLanguage === "ar" ? "أدخل سعر العائد." : "Please enter the yield rate.");
+        return null;
+    }
+
+    if(!D || D <= 0){
+        alert(currentLanguage === "ar" ? "اختر مدة الأذن." : "Please select the bill term.");
+        return null;
+    }
+
     return {P,R,D,rawRateText,rateNum};
 }
 
 function getRawPVFactor(R, D){
     if(D <= 0 || R < 0) return 0;
+
     return 1 / (1 + (R * D / 365));
 }
 
 function getEffectivePVFactor(R, D){
     const rawFactor = getRawPVFactor(R, D);
+
     if(rawFactor <= 0) return 0;
+
     return Number(rawFactor.toFixed(5));
 }
 
 function calculate(){
     const values = getValues();
+
     if(!values) return null;
+
     const {P,R,D} = values;
+
     const pvFactor = getEffectivePVFactor(R, D);
+
     const price = P * pvFactor;
     const profit = P - price;
     const tax = profit * 0.20;
@@ -583,9 +776,19 @@ function calculate(){
 
     document.getElementById("purchaseValue").textContent = formatNumber(price);
     document.getElementById("discountValue").textContent = formatNumber(profit);
+
+    /* المبلغ المسترد قبل الضريبة */
+    document.getElementById("beforeTaxValue").textContent = formatNumber(P);
+
+    /* قيمة الضريبة */
     document.getElementById("taxValue").textContent = formatNumber(tax);
+
+    /* صافي الربح بعد الضريبة */
     document.getElementById("profitValue").textContent = formatNumber(netProfit);
+
+    /* المبلغ المسترد بعد الضريبة */
     document.getElementById("totalValue").textContent = formatNumber(finalAmount);
+
     document.getElementById("annualValue").textContent = annualYield.toFixed(2);
 
     const operation = {
@@ -603,68 +806,115 @@ function calculate(){
         annualYield:annualYield,
         date:new Date().toLocaleString("ar-EG")
     };
+
     localStorage.setItem("lastTreasuryOperation", JSON.stringify(operation));
+
     return operation;
 }
 
 function newEntry(){
     nominalInput.value = "";
     rateInput.value = "";
+
     daysSelect.selectedIndex = 0;
+
     document.getElementById("purchaseValue").textContent = "0";
     document.getElementById("discountValue").textContent = "0";
+    document.getElementById("beforeTaxValue").textContent = "0";
     document.getElementById("taxValue").textContent = "0";
     document.getElementById("profitValue").textContent = "0";
     document.getElementById("totalValue").textContent = "0";
     document.getElementById("annualValue").textContent = "0.00";
+
     localStorage.removeItem("lastTreasuryOperation");
+
     nominalInput.focus();
 }
 
 function saveOperations(){
     const operation = calculate();
+
     if(!operation) return;
+
     let operations = [];
+
     try{
         operations = JSON.parse(localStorage.getItem("treasuryOperations") || "[]");
+
         if(!Array.isArray(operations)) operations = [];
-    }catch(e){ operations = []; }
+
+    }catch(e){
+        operations = [];
+    }
+
     operations.unshift(operation);
     operations = operations.slice(0,2);
+
     localStorage.setItem("treasuryOperations", JSON.stringify(operations));
+
     window.location.href = "saved.html";
 }
 
 function openAssistant(){
     const operation = calculate();
+
     if(!operation) return;
+
     window.location.href = "assistant.html";
 }
 
 function restoreValues(){
     try{
         const saved = JSON.parse(localStorage.getItem("lastTreasuryOperation") || "null");
+
         if(!saved) return;
+
         if(saved.nominal) nominalInput.value = formatNumber(saved.nominal);
-        if(saved.rawRate !== undefined && String(saved.rawRate).trim() !== "") rateInput.value = String(saved.rawRate);
-        else if(saved.rate !== undefined) rateInput.value = Number(Number(saved.rate).toFixed(6));
+
+        if(saved.rawRate !== undefined && String(saved.rawRate).trim() !== "")
+            rateInput.value = String(saved.rawRate);
+        else if(saved.rate !== undefined)
+            rateInput.value = Number(Number(saved.rate).toFixed(6));
+
         if(saved.market) currentMarket = saved.market;
+
         setMarket(currentMarket);
+
         if(saved.days) daysSelect.value = saved.days;
-        if(saved.purchase !== undefined) document.getElementById("purchaseValue").textContent = formatNumber(saved.purchase);
-        if(saved.discount !== undefined) document.getElementById("discountValue").textContent = formatNumber(saved.discount);
-        if(saved.tax !== undefined) document.getElementById("taxValue").textContent = formatNumber(saved.tax);
+
+        if(saved.purchase !== undefined)
+            document.getElementById("purchaseValue").textContent = formatNumber(saved.purchase);
+
+        if(saved.discount !== undefined)
+            document.getElementById("discountValue").textContent = formatNumber(saved.discount);
+
+        if(saved.nominal !== undefined)
+            document.getElementById("beforeTaxValue").textContent = formatNumber(saved.nominal);
+
+        if(saved.tax !== undefined)
+            document.getElementById("taxValue").textContent = formatNumber(saved.tax);
+
         const np = saved.netProfit !== undefined ? saved.netProfit : saved.profit;
-        if(np !== undefined) document.getElementById("profitValue").textContent = formatNumber(np);
-        if(saved.total !== undefined) document.getElementById("totalValue").textContent = formatNumber(saved.total);
-        if(saved.annualYield !== undefined) document.getElementById("annualValue").textContent = Number(saved.annualYield).toFixed(2);
+
+        if(np !== undefined)
+            document.getElementById("profitValue").textContent = formatNumber(np);
+
+        if(saved.total !== undefined)
+            document.getElementById("totalValue").textContent = formatNumber(saved.total);
+
+        if(saved.annualYield !== undefined)
+            document.getElementById("annualValue").textContent = Number(saved.annualYield).toFixed(2);
+
     }catch(e){}
 }
 
 document.getElementById("language").value = currentLanguage;
+
 document.getElementById("language").addEventListener("change", function(){
     currentLanguage = this.value;
+
     localStorage.setItem("calculatorLanguage", currentLanguage);
+
     applyLanguage();
 });
 
